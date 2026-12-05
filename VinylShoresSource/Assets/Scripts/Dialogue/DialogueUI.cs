@@ -5,10 +5,7 @@ using UnityEngine.UI;
 
 namespace VinylShores.Dialogue
 {
-    /// <summary>
-    /// Minimal screen-space dialogue UI built with legacy uGUI Text so it does
-    /// not depend on imported fonts, TMP or imported sprite settings.
-    /// </summary>
+    /// <summary>Dialogue state and rendering, with a legacy uGUI fallback.</summary>
     [DisallowMultipleComponent]
     public sealed class DialogueUI : MonoBehaviour
     {
@@ -30,6 +27,16 @@ namespace VinylShores.Dialogue
         [SerializeField] private Text hintText;
         [SerializeField] private GameObject promptRoot;
         [SerializeField] private Text promptText;
+        [SerializeField] private DialoguePresentation presentation;
+
+        private Sprite fallbackPortrait;
+        private Sprite recordArtwork;
+
+        public void SetAppearance(DialogueAppearance appearance)
+        {
+            fallbackPortrait = appearance != null ? appearance.Portrait : null;
+            recordArtwork = appearance != null ? appearance.RecordArtwork : null;
+        }
 
         private DialogueLine[] currentLines;
         private int currentIndex;
@@ -95,8 +102,8 @@ namespace VinylShores.Dialogue
             }
 
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1600f, 900f);
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.referenceResolution = presentation != null ? new Vector2(1280f, 720f) : new Vector2(1600f, 900f);
+            scaler.matchWidthOrHeight = presentation != null ? 1f : 0.5f;
 
             if (panel == null)
             {
@@ -219,6 +226,10 @@ namespace VinylShores.Dialogue
                 portraitImage.enabled = false;
             }
 
+            if (presentation != null) presentation.Clear();
+            fallbackPortrait = null;
+            recordArtwork = null;
+
             if (panel != null)
             {
                 panel.SetActive(false);
@@ -285,9 +296,15 @@ namespace VinylShores.Dialogue
         {
             DialogueLine line = currentLines[currentIndex];
 
+            if (presentation != null)
+            {
+                presentation.Render(line, fallbackPortrait, recordArtwork, currentIndex == currentLines.Length - 1);
+                return;
+            }
+
             if (portraitImage != null)
             {
-                Sprite portrait = line != null ? line.portrait : null;
+                Sprite portrait = line != null && line.portrait != null ? line.portrait : fallbackPortrait;
                 portraitImage.sprite = portrait;
                 portraitImage.enabled = portrait != null;
             }

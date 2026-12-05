@@ -208,6 +208,7 @@ namespace VinylShores.Dialogue
             dialogueOwner = true;
             notifyWhenClosed = notifyFinished;
             ui.SetPromptRequest(this, false);
+            ui.SetAppearance(GetComponent<DialogueAppearance>());
             ui.Open(selectedLines);
 
             if (!ui.IsOpen)

@@ -362,6 +362,7 @@ GameObject:
   - component: {fileID: 191989932}
   - component: {fileID: 191989934}
   - component: {fileID: 191989935}
+  - component: {fileID: 191989936}
   m_Layer: 0
   m_Name: Beach_Guardian
   m_TagString: Untagged
@@ -10104,6 +10105,7 @@ GameObject:
   - component: {fileID: 902093756}
   - component: {fileID: 902093755}
   - component: {fileID: 902093757}
+  - component: {fileID: 902093758}
   m_Layer: 0
   m_Name: Old-Spin
   m_TagString: Untagged
@@ -27035,6 +27037,7 @@ GameObject:
   - component: {fileID: 1795418837}
   - component: {fileID: 1795418839}
   - component: {fileID: 1795418840}
+  - component: {fileID: 1795418841}
   m_Layer: 0
   m_Name: Gate_Guardian
   m_TagString: Untagged
@@ -30840,6 +30843,7 @@ GameObject:
   - component: {fileID: 2071248295}
   - component: {fileID: 2071248297}
   - component: {fileID: 2071248298}
+  - component: {fileID: 2071248299}
   m_Layer: 0
   m_Name: Beach_Guardian_2
   m_TagString: Untagged
@@ -31355,6 +31359,36 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3, y: 2}
   m_EdgeRadius: 0
+--- !u!114 &191989936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191989928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 30dcfec582f2f5d4b8db8118df57b8bd, type: 3}
+  song: {fileID: 11400000, guid: 63acbe867ea14e56ab482dfb8097f145, type: 2}
+  recordArtwork: {fileID: 21300000, guid: 2c0255ce9dba471409bae36749200457, type: 3}
+--- !u!114 &902093758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 902093751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+  song: {fileID: 0}
+  recordArtwork: {fileID: 0}
 --- !u!1001 &1231007592
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31452,3 +31486,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+--- !u!114 &1795418841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795418833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 3d16eb60ed1fcfb4a92dbb14fcd48b2e, type: 3}
+  song: {fileID: 0}
+  recordArtwork: {fileID: 21300000, guid: a7b6802f68173444ba011c82710ec398, type: 3}
+--- !u!114 &2071248299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071248291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 44612f52e64db3a4188778a9b7ed8f4e, type: 3}
+  song: {fileID: 0}
+  recordArtwork: {fileID: 21300000, guid: 03e4bc79ef139564ebb8a71a38cfce0a, type: 3}
