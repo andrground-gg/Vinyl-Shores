@@ -21,6 +21,8 @@ namespace VinylShores.UI
 
         [SerializeField] private TMP_Text counter;
         [SerializeField] private Sprite emptySprite;
+        [SerializeField] private Sprite celebrationJump;
+        [SerializeField] private Sprite celebrationLift;
         [SerializeField] private Slot[] slots = Array.Empty<Slot>();
         private string pulsingRecord;
         private float pulseStarted;
@@ -66,12 +68,30 @@ namespace VinylShores.UI
             foreach (var slot in slots)
             {
                 if (slot == null || slot.image == null) continue;
-                var art = slot.song != null && slot.song.RecordSprite != null
-                    ? slot.song.RecordSprite : slot.fallbackSprite;
-                slot.image.sprite = RecordProgress.HasRecord(slot.recordId) ? art : emptySprite;
+                slot.image.sprite = RecordProgress.HasRecord(slot.recordId) ? ArtworkFor(slot) : emptySprite;
                 slot.image.color = Color.white;
             }
         }
+
+        internal RecordRewardView CreateRewardView(string recordId, Transform player)
+        {
+            Camera camera = Camera.main;
+            if (player == null || camera == null || !isActiveAndEnabled ||
+                transform is not RectTransform canvasRect) return null;
+
+            foreach (var slot in slots)
+            {
+                if (slot == null || slot.recordId != recordId) continue;
+                Sprite artwork = ArtworkFor(slot);
+                return artwork != null
+                    ? new RecordRewardView(canvasRect, player, camera, artwork, celebrationJump, celebrationLift)
+                    : null;
+            }
+            return null;
+        }
+
+        private static Sprite ArtworkFor(Slot slot) =>
+            slot.song != null && slot.song.RecordSprite != null ? slot.song.RecordSprite : slot.fallbackSprite;
 
         private void ResetScale()
         {

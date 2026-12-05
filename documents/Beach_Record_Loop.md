@@ -23,13 +23,16 @@ DialogueInteractable.onDialogueFinished
   -> each finished song: BeachRhythmSession.ReportResult(percentage)       // Restart = retry, best attempt kept
   -> "Return to beach": rhythm scene unloaded, Beach roots restored
   -> callback(BeachRhythmOutcome { Attempts, BestPercentage, Stars })
-  -> BeachRhythmChallenge: < 50% -> nothing; >= 50% -> RecordProgress.ReportChallengeResult(recordId, stars)
+  -> First win: victory dialogue -> record celebration -> grant and pulse the HUD slot
+  -> Replay: report the new best stars directly
 ```
 
 Rules implemented:
 
 - Below 50% grants nothing (`onChallengeFailed`).
-- The first passing result grants the record (`onRecordGranted`).
+- On the first pass, the guardian's victory dialogue closes before the record rises
+  above the player. The slot and counter update when the animation ends
+  (`onRecordGranted`). If the scene closes, progress still records the award.
 - Later passing results never grant it again; they only raise the best stars
   (`onReplayPassed`).
 - If the player restarts several times before returning, the best attempt of
@@ -37,8 +40,8 @@ Rules implemented:
 - Returning without finishing a song (audio error) changes nothing.
 - Stars never gate anything.
 
-`BeachDialogue` uses the first-win and failure events to show the guardian's
-response on return. A later interaction with a guardian whose record is already
+`BeachDialogue` supplies the guardian's victory response and listens for failed
+challenges. A later interaction with a guardian whose record is already
 owned offers a replay. Every result is logged to the Console with the prefix
 `[Beach record loop]`, which is how the tests below are verified.
 
@@ -52,7 +55,7 @@ arrows. Talk: E.
 | --- | --- | --- |
 | 1 | Walk, then talk to `Beach_Guardian` until the dialogue closes. | Rhythm scene opens with the guardian as opponent. No Console errors. |
 | 2 | Fail on purpose (press nothing). Click **Return to beach**. | Same position, player can move, camera follows, music resumes, prompt appears near NPCs. Log: `failed ... Nothing granted. State: Failed`. |
-| 3 | Talk to the guardian again, play and pass (>= 50%). Return. | Log: `Record 'beach_1' GRANTED`. `Records: 1`. |
+| 3 | Talk to the guardian again, pass (>= 50%), and return. Close the victory dialogue. | The vinyl rises, glows and shrinks above the player. The slot fills and pulses after it disappears. Log: `Record 'beach_1' GRANTED`. |
 | 4 | Talk again, pass again. Return. | Log: `already owned, not granted again`. `Records: 1`. Best stars only rise. |
 | 5 | Talk again, fail. Return. | Log: `failed`, `State: Completed`. Record kept. |
 | 6 | Talk again. In the rhythm scene: pass, click **Restart**, fail, then return. | Counted as a pass (best attempt). Not granted twice. |

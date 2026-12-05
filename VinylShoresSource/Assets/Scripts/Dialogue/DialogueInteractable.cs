@@ -43,6 +43,14 @@ namespace VinylShores.Dialogue
         private IDialogueSource source;
         private SpriteRenderer promptRenderer;
 
+        internal Transform Player => player;
+        internal bool IsShowingDialogue => dialogueOwner && ui != null && ui.isActiveAndEnabled && ui.IsOpen;
+
+        internal void SetInteractionSuspended(bool suspended)
+        {
+            if (ui != null) ui.SetInteractionSuspended(suspended);
+        }
+
         private void Awake()
         {
             source = GetComponent<IDialogueSource>();

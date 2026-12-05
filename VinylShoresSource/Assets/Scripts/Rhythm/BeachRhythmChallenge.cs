@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using VinylShores.Audio;
 using VinylShores.Dialogue;
 using VinylShores.Progress;
+using VinylShores.UI;
 
 namespace VinylShores.Rhythm
 {
@@ -30,13 +31,20 @@ namespace VinylShores.Rhythm
         public UnityEvent onReplayPassed = new UnityEvent();
 
         private DialogueInteractable dialogue;
+        private BeachRhythmOutcome? pendingReward;
+        private RecordRewardView rewardView;
 
         public string RecordId => recordId;
         public BeachChallengeState State { get; private set; } = BeachChallengeState.Pending;
 
         private void Awake() => dialogue = GetComponent<DialogueInteractable>();
         private void OnEnable() => dialogue.onDialogueFinished.AddListener(StartChallenge);
-        private void OnDisable() => dialogue.onDialogueFinished.RemoveListener(StartChallenge);
+        private void OnDisable()
+        {
+            dialogue.onDialogueFinished.RemoveListener(StartChallenge);
+            StopAllCoroutines();
+            CompleteFirstReward();
+        }
 
         private void StartChallenge()
         {
@@ -53,6 +61,7 @@ namespace VinylShores.Rhythm
 
         private void OnChallengeReturned(BeachRhythmOutcome outcome)
         {
+            if (pendingReward.HasValue) return;
             bool hadRecord = RecordProgress.HasRecord(recordId);
             if (!outcome.Attempted)
             {
@@ -77,6 +86,56 @@ namespace VinylShores.Rhythm
                 return;
             }
 
+            if (!hadRecord && RecordCatalog.IsRecord(recordId) && isActiveAndEnabled)
+            {
+                State = BeachChallengeState.Running;
+                pendingReward = outcome;
+                StartCoroutine(PlayFirstReward());
+                return;
+            }
+
+            SubmitPassingResult(outcome);
+        }
+
+        private IEnumerator PlayFirstReward()
+        {
+            if (!TryGetComponent(out BeachDialogue response) || !response.TryShowSuccess())
+                dialogue.TryOpen(new[]
+                {
+                    new DialogueLine { speaker = "Guardian", text = "You earned this record. Take it with you!" }
+                }, notifyFinished: false);
+
+            while (dialogue.IsShowingDialogue) yield return null;
+
+            var hud = FindFirstObjectByType<RecordCollectionHUD>();
+            if (hud != null && hud.gameObject.scene == gameObject.scene)
+            {
+                rewardView = hud.CreateRewardView(recordId, dialogue.Player);
+                if (rewardView != null)
+                {
+                    dialogue.SetInteractionSuspended(true);
+                    yield return rewardView.Play();
+                }
+            }
+            CompleteFirstReward();
+        }
+
+        private void CompleteFirstReward()
+        {
+            if (!pendingReward.HasValue) return;
+            BeachRhythmOutcome outcome = pendingReward.Value;
+            pendingReward = null;
+            if (rewardView != null)
+            {
+                rewardView.Close();
+                rewardView = null;
+                dialogue.SetInteractionSuspended(false);
+            }
+            SubmitPassingResult(outcome);
+        }
+
+        private void SubmitPassingResult(BeachRhythmOutcome outcome)
+        {
             RecordSubmission result = RecordProgress.ReportChallengeResult(recordId, outcome.Stars);
             if (!result.Accepted)
             {

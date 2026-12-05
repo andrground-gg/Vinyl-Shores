@@ -44,14 +44,12 @@ namespace VinylShores.Dialogue
         {
             if (challenge == null) return;
             challenge.onChallengeFailed.AddListener(ShowFailure);
-            challenge.onRecordGranted.AddListener(ShowSuccess);
         }
 
         private void OnDisable()
         {
             if (challenge == null) return;
             challenge.onChallengeFailed.RemoveListener(ShowFailure);
-            challenge.onRecordGranted.RemoveListener(ShowSuccess);
         }
 
         public DialogueLine[] GetLines(out bool notifyFinished)
@@ -93,6 +91,7 @@ namespace VinylShores.Dialogue
                 dialogue.TryOpen(failure, notifyFinished: false);
         }
 
-        private void ShowSuccess() => dialogue.TryOpen(success, notifyFinished: false);
+        internal bool TryShowSuccess() =>
+            success != null && success.Length > 0 && dialogue.TryOpen(success, notifyFinished: false);
     }
 }

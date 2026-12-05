@@ -249,6 +249,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VinylShores.UI.RecordCollectionHUD
   counter: {fileID: 6195635371131310647}
   emptySprite: {fileID: 21300000, guid: c6c77b45c84948042ae55849698113d4, type: 3}
+  celebrationJump: {fileID: -616743172, guid: 26b9899e20e91734f8edd2a99d13da9c, type: 3}
+  celebrationLift: {fileID: 21300000, guid: 2f0486f620474c5c93b390fecf997d87, type: 3}
   slots:
   - recordId: beach_1
     song: {fileID: 11400000, guid: 63acbe867ea14e56ab482dfb8097f145, type: 2}

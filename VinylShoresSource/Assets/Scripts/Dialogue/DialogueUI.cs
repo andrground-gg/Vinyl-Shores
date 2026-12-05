@@ -45,6 +45,7 @@ namespace VinylShores.Dialogue
         private DialogueLine[] currentLines;
         private int currentIndex;
         private int openedFrame = -1;
+        private bool interactionSuspended;
 
         private readonly HashSet<DialogueInteractable> interactables =
             new HashSet<DialogueInteractable>();
@@ -246,12 +247,18 @@ namespace VinylShores.Dialogue
         internal void RegisterInteractable(DialogueInteractable npc) => interactables.Add(npc);
         internal void UnregisterInteractable(DialogueInteractable npc) => interactables.Remove(npc);
 
+        internal void SetInteractionSuspended(bool suspended)
+        {
+            interactionSuspended = suspended;
+            RefreshPrompt();
+        }
+
         private void LateUpdate() => RefreshPrompt();
 
         internal DialogueInteractable FindInteractionTarget(out Vector2 promptPosition)
         {
             promptPosition = default;
-            if (!isActiveAndEnabled || IsOpen) return null;
+            if (!isActiveAndEnabled || IsOpen || interactionSuspended) return null;
 
             DialogueInteractable nearest = null;
             float nearestDistance = float.PositiveInfinity;
