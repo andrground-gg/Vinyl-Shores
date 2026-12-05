@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 116896911}
   - component: {fileID: 116896912}
+  - component: {fileID: 116896913}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -56179,8 +56180,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0c5d296961974b24b49e94b48f3e236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 7
-  animator: {fileID: 0}
+  moveSpeed: 4
+  animator: {fileID: 116896913}
 --- !u!61 &2141172631
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -73117,3 +73118,25 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+--- !u!95 &116896913
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116896910}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9322c6d3ce232412f879f6aa8e6e095b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
