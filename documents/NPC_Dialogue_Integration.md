@@ -28,6 +28,8 @@ The beach now connects this contract to rhythm challenges. See
   hidden. This artwork does not grant records or change challenge IDs.
 - Existing `Open`, `Advance`, `Close`, movement-lock and dialogue-finished
   contracts are preserved. Legacy test canvases without a presentation still work.
+- The `E TALK` prompt follows the nearest visible NPC in range. The E key
+  selects the same NPC. The prompt hides while the dialogue is open.
 - The old prototype prefab-builder menu rebuilds the legacy template; do not use
   it to overwrite the authored styled prefab.
 

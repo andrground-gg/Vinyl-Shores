@@ -11,6 +11,7 @@ namespace VinylShores.Dialogue
     {
         [SerializeField] private DialogueLocation location;
         [SerializeField] private bool nameplate;
+        [SerializeField] private bool interactionPrompt;
         [SerializeField] private bool materialBorder;
         public DialogueLocation Location { get => location; set { location = value; SetVerticesDirty(); } }
         public bool Nameplate { get => nameplate; set { nameplate = value; SetVerticesDirty(); } }
@@ -63,6 +64,13 @@ namespace VinylShores.Dialogue
             Color dark = Hex(stone ? 0x423D36u : forest ? 0x4A2C22u : 0x855937u);
             Color rail = Hex(stone ? 0x8B8477u : forest ? 0x99572Fu : 0xDEA966u);
             Color light = Hex(stone ? 0xBBB2A1u : forest ? 0xCB9255u : 0xF5D393u);
+            if (interactionPrompt)
+            {
+                Color face = stone ? Hex(0xE2DFE9) : forest ? Hex(0xDBE3AB) : Cream;
+                DrawPrompt(mesh, r, rail, face);
+                return;
+            }
+
             // Round the far edges so the last tile also ends on the portrait's grid.
             r.width = Mathf.Floor(r.width / Pixel) * Pixel;
             r.height = Mathf.Floor(r.height / Pixel) * Pixel;
@@ -270,6 +278,21 @@ namespace VinylShores.Dialogue
                 2 => new Rect(rect.xMin + inset, rect.yMin + along, depth, width),
                 _ => new Rect(rect.xMax - inset - depth, rect.yMin + along, depth, width)
             };
+        }
+
+        private void DrawPrompt(VertexHelper mesh, Rect r, Color rail, Color face)
+        {
+            // The pointer occupies the bottom eight units of the same rectangle.
+            float x = r.center.x;
+            Quad(mesh, new Rect(x - 2, r.yMin, 4, 2), Ink);
+            Quad(mesh, new Rect(x - 4, r.yMin + 2, 8, 2), Ink);
+            Quad(mesh, new Rect(x - 6, r.yMin + 4, 12, 4), Ink);
+            Rect body = new Rect(r.x, r.y + 8, r.width, r.height - 8);
+            Step(mesh, body, Ink, 4);
+            Step(mesh, Inset(body, 2), rail, 2);
+            Step(mesh, Inset(body, 4), face, 2);
+            Quad(mesh, new Rect(x - 2, r.yMin + 4, 4, 2), rail);
+            Quad(mesh, new Rect(x - 4, r.yMin + 6, 8, 6), rail);
         }
 
         private static Rect Inset(Rect r, float n) => new Rect(r.x + n, r.y + n, r.width - n * 2, r.height - n * 2);
