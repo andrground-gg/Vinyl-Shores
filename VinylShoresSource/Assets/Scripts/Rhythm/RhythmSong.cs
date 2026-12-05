@@ -67,6 +67,8 @@ namespace VinylShores.Rhythm
     {
         [SerializeField] private AudioClip track;
         [SerializeField] private string trackTitle;
+        [Tooltip("Collectible record artwork for this song. Use a Point-filtered pixel sprite.")]
+        [SerializeField] private Sprite recordSprite;
         [SerializeField] private RhythmLocation location;
         [SerializeField, Min(1)] private double bpm = 100;
         [Tooltip("Time of beat zero from the start of the audio file, in seconds. Not device calibration.")]
@@ -74,6 +76,8 @@ namespace VinylShores.Rhythm
         [Tooltip("Extra individual notes, combined with pattern placements.")]
         [SerializeField] private List<RhythmNote> notes = new List<RhythmNote>();
         [SerializeField] private List<RhythmPatternPlacement> patterns = new List<RhythmPatternPlacement>();
+
+        public Sprite RecordSprite => recordSprite;
 
         public bool TryCreateChart(out RhythmChart chart, out string error)
         {

@@ -6,9 +6,10 @@ using UnityEngine.UI;
 namespace VinylShores.Dialogue
 {
     /// <summary>
-    /// Minimal screen-space dialogue UI built with legacy uGUI Text so it does
-    /// not depend on imported fonts, TMP or imported sprite settings.
+    /// Dialogue state and interaction prompt. Uses the authored pixel presentation
+    /// when assigned, with a legacy uGUI fallback for standalone prototypes.
     /// </summary>
+    [DefaultExecutionOrder(110)]
     [DisallowMultipleComponent]
     public sealed class DialogueUI : MonoBehaviour
     {
@@ -30,14 +31,24 @@ namespace VinylShores.Dialogue
         [SerializeField] private Text hintText;
         [SerializeField] private GameObject promptRoot;
         [SerializeField] private Text promptText;
+        [SerializeField] private DialoguePresentation presentation;
+
+        private Sprite fallbackPortrait;
+        private Sprite recordArtwork;
+
+        public void SetAppearance(DialogueAppearance appearance)
+        {
+            fallbackPortrait = appearance != null ? appearance.Portrait : null;
+            recordArtwork = appearance != null ? appearance.RecordArtwork : null;
+        }
 
         private DialogueLine[] currentLines;
         private int currentIndex;
         private int openedFrame = -1;
+        private bool interactionSuspended;
 
-        private readonly HashSet<DialogueInteractable> promptRequesters =
+        private readonly HashSet<DialogueInteractable> interactables =
             new HashSet<DialogueInteractable>();
-        private bool promptVisible;
 
         /// <summary>True while a dialogue is being displayed.</summary>
         public bool IsOpen { get; private set; }
@@ -61,9 +72,6 @@ namespace VinylShores.Dialogue
 
         private void OnDisable()
         {
-            promptRequesters.Clear();
-            promptVisible = false;
-
             if (promptRoot != null)
             {
                 promptRoot.SetActive(false);
@@ -95,8 +103,8 @@ namespace VinylShores.Dialogue
             }
 
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1600f, 900f);
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.referenceResolution = presentation != null ? new Vector2(1280f, 720f) : new Vector2(1600f, 900f);
+            scaler.matchWidthOrHeight = presentation != null ? 1f : 0.5f;
 
             if (panel == null)
             {
@@ -143,7 +151,6 @@ namespace VinylShores.Dialogue
                 panel.SetActive(false);
             }
 
-            promptVisible = false;
             if (promptRoot != null)
             {
                 promptRoot.SetActive(false);
@@ -219,6 +226,10 @@ namespace VinylShores.Dialogue
                 portraitImage.enabled = false;
             }
 
+            if (presentation != null) presentation.Clear();
+            fallbackPortrait = null;
+            recordArtwork = null;
+
             if (panel != null)
             {
                 panel.SetActive(false);
@@ -233,33 +244,42 @@ namespace VinylShores.Dialogue
             }
         }
 
-        /// <summary>
-        /// Registers or clears an NPC's request to show the interaction prompt.
-        /// The prompt stays visible while at least one NPC requests it and no
-        /// dialogue is open.
-        /// </summary>
-        public void SetPromptRequest(DialogueInteractable requester, bool wantsPrompt)
+        internal void RegisterInteractable(DialogueInteractable npc) => interactables.Add(npc);
+        internal void UnregisterInteractable(DialogueInteractable npc) => interactables.Remove(npc);
+
+        internal void SetInteractionSuspended(bool suspended)
         {
-            if (requester == null)
-            {
-                return;
-            }
-
-            if (wantsPrompt)
-            {
-                promptRequesters.Add(requester);
-            }
-            else
-            {
-                promptRequesters.Remove(requester);
-            }
-
-            if (promptRoot == null)
-            {
-                BuildUIIfNeeded();
-            }
-
+            interactionSuspended = suspended;
             RefreshPrompt();
+        }
+
+        private void LateUpdate() => RefreshPrompt();
+
+        internal DialogueInteractable FindInteractionTarget(out Vector2 promptPosition)
+        {
+            promptPosition = default;
+            if (!isActiveAndEnabled || IsOpen || interactionSuspended) return null;
+
+            DialogueInteractable nearest = null;
+            float nearestDistance = float.PositiveInfinity;
+            Camera camera = presentation != null ? Camera.main : null;
+
+            foreach (var npc in interactables)
+            {
+                if (npc == null || !npc.TryGetInteractionDistance(out float distance)) continue;
+                bool tied = nearest != null && Mathf.Approximately(distance, nearestDistance);
+                if (tied ? npc.GetInstanceID() > nearest.GetInstanceID() : distance >= nearestDistance)
+                    continue;
+
+                Vector2 position = default;
+                if (presentation != null && !presentation.TryGetPromptPosition(npc, camera, out position))
+                    continue;
+
+                nearest = npc;
+                nearestDistance = distance;
+                promptPosition = position;
+            }
+            return nearest;
         }
 
         private void RefreshPrompt()
@@ -269,25 +289,24 @@ namespace VinylShores.Dialogue
                 return;
             }
 
-            promptRequesters.RemoveWhere(requester => requester == null);
-
-            bool shouldShow = !IsOpen && promptRequesters.Count > 0;
-            if (shouldShow == promptVisible)
-            {
-                return;
-            }
-
-            promptVisible = shouldShow;
-            promptRoot.SetActive(shouldShow);
+            bool shouldShow = FindInteractionTarget(out Vector2 position) != null;
+            if (shouldShow && presentation != null) presentation.PositionPrompt(position);
+            if (promptRoot.activeSelf != shouldShow) promptRoot.SetActive(shouldShow);
         }
 
         private void RenderCurrentLine()
         {
             DialogueLine line = currentLines[currentIndex];
 
+            if (presentation != null)
+            {
+                presentation.Render(line, fallbackPortrait, recordArtwork, currentIndex == currentLines.Length - 1);
+                return;
+            }
+
             if (portraitImage != null)
             {
-                Sprite portrait = line != null ? line.portrait : null;
+                Sprite portrait = line != null && line.portrait != null ? line.portrait : fallbackPortrait;
                 portraitImage.sprite = portrait;
                 portraitImage.enabled = portrait != null;
             }

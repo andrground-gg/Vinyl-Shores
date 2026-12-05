@@ -10,9 +10,28 @@ The standalone prototype covers two repeatable NPCs (`Old Spin` and
 `Dock Worker`) in `Assets/Scenes/DialogueTest.unity`. It is a standalone test
 scene and is not part of the build settings yet.
 
-The rhythm challenge is **not implemented** in the repository. This document
-defines the hook and the expected contract so the rhythm work can plug in
-without changing the dialogue code.
+The beach now connects this contract to rhythm challenges. See
+`Beach_Record_Loop.md` for the current challenge and reward flow.
+
+## Location presentation (variant 08)
+
+- `DialogueCanvas` has a `DialoguePresentation`: choose Beach, Forest or Mountains
+  in its Location field. Beach and the forest scenes are configured; Mountains
+  is available for the future mountain scene.
+- The bottom window uses sand, wood or stone by location. A small optional
+  record overlaps the square portrait frame at its lower-right corner.
+- Add `DialogueAppearance` to an NPC and assign its original Ninja Adventure
+  portrait. A line's explicit portrait still takes priority. The copies under
+  `Assets/Art/Dialogue` preserve the original PNG pixels and use Point filtering.
+- Assign a Song to use its `RecordSprite`. For guardians without a song yet,
+  assign Record Artwork directly. Ordinary NPCs leave both empty; the disc is
+  hidden. This artwork does not grant records or change challenge IDs.
+- Existing `Open`, `Advance`, `Close`, movement-lock and dialogue-finished
+  contracts are preserved. Legacy test canvases without a presentation still work.
+- The `E TALK` prompt follows the nearest visible NPC in range. The E key
+  selects the same NPC. The prompt hides while the dialogue is open.
+- The old prototype prefab-builder menu rebuilds the legacy template; do not use
+  it to overwrite the authored styled prefab.
 
 ## Files
 

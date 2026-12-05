@@ -41,10 +41,20 @@ namespace VinylShores.Dialogue
         private bool dialogueOwner;
         private bool notifyWhenClosed;
         private IDialogueSource source;
+        private SpriteRenderer promptRenderer;
+
+        internal Transform Player => player;
+        internal bool IsShowingDialogue => dialogueOwner && ui != null && ui.isActiveAndEnabled && ui.IsOpen;
+
+        internal void SetInteractionSuspended(bool suspended)
+        {
+            if (ui != null) ui.SetInteractionSuspended(suspended);
+        }
 
         private void Awake()
         {
             source = GetComponent<IDialogueSource>();
+            promptRenderer = GetComponentInChildren<SpriteRenderer>();
             ResolveSceneReferences();
             CacheMovementLock();
         }
@@ -114,11 +124,6 @@ namespace VinylShores.Dialogue
             {
                 SetMovementLocked(false);
             }
-
-            if (ui != null)
-            {
-                ui.SetPromptRequest(this, false);
-            }
         }
 
         private void Update()
@@ -129,13 +134,6 @@ namespace VinylShores.Dialogue
                 SubscribeToUI();
                 nextReferenceResolveFrame = Time.frameCount + 30;
             }
-
-            if (ui == null || player == null)
-            {
-                return;
-            }
-
-            ui.SetPromptRequest(this, IsPlayerInRange());
         }
 
         private void HandleInteractStarted(InputAction.CallbackContext context)
@@ -175,7 +173,7 @@ namespace VinylShores.Dialogue
                 return;
             }
 
-            if (!IsPlayerInRange() || !IsNearestInRange())
+            if (ui.FindInteractionTarget(out _) != this)
             {
                 return;
             }
@@ -207,7 +205,7 @@ namespace VinylShores.Dialogue
 
             dialogueOwner = true;
             notifyWhenClosed = notifyFinished;
-            ui.SetPromptRequest(this, false);
+            ui.SetAppearance(GetComponent<DialogueAppearance>());
             ui.Open(selectedLines);
 
             if (!ui.IsOpen)
@@ -239,61 +237,27 @@ namespace VinylShores.Dialogue
             }
         }
 
-        private bool IsPlayerInRange()
+        internal bool TryGetInteractionDistance(out float distanceSquared)
         {
-            if (player == null)
-            {
+            distanceSquared = float.PositiveInfinity;
+            if (!isActiveAndEnabled || player == null || interactAction == null || !interactAction.enabled)
                 return false;
-            }
-
-            float radius = Mathf.Max(0f, interactionRadius);
-            return DistanceSquaredToPlayer() <= radius * radius;
-        }
-
-        private float DistanceSquaredToPlayer()
-        {
-            if (player == null)
-            {
-                return float.PositiveInfinity;
-            }
+            if (source == null && (lines == null || lines.Length == 0)) return false;
 
             Vector2 delta = (Vector2)player.position - (Vector2)transform.position;
-            return delta.sqrMagnitude;
+            distanceSquared = delta.sqrMagnitude;
+            float radius = Mathf.Max(0f, interactionRadius);
+            return distanceSquared <= radius * radius;
         }
 
-        /// <summary>
-        /// True when no other active NPC sharing the same player is closer to
-        /// it. Exact ties are broken by instance ID so only one NPC handles the
-        /// press.
-        /// </summary>
-        private bool IsNearestInRange()
+        internal Bounds PromptBounds
         {
-            float myDistance = DistanceSquaredToPlayer();
-            DialogueInteractable[] all = FindObjectsByType<DialogueInteractable>(
-                FindObjectsInactive.Exclude,
-                FindObjectsSortMode.None);
-
-            for (int i = 0; i < all.Length; i++)
+            get
             {
-                DialogueInteractable other = all[i];
-                if (other == this ||
-                    !other.isActiveAndEnabled ||
-                    other.player != player ||
-                    !other.IsPlayerInRange())
-                {
-                    continue;
-                }
-
-                float otherDistance = other.DistanceSquaredToPlayer();
-                if (otherDistance < myDistance ||
-                    (Mathf.Approximately(otherDistance, myDistance) &&
-                     other.GetInstanceID() < GetInstanceID()))
-                {
-                    return false;
-                }
+                if (promptRenderer != null && promptRenderer.enabled && promptRenderer.sprite != null)
+                    return promptRenderer.bounds;
+                return new Bounds(transform.position, Vector3.up);
             }
-
-            return true;
         }
 
         /// <summary>
@@ -341,6 +305,7 @@ namespace VinylShores.Dialogue
             UnsubscribeFromUI();
             subscribedUI = ui;
             ui.Closed += HandleDialogueClosed;
+            ui.RegisterInteractable(this);
         }
 
         private void UnsubscribeFromUI()
@@ -351,6 +316,7 @@ namespace VinylShores.Dialogue
             }
 
             subscribedUI.Closed -= HandleDialogueClosed;
+            subscribedUI.UnregisterInteractable(this);
             subscribedUI = null;
         }
 
