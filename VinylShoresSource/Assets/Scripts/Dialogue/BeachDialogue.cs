@@ -17,6 +17,7 @@ namespace VinylShores.Dialogue
         }
 
         [Header("Old Spin")]
+        [SerializeField] private IslandArea area = IslandArea.Beach;
         [SerializeField] private GuideHint[] guideHints;
         [SerializeField] private DialogueLine[] beachComplete;
 
@@ -70,7 +71,7 @@ namespace VinylShores.Dialogue
 
         private DialogueLine[] GetGuideLines()
         {
-            if (!RecordProgress.TryGetNextMissingRecord(IslandArea.Beach, out var next))
+            if (!RecordProgress.TryGetNextMissingRecord(area, out var next))
                 return beachComplete;
 
             foreach (var hint in guideHints)
