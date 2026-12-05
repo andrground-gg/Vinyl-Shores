@@ -31049,7 +31049,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Audio.BeachAudio
   music: {fileID: 8300000, guid: 85f6a4917ea30e14084886e370d79480, type: 3}
   waves: {fileID: 8300000, guid: 171d825bcfcbd6348b42558927696ba9, type: 3}
-  musicGroup: {fileID: -5084214988298700616, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+  musicGroup: {fileID: -8629290782309261748, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
   ambienceGroup: {fileID: 1909953364740539368, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
 --- !u!1 &767746734
 GameObject:
