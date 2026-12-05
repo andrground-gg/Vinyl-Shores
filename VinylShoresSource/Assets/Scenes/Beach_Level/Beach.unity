@@ -386,6 +386,69 @@ Transform:
   - {fileID: 1393527709}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &191989934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191989928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: beach_1
+--- !u!114 &191989935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191989928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  firstInvitation:
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "Hey, friend. Old Spin sent you? He still remembers the tide, huh."
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "This record's got a good groove. I kept it safe."
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "Think you can keep up with it?"
+  repeatInvitation:
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "The tide's right. Let's ride that groove."
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "Keep the beat and the record is yours."
+  failure:
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "Ah, the beat got away from you. No shame."
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "Shake it off. Try again when you're ready."
+  success:
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "Yeah! That's the groove. Here's the record."
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "There's more of his music out there. I can feel it."
+  replayInvitation:
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "You already got this one, friend."
+  - speaker: "Beach Guardian"
+    portrait: {fileID: 0}
+    text: "Want to ride the rhythm again?"
 --- !u!114 &191989932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,97 +514,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &191989934
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 191989928}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
-  recordId: beach_1
-  onChallengeFailed:
-    m_PersistentCalls:
-      m_Calls: []
-  onRecordGranted:
-    m_PersistentCalls:
-      m_Calls: []
-  onReplayPassed:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &191989935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 191989928}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
-  guideHints: []
-  beachComplete: []
-  requiredRecord: 
-  locked: []
-  firstInvitation:
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: Hey, friend. Old Spin sent you? He still remembers the tide, huh.
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: This record's got a good groove. I kept it safe.
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: Think you can keep up with it?
-  repeatInvitation:
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: The tide's right. Let's ride that groove.
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: Keep the beat and the record is yours.
-  replayInvitation:
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: You already got this one, friend.
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: Want to ride the rhythm again?
-  failure:
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: Ah, the beat got away from you. No shame.
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: Shake it off. Try again when you're ready.
-  success:
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: Yeah! That's the groove. Here's the record.
-  - speaker: Beach Guardian
-    portrait: {fileID: 0}
-    text: There's more of his music out there. I can feel it.
---- !u!114 &191989936
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 191989928}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
-  portrait: {fileID: 21300000, guid: 30dcfec582f2f5d4b8db8118df57b8bd, type: 3}
-  song: {fileID: 11400000, guid: 63acbe867ea14e56ab482dfb8097f145, type: 2}
-  recordArtwork: {fileID: 21300000, guid: 2c0255ce9dba471409bae36749200457, type: 3}
 --- !u!1 &334456902
 GameObject:
   m_ObjectHideFlags: 0
@@ -678,51 +650,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Core.PlayerMovementLock
   movement: {fileID: 0}
---- !u!1 &498978761
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 498978763}
-  - component: {fileID: 498978762}
-  m_Layer: 0
-  m_Name: Spawn_From_Forest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &498978762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 498978761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04279c6971d5f2140ab32761988984c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnId: FromForest
---- !u!4 &498978763
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 498978761}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.5, y: 7.96, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &577941632
 GameObject:
   m_ObjectHideFlags: 0
@@ -9875,55 +9802,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &767746734
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 767746736}
-  - component: {fileID: 767746735}
-  m_Layer: 0
-  m_Name: AudioManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &767746735
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 767746734}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec847ed58247ef749a1c884e2b61938d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Audio.AudioManager
-  mixer: {fileID: 24100000, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
-  musicGroup: {fileID: -5084214988298700616, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
-  sfxGroup: {fileID: -8629140720139579646, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
-  ambienceGroup: {fileID: 1909953364740539368, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
-  defaultMusicFade: 1
---- !u!4 &767746736
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 767746734}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &779302568
 GameObject:
   m_ObjectHideFlags: 0
@@ -10215,54 +10093,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1 &884000001
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 884000002}
-  - component: {fileID: 884000003}
-  m_Layer: 0
-  m_Name: Beach Audio
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &884000002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 884000001}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &884000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 884000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba54ae96a7924fa982167c4e9a01d20f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Audio.BeachAudio
-  music: {fileID: 8300000, guid: 85f6a4917ea30e14084886e370d79480, type: 3}
-  waves: {fileID: 8300000, guid: 171d825bcfcbd6348b42558927696ba9, type: 3}
-  musicGroup: {fileID: -8629290782309261748, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
-  ambienceGroup: {fileID: 1909953364740539368, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
 --- !u!1 &902093751
 GameObject:
   m_ObjectHideFlags: 0
@@ -10299,6 +10129,140 @@ Transform:
   - {fileID: 1542591460}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &902093757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 902093751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  guideHints:
+  - RecordId: beach_1
+    First:
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Well, now. A visitor? The years don't bring many strangers here."
+    - speaker: "Boy"
+      portrait: {fileID: 0}
+      text: "I came looking for inspiration. They say you're a great composer."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "A great composer? That was a long time ago, child."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "I wrote an album once. Then I lost it. Or it lost me."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Since then, I haven't had the strength to write or to search."
+    - speaker: "Boy"
+      portrait: {fileID: 0}
+      text: "I'll help you find your album. In return, help me compose mine."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "A trade? You help an old man, and he helps you?"
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "All right. We have a deal."
+    - speaker: "Boy"
+      portrait: {fileID: 0}
+      text: "Do you remember where you wrote any of them?"
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "The first one... I wrote it with the beach musician."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Head east, then a little south. Look for him out on the sand."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "He may have kept a copy. Ask about the tide and the rhythm."
+    Repeat:
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "The first one was with the beach musician."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Head east, then a little south. Look for him out on the sand."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "He may have kept a copy. Ask about the tide and the rhythm."
+  - RecordId: beach_2
+    First:
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "That label... I know that label. You found it."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Put it here, child. Let me hear it again."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "There's another. I wrote it down on the south side."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "The young islander would know. They keep the songs of the shore."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Go southeast, then follow the sand south to the young islander."
+    Repeat:
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "The next one was with the young islander."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Southeast from here. Follow the sand south."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "They know the songs I wrote for the shore."
+  - RecordId: beach_3
+    First:
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Two. Two of them, back from the sea."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "I can almost hear the whole thing again."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "One more... I wrote it by the stone gate, on the northeast side."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "The knight watched that place. He may keep more than duty."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Ask him for the record. He guards it, not the gate."
+    Repeat:
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "The last one was with the knight."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "Northeast, by the stone gate."
+    - speaker: "Old Spin"
+      portrait: {fileID: 0}
+      text: "He guards the record, not the gate."
+  beachComplete:
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "Three. Three songs I thought the sea had taken."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "I don't know if there are more. I don't even remember writing all of them."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "But these three... these three are home."
+  - speaker: "Boy"
+    portrait: {fileID: 0}
+    text: "We make a good team."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "We do. And I still owe you a song, child."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "Rest first. Then we'll cross the gate and see if the rest of the album is out there."
 --- !u!114 &902093755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10363,359 +10327,6 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &902093757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 902093751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
-  guideHints:
-  - RecordId: beach_1
-    First:
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Well, now. A visitor? The years don't bring many strangers here.
-    - speaker: Boy
-      portrait: {fileID: 0}
-      text: I came looking for inspiration. They say you're a great composer.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: A great composer? That was a long time ago, child.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: I wrote an album once. Then I lost it. Or it lost me.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Since then, I haven't had the strength to write or to search.
-    - speaker: Boy
-      portrait: {fileID: 0}
-      text: I'll help you find your album. In return, help me compose mine.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: A trade? You help an old man, and he helps you?
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: All right. We have a deal.
-    - speaker: Boy
-      portrait: {fileID: 0}
-      text: Do you remember where you wrote any of them?
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: The first one... I wrote it with the beach musician.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Head east, then a little south. Look for him out on the sand.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: He may have kept a copy. Ask about the tide and the rhythm.
-    Repeat:
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: The first one was with the beach musician.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Head east, then a little south. Look for him out on the sand.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: He may have kept a copy. Ask about the tide and the rhythm.
-  - RecordId: beach_2
-    First:
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: That label... I know that label. You found it.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Put it here, child. Let me hear it again.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: There's another. I wrote it down on the south side.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: The young islander would know. They keep the songs of the shore.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Go southeast, then follow the sand south to the young islander.
-    Repeat:
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: The next one was with the young islander.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Southeast from here. Follow the sand south.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: They know the songs I wrote for the shore.
-  - RecordId: beach_3
-    First:
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Two. Two of them, back from the sea.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: I can almost hear the whole thing again.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: One more... I wrote it by the stone gate, on the northeast side.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: The knight watched that place. He may keep more than duty.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Ask him for the record. He guards it, not the gate.
-    Repeat:
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: The last one was with the knight.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: Northeast, by the stone gate.
-    - speaker: Old Spin
-      portrait: {fileID: 0}
-      text: He guards the record, not the gate.
-  beachComplete:
-  - speaker: Old Spin
-    portrait: {fileID: 0}
-    text: Three. Three songs I thought the sea had taken.
-  - speaker: Old Spin
-    portrait: {fileID: 0}
-    text: I don't know if there are more. I don't even remember writing all of them.
-  - speaker: Old Spin
-    portrait: {fileID: 0}
-    text: But these three... these three are home.
-  - speaker: Boy
-    portrait: {fileID: 0}
-    text: We make a good team.
-  - speaker: Old Spin
-    portrait: {fileID: 0}
-    text: We do. And I still owe you a song, child.
-  - speaker: Old Spin
-    portrait: {fileID: 0}
-    text: Rest first. Then we'll cross the gate and see if the rest of the album
-      is out there.
-  requiredRecord: 
-  locked: []
-  firstInvitation: []
-  repeatInvitation: []
-  replayInvitation: []
-  failure: []
-  success: []
---- !u!114 &902093758
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 902093751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
-  portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-  song: {fileID: 0}
-  recordArtwork: {fileID: 0}
---- !u!1001 &1231007592
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 977600617896312885, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_Name
-      value: RecordCollectionHUD
-      objectReference: {fileID: 0}
-    - target: {fileID: 7489023881619146602, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
---- !u!1 &1234421871
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1234421874}
-  - component: {fileID: 1234421875}
-  - component: {fileID: 1234421872}
-  m_Layer: 0
-  m_Name: BeachToForest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1234421872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1234421871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8e1a333d332aad4c9e68dfb5698ed73, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneTransicioner
-  targetScene: Forest
-  targetSpawnID: FromBeach
-  isLocked: 0
-  blocker: {fileID: 0}
---- !u!4 &1234421874
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1234421871}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.52, y: 11.44, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &1234421875
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1234421871}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 3, y: 2}
   m_EdgeRadius: 0
 --- !u!1 &1393527708
 GameObject:
@@ -27450,6 +27061,77 @@ Transform:
   - {fileID: 577941633}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1795418839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795418833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: beach_3
+--- !u!114 &1795418840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795418833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  requiredRecord: beach_2
+  locked:
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "The earlier records must be found before mine."
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "I keep the order, not the gate."
+  firstInvitation:
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "Halt. State your purpose."
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "Old Spin's record lies under my watch. The gate is not my charge."
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "If you would claim it, prove your rhythm."
+  repeatInvitation:
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "You return. Steady your hands."
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "Play, and the record is yours by right."
+  failure:
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "You falter. The record remains with me."
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "Return when your hands are steady."
+  success:
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "Well fought. The last beach record is yours."
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "Tell Old Spin. His shore is whole again."
+  replayInvitation:
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "The record is already yours. I have no quarrel with you."
+  - speaker: "Knight"
+    portrait: {fileID: 0}
+    text: "I can play the song again, if you wish."
 --- !u!114 &1795418837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27515,103 +27197,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1795418839
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1795418833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
-  recordId: beach_3
-  onChallengeFailed:
-    m_PersistentCalls:
-      m_Calls: []
-  onRecordGranted:
-    m_PersistentCalls:
-      m_Calls: []
-  onReplayPassed:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &1795418840
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1795418833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
-  guideHints: []
-  beachComplete: []
-  requiredRecord: beach_2
-  locked:
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: The earlier records must be found before mine.
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: I keep the order, not the gate.
-  firstInvitation:
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: Halt. State your purpose.
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: Old Spin's record lies under my watch. The gate is not my charge.
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: If you would claim it, prove your rhythm.
-  repeatInvitation:
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: You return. Steady your hands.
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: Play, and the record is yours by right.
-  replayInvitation:
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: The record is already yours. I have no quarrel with you.
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: I can play the song again, if you wish.
-  failure:
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: You falter. The record remains with me.
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: Return when your hands are steady.
-  success:
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: Well fought. The last beach record is yours.
-  - speaker: Knight
-    portrait: {fileID: 0}
-    text: Tell Old Spin. His shore is whole again.
---- !u!114 &1795418841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1795418833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
-  portrait: {fileID: 21300000, guid: 3d16eb60ed1fcfb4a92dbb14fcd48b2e, type: 3}
-  song: {fileID: 0}
-  recordArtwork: {fileID: 21300000, guid: a7b6802f68173444ba011c82710ec398, type: 3}
 --- !u!1 &1822106404
 GameObject:
   m_ObjectHideFlags: 0
@@ -31099,7 +30684,7 @@ Transform:
   m_GameObject: {fileID: 2003017545}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.311792, y: -9.50056, z: -10}
+  m_LocalPosition: {x: -9.438552, y: -9.50054, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31282,6 +30867,77 @@ Transform:
   - {fileID: 1696632882}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2071248297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071248291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: beach_2
+--- !u!114 &2071248298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071248291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  requiredRecord: beach_1
+  locked:
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Hey, Old Spin's first song comes first."
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Bring it back, then we'll talk rhythm."
+  firstInvitation:
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Whoa, a new face! Old Spin sent you? He never sends anyone."
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "I've been keeping one of his records safe. Island secret."
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Bet you can't keep up with our rhythm!"
+  repeatInvitation:
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "You came back! Ready for the island beat?"
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Play with me and the record is yours."
+  failure:
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Aw, close! The island beat is tricky, huh?"
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Try again! I'm not going anywhere."
+  success:
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Yes! You got it! Here's the record."
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "There's one more song out there. I can feel it."
+  replayInvitation:
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "You already beat me. That was cool."
+  - speaker: "Islander"
+    portrait: {fileID: 0}
+    text: "Wanna go again? I'll go easy. Maybe."
 --- !u!114 &2071248295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31347,103 +31003,103 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2071248297
+--- !u!1 &884000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 884000002}
+  - component: {fileID: 884000003}
+  m_Layer: 0
+  m_Name: Beach Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &884000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &884000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071248291}
+  m_GameObject: {fileID: 884000001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
-  recordId: beach_2
-  onChallengeFailed:
-    m_PersistentCalls:
-      m_Calls: []
-  onRecordGranted:
-    m_PersistentCalls:
-      m_Calls: []
-  onReplayPassed:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &2071248298
+  m_Script: {fileID: 11500000, guid: ba54ae96a7924fa982167c4e9a01d20f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Audio.BeachAudio
+  music: {fileID: 8300000, guid: 85f6a4917ea30e14084886e370d79480, type: 3}
+  waves: {fileID: 8300000, guid: 171d825bcfcbd6348b42558927696ba9, type: 3}
+  musicGroup: {fileID: -8629290782309261748, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+  ambienceGroup: {fileID: 1909953364740539368, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+--- !u!1 &767746734
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 767746736}
+  - component: {fileID: 767746735}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &767746735
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071248291}
+  m_GameObject: {fileID: 767746734}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
-  guideHints: []
-  beachComplete: []
-  requiredRecord: beach_1
-  locked:
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Hey, Old Spin's first song comes first.
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Bring it back, then we'll talk rhythm.
-  firstInvitation:
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Whoa, a new face! Old Spin sent you? He never sends anyone.
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: I've been keeping one of his records safe. Island secret.
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Bet you can't keep up with our rhythm!
-  repeatInvitation:
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: You came back! Ready for the island beat?
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Play with me and the record is yours.
-  replayInvitation:
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: You already beat me. That was cool.
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Wanna go again? I'll go easy. Maybe.
-  failure:
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Aw, close! The island beat is tricky, huh?
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Try again! I'm not going anywhere.
-  success:
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: Yes! You got it! Here's the record.
-  - speaker: Islander
-    portrait: {fileID: 0}
-    text: There's one more song out there. I can feel it.
---- !u!114 &2071248299
-MonoBehaviour:
+  m_Script: {fileID: 11500000, guid: ec847ed58247ef749a1c884e2b61938d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Audio.AudioManager
+  mixer: {fileID: 24100000, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+  musicGroup: {fileID: -5084214988298700616, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+  sfxGroup: {fileID: -8629140720139579646, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+  ambienceGroup: {fileID: 1909953364740539368, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+  defaultMusicFade: 1
+--- !u!4 &767746736
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071248291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
-  portrait: {fileID: 21300000, guid: 44612f52e64db3a4188778a9b7ed8f4e, type: 3}
-  song: {fileID: 0}
-  recordArtwork: {fileID: 21300000, guid: 03e4bc79ef139564ebb8a71a38cfce0a, type: 3}
+  m_GameObject: {fileID: 767746734}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2087541858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31563,3 +31219,300 @@ SceneRoots:
   - {fileID: 1234421874}
   - {fileID: 498978763}
   - {fileID: 1231007592}
+--- !u!1 &498978761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 498978763}
+  - component: {fileID: 498978762}
+  m_Layer: 0
+  m_Name: Spawn_From_Forest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &498978762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 498978761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04279c6971d5f2140ab32761988984c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnId: FromForest
+--- !u!4 &498978763
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 498978761}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9.5, y: 7.96, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1234421871
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1234421874}
+  - component: {fileID: 1234421875}
+  - component: {fileID: 1234421872}
+  m_Layer: 0
+  m_Name: BeachToForest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1234421872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234421871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8e1a333d332aad4c9e68dfb5698ed73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransicioner
+  targetScene: Forest
+  targetSpawnID: FromBeach
+  isLocked: 0
+  blocker: {fileID: 0}
+--- !u!4 &1234421874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234421871}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9.52, y: 11.44, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1234421875
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234421871}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 3, y: 2}
+  m_EdgeRadius: 0
+--- !u!114 &191989936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191989928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 30dcfec582f2f5d4b8db8118df57b8bd, type: 3}
+  song: {fileID: 11400000, guid: 63acbe867ea14e56ab482dfb8097f145, type: 2}
+  recordArtwork: {fileID: 21300000, guid: 2c0255ce9dba471409bae36749200457, type: 3}
+--- !u!114 &902093758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 902093751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+  song: {fileID: 0}
+  recordArtwork: {fileID: 0}
+--- !u!1001 &1231007592
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 977600617896312885, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_Name
+      value: RecordCollectionHUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+--- !u!114 &1795418841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795418833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 3d16eb60ed1fcfb4a92dbb14fcd48b2e, type: 3}
+  song: {fileID: 0}
+  recordArtwork: {fileID: 21300000, guid: a7b6802f68173444ba011c82710ec398, type: 3}
+--- !u!114 &2071248299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071248291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 44612f52e64db3a4188778a9b7ed8f4e, type: 3}
+  song: {fileID: 0}
+  recordArtwork: {fileID: 21300000, guid: 03e4bc79ef139564ebb8a71a38cfce0a, type: 3}
