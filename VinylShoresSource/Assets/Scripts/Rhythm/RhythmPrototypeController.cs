@@ -14,6 +14,7 @@ namespace VinylShores.Rhythm
         [Header("Track")]
         [SerializeField] private RhythmSong song;
         [SerializeField] private RhythmSong beachSong;
+        [SerializeField] private RhythmSong beachSong2;
         [SerializeField] private AudioSource countInSource;
         [SerializeField] private AudioSource musicSource;
         [SerializeField, Min(0.1f)] private double leadSeconds = 2.4;
@@ -118,9 +119,9 @@ namespace VinylShores.Rhythm
             }
             foreach (var source in countSources) ConfigureSource(source);
             foreach (var lane in lanes) lane.Initialize();
-            bool beachChallenge = BeachRhythmSession.IsActive;
-            calibrationPreferenceKey = beachChallenge ? BeachSongCalibrationPreference : CalibrationPreference;
-            defaultVisualDelayMilliseconds = beachChallenge ? BeachSongDefaultDelayMilliseconds : visualDelayMilliseconds;
+            bool usesBeachCalibration = BeachRhythmSession.IsActive || (song != null && (song == beachSong || song == beachSong2));
+            calibrationPreferenceKey = usesBeachCalibration ? BeachSongCalibrationPreference : CalibrationPreference;
+            defaultVisualDelayMilliseconds = usesBeachCalibration ? BeachSongDefaultDelayMilliseconds : visualDelayMilliseconds;
             SetVisualDelay(PlayerPrefs.GetFloat(calibrationPreferenceKey, defaultVisualDelayMilliseconds));
             leftAction = new InputAction("RhythmLeft", InputActionType.Button, "<Keyboard>/leftArrow");
             rightAction = new InputAction("RhythmRight", InputActionType.Button, "<Keyboard>/rightArrow");
@@ -160,7 +161,9 @@ namespace VinylShores.Rhythm
 
         private bool PrepareSong()
         {
-            RhythmSong selectedSong = BeachRhythmSession.IsActive ? beachSong : song;
+            RhythmSong selectedSong = song;
+            if (BeachRhythmSession.IsActive)
+                selectedSong = BeachRhythmSession.ActiveChallengeId == "beach_2" ? beachSong2 : beachSong;
             if (selectedSong == null)
             {
                 FailLoading("Assign a Rhythm Song asset on RhythmPlayback.");
