@@ -189,6 +189,7 @@ namespace VinylShores.Rhythm
         private double bestPercentage;
         public static Sprite OpponentSprite => current != null ? current.opponentSprite : null;
         public static bool IsActive => current != null;
+        public static string ActiveChallengeId => current != null ? current.challengeId : null;
 
         /// <summary>Opens the rhythm scene. Returns false if a challenge is already open or the scene is missing.</summary>
         public static bool StartChallenge(Scene beachScene, Sprite sprite, string challengeId = "",
