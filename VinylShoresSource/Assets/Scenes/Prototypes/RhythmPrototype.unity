@@ -14726,6 +14726,7 @@ MonoBehaviour:
   song: {fileID: 11400000, guid: 51dc8278fbcb4f25a24beddb44496611, type: 2}
   beachSong: {fileID: 11400000, guid: 63acbe867ea14e56ab482dfb8097f145, type: 2}
   beachSong2: {fileID: 11400000, guid: 51dc8278fbcb4f25a24beddb44496611, type: 2}
+  beachSong3: {fileID: 11400000, guid: 2aea16d183cc4ddea3e0a57f840fb037, type: 2}
   countInSource: {fileID: 24030879}
   musicSource: {fileID: 1150491095}
   leadSeconds: 2.4

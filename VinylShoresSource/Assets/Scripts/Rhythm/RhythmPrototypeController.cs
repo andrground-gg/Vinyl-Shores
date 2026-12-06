@@ -15,6 +15,7 @@ namespace VinylShores.Rhythm
         [SerializeField] private RhythmSong song;
         [SerializeField] private RhythmSong beachSong;
         [SerializeField] private RhythmSong beachSong2;
+        [SerializeField] private RhythmSong beachSong3;
         [SerializeField] private AudioSource countInSource;
         [SerializeField] private AudioSource musicSource;
         [SerializeField, Min(0.1f)] private double leadSeconds = 2.4;
@@ -119,7 +120,8 @@ namespace VinylShores.Rhythm
             }
             foreach (var source in countSources) ConfigureSource(source);
             foreach (var lane in lanes) lane.Initialize();
-            bool usesBeachCalibration = BeachRhythmSession.IsActive || (song != null && (song == beachSong || song == beachSong2));
+            bool usesBeachCalibration = BeachRhythmSession.IsActive ||
+                (song != null && (song == beachSong || song == beachSong2 || song == beachSong3));
             calibrationPreferenceKey = usesBeachCalibration ? BeachSongCalibrationPreference : CalibrationPreference;
             defaultVisualDelayMilliseconds = usesBeachCalibration ? BeachSongDefaultDelayMilliseconds : visualDelayMilliseconds;
             SetVisualDelay(PlayerPrefs.GetFloat(calibrationPreferenceKey, defaultVisualDelayMilliseconds));
@@ -163,7 +165,12 @@ namespace VinylShores.Rhythm
         {
             RhythmSong selectedSong = song;
             if (BeachRhythmSession.IsActive)
-                selectedSong = BeachRhythmSession.ActiveChallengeId == "beach_2" ? beachSong2 : beachSong;
+                selectedSong = BeachRhythmSession.ActiveChallengeId switch
+                {
+                    "beach_2" => beachSong2,
+                    "beach_3" => beachSong3,
+                    _ => beachSong
+                };
             if (selectedSong == null)
             {
                 FailLoading("Assign a Rhythm Song asset on RhythmPlayback.");
