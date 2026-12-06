@@ -31298,6 +31298,7 @@ MonoBehaviour:
   targetSpawnID: FromBeach
   isLocked: 0
   blocker: {fileID: 0}
+  beachRecordsGate: {fileID: 1234421875}
 --- !u!4 &1234421874
 Transform:
   m_ObjectHideFlags: 0
