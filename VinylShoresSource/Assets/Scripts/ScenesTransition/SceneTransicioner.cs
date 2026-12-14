@@ -14,6 +14,11 @@ public class SceneTransicioner : MonoBehaviour
     private bool IsLocked => isLocked ||
         (beachRecordsGate != null && !RecordProgress.IsAreaComplete(IslandArea.Beach));
 
+    private bool transitioning;
+
+    /// <summary>True when the passage is open and crossing it loads the target scene.</summary>
+    public bool IsOpen => !IsLocked;
+
     private void OnEnable()
     {
         if (beachRecordsGate == null)
@@ -37,9 +42,13 @@ public class SceneTransicioner : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (IsLocked || !other.CompareTag("Player"))
+        if (transitioning || IsLocked || !other.CompareTag("Player"))
             return;
 
+        // Load once, even if several player colliders touch the trigger in the same frame.
+        transitioning = true;
+        Debug.Log($"[Scene transition] Loading {targetScene} at '{targetSpawnID}'. " +
+                  $"Records kept in session: {RecordProgress.CollectedCount}/{RecordCatalog.Count}.", this);
         SpawnPoint.NextSpawnId = targetSpawnID;
         SceneManager.LoadScene(targetScene);
     }
