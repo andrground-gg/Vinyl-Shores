@@ -10263,6 +10263,26 @@ MonoBehaviour:
   - speaker: "Old Spin"
     portrait: {fileID: 0}
     text: "Rest first. Then we'll cross the gate and see if the rest of the album is out there."
+  beachCompleteGateOpen:
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "Three. Three songs I thought the sea had taken."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "I don't know if there are more. I don't even remember writing all of them."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "But these three... these three are home."
+  - speaker: "Boy"
+    portrait: {fileID: 0}
+    text: "We make a good team."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "We do. And I still owe you a song, child."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "The gate is open. Rest, then we'll see what else is out there."
+  beachExit: {fileID: 1234421872}
 --- !u!114 &902093755
 MonoBehaviour:
   m_ObjectHideFlags: 0
