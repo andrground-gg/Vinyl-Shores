@@ -10263,6 +10263,26 @@ MonoBehaviour:
   - speaker: "Old Spin"
     portrait: {fileID: 0}
     text: "Rest first. Then we'll cross the gate and see if the rest of the album is out there."
+  beachCompleteGateOpen:
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "Three. Three songs I thought the sea had taken."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "I don't know if there are more. I don't even remember writing all of them."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "But these three... these three are home."
+  - speaker: "Boy"
+    portrait: {fileID: 0}
+    text: "We make a good team."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "We do. And I still owe you a song, child."
+  - speaker: "Old Spin"
+    portrait: {fileID: 0}
+    text: "The gate is open. Rest, then we'll see what else is out there."
+  beachExit: {fileID: 1234421872}
 --- !u!114 &902093755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31049,7 +31069,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Audio.BeachAudio
   music: {fileID: 8300000, guid: 85f6a4917ea30e14084886e370d79480, type: 3}
   waves: {fileID: 8300000, guid: 171d825bcfcbd6348b42558927696ba9, type: 3}
-  musicGroup: {fileID: -5084214988298700616, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
+  musicGroup: {fileID: -8629290782309261748, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
   ambienceGroup: {fileID: 1909953364740539368, guid: 116f6f597c7c0a54097c11516149e3e3, type: 2}
 --- !u!1 &767746734
 GameObject:
@@ -31298,6 +31318,7 @@ MonoBehaviour:
   targetSpawnID: FromBeach
   isLocked: 0
   blocker: {fileID: 0}
+  beachRecordsGate: {fileID: 1234421875}
 --- !u!4 &1234421874
 Transform:
   m_ObjectHideFlags: 0

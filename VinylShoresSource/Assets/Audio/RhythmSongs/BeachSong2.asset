@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c47efada0bd6c6f44904c794adbf7ce5, type: 3}
+  m_Name: BeachSong2
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.RhythmSong
+  track: {fileID: 8300000, guid: 49964e425d2ad1f49b69c879398fa695, type: 3}
+  trackTitle: Beach Song 2
+  recordSprite: {fileID: 21300000, guid: 03e4bc79ef139564ebb8a71a38cfce0a, type: 3}
+  location: 0
+  bpm: 95
+  firstBeatOffsetSeconds: 0
+  notes:
+  - beat: 11.25
+    lane: 0
+  - beat: 23.25
+    lane: 1
+  - beat: 33.75
+    lane: 0
+  - beat: 47
+    lane: 1
+  - beat: 63
+    lane: 1
+  - beat: 79.5
+    lane: 1
+  - beat: 111.25
+    lane: 1
+  - beat: 118
+    lane: 1
+  - beat: 126
+    lane: 1
+  - beat: 143
+    lane: 1
+  - beat: 143.5
+    lane: 0
+  patterns:
+  - pattern: {fileID: 11400000, guid: 12d4204c95064b8c98e21dcb360f6913, type: 2}
+    startBeat: 0
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: c1346ea92dd0446b88f04b82f16cd400, type: 2}
+    startBeat: 4
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 12d4204c95064b8c98e21dcb360f6913, type: 2}
+    startBeat: 8
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 12
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: c1346ea92dd0446b88f04b82f16cd400, type: 2}
+    startBeat: 16
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 12d4204c95064b8c98e21dcb360f6913, type: 2}
+    startBeat: 20
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 6aef8d1b2cdd4d1cae62d05cc168e365, type: 2}
+    startBeat: 24
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 28
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 76962267580d4e2bb9466b73c5f22465, type: 2}
+    startBeat: 32
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: c1346ea92dd0446b88f04b82f16cd400, type: 2}
+    startBeat: 36
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 76962267580d4e2bb9466b73c5f22465, type: 2}
+    startBeat: 40
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 44
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: c1346ea92dd0446b88f04b82f16cd400, type: 2}
+    startBeat: 48
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 6aef8d1b2cdd4d1cae62d05cc168e365, type: 2}
+    startBeat: 52
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 76962267580d4e2bb9466b73c5f22465, type: 2}
+    startBeat: 56
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 60
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 76962267580d4e2bb9466b73c5f22465, type: 2}
+    startBeat: 64
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 59226de9e8f14117a6f383f48336cd39, type: 2}
+    startBeat: 68
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 6aef8d1b2cdd4d1cae62d05cc168e365, type: 2}
+    startBeat: 72
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 76
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 59226de9e8f14117a6f383f48336cd39, type: 2}
+    startBeat: 80
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 12d4204c95064b8c98e21dcb360f6913, type: 2}
+    startBeat: 84
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 59226de9e8f14117a6f383f48336cd39, type: 2}
+    startBeat: 88
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 92
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 6aef8d1b2cdd4d1cae62d05cc168e365, type: 2}
+    startBeat: 96
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 1fd99ae3e5424360b143b7c409008926, type: 2}
+    startBeat: 100
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 76962267580d4e2bb9466b73c5f22465, type: 2}
+    startBeat: 104
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 108
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 59226de9e8f14117a6f383f48336cd39, type: 2}
+    startBeat: 112
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: c1346ea92dd0446b88f04b82f16cd400, type: 2}
+    startBeat: 116
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 59226de9e8f14117a6f383f48336cd39, type: 2}
+    startBeat: 120
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 124
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: 76962267580d4e2bb9466b73c5f22465, type: 2}
+    startBeat: 128
+    mirror: 0
+  - pattern: {fileID: 11400000, guid: 6aef8d1b2cdd4d1cae62d05cc168e365, type: 2}
+    startBeat: 132
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: c1346ea92dd0446b88f04b82f16cd400, type: 2}
+    startBeat: 136
+    mirror: 1
+  - pattern: {fileID: 11400000, guid: a865125c47594c17ac0523ad0cdbdfee, type: 2}
+    startBeat: 140
+    mirror: 0
