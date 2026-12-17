@@ -17,6 +17,7 @@ namespace VinylShores.Dialogue
         }
 
         [Header("Old Spin")]
+        [SerializeField] private IslandArea area = IslandArea.Beach;
         [SerializeField] private GuideHint[] guideHints;
         [SerializeField] private DialogueLine[] beachComplete;
         [Tooltip("Beach-complete lines used once the exit to the Forest is actually open.")]
@@ -74,7 +75,7 @@ namespace VinylShores.Dialogue
 
         private DialogueLine[] GetGuideLines()
         {
-            if (!RecordProgress.TryGetNextMissingRecord(IslandArea.Beach, out var next))
+            if (!RecordProgress.TryGetNextMissingRecord(area, out var next))
                 return beachExit != null && beachExit.IsOpen && beachCompleteGateOpen != null &&
                        beachCompleteGateOpen.Length > 0
                     ? beachCompleteGateOpen
