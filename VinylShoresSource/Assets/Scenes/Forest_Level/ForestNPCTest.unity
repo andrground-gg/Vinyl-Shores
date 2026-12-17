@@ -1607,7 +1607,7 @@ MonoBehaviour:
       text: More than I'd like to admit. The trees were good listeners.
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-      text: The first one I wrote with the hunter. He tapped the beat on his bow.
+      text: One of them I wrote with the hunter. He tapped the beat on his bow.
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
       text: Follow the path north into the meadow. He camps by the big lone tree,
@@ -1623,10 +1623,10 @@ MonoBehaviour:
     First:
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-      text: Four records. The album is coming back to me, piece by piece.
+      text: Four. The album is coming back to me, piece by piece.
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-      text: The next one... an old woman hummed it to me in her hut.
+      text: There's another... an old woman hummed it to me in her hut.
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
       text: Cross the wooden bridge over the river, then follow the winding path
@@ -1645,10 +1645,10 @@ MonoBehaviour:
     First:
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-      text: Five. Only one more in these woods.
+      text: Five. Five of them, home again.
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-      text: The last one I wrote with a quiet monk. He sat with me for days.
+      text: One more... I wrote it with a quiet monk. He sat with me for days.
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
       text: Keep following the path north, past the hut, to the stone arch at the
@@ -1656,20 +1656,20 @@ MonoBehaviour:
     Repeat:
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-      text: The last one was with the monk.
+      text: The last one I remember was with the monk.
     - speaker: Old Spin
       portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
       text: North past the hut, to the stone arch at the end of the path.
   beachComplete:
   - speaker: Old Spin
     portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-    text: Six songs. Half an album, back where it belongs.
+    text: Six. Six songs back from the shore and the trees.
   - speaker: Boy
     portrait: {fileID: 21300000, guid: 3d31f8b6ef4ee7c48a618d5d9b91fe6c, type: 3}
-    text: Only the mountain left.
+    text: Do you remember any more?
   - speaker: Old Spin
     portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
-    text: The mountain... I left the hardest songs up there.
+    text: Up the mountain, maybe. I think I left the hardest songs up there.
   - speaker: Old Spin
     portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
     text: Rest, child. We climb when you're ready.
