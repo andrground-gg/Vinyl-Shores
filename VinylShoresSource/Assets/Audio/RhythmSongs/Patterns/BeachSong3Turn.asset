@@ -16,8 +16,8 @@ MonoBehaviour:
   notes:
   - beat: 0
     lane: 0
-  - beat: 1.5
-    lane: 3
+  - beat: 1
+    lane: 1
   - beat: 2.5
     lane: 1
   - beat: 3

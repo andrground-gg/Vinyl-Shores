@@ -36,9 +36,26 @@ namespace VinylShores.Rhythm
         private double secondsPerBeat = 0.6;
         private double delay;
         private bool running;
+        private float laneGroupHalfWidth;
+        private float positionedViewportWidth;
         public float PlayerEnergy { get; private set; } = 0.5f;
         public float OpponentEnergy => 1 - PlayerEnergy;
         public void SetOpponentSprite(Sprite sprite) => opponent.SetSprite(sprite);
+
+        public void SetLaneGroupWidth(float width)
+        {
+            laneGroupHalfWidth = width * 0.5f;
+            PositionSideElements();
+        }
+
+        private void PositionSideElements()
+        {
+            positionedViewportWidth = viewport.rect.width;
+            float center = (positionedViewportWidth * 0.5f + laneGroupHalfWidth) * 0.5f;
+            player.SetHomeX(-center);
+            opponent.SetHomeX(center);
+            if (combo != null) combo.SetHorizontalPosition(-laneGroupHalfWidth - 110f);
+        }
         public RhythmLocation CurrentLocation { get; private set; }
         public bool IsConfigured
         {
@@ -56,13 +73,13 @@ namespace VinylShores.Rhythm
             }
         }
 
-        public void ApplyChart(RhythmChart chart)
+        public void ApplyLocation(RhythmLocation location)
         {
             ResetView();
-            CurrentLocation = chart.Location;
+            CurrentLocation = location;
             foreach (var theme in themes)
             {
-                if (theme.Location != chart.Location) continue;
+                if (theme.Location != location) continue;
                 backdrop.texture = theme.Backdrop;
                 ground.sprite = theme.Ground;
                 if (trackTitle != null) trackTitle.color = theme.Title;
@@ -129,6 +146,8 @@ namespace VinylShores.Rhythm
         {
             if (!IsConfigured) return;
             FitBackdrop();
+            if (laneGroupHalfWidth > 0 && !Mathf.Approximately(positionedViewportWidth, viewport.rect.width))
+                PositionSideElements();
             double beat = BeatNow;
             PlayerEnergy = running && beat < lowUntilBeat ? Math.Min(baseEnergy, 0.2f) : baseEnergy;
             player.Tick(beat, PlayerEnergy);

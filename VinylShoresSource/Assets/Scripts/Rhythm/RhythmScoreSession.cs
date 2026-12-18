@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace VinylShores.Rhythm
 {
@@ -29,7 +30,8 @@ namespace VinylShores.Rhythm
         private readonly double goodWindow;
         private readonly double hitWindow;
         private readonly RhythmHitResult[] activeHolds;
-        private const double HoldReleaseGrace = 0.06;
+        private readonly Dictionary<int, RhythmHitResult> pendingChords = new Dictionary<int, RhythmHitResult>();
+        private const double ChordPressWindow = 0.085;
         private int earnedPoints;
         private int nextMissCheck;
         private const double BoundaryTolerance = 0.000000001;
@@ -66,7 +68,7 @@ namespace VinylShores.Rhythm
             activeHolds = new RhythmHitResult[chart.LaneCount];
             double lastEnd = chart.GetNote(TotalNotes - 1).TimeSeconds + hitWindow;
             for (int i = 0; i < TotalNotes; i++)
-                lastEnd = Math.Max(lastEnd, chart.GetNote(i).EndSeconds);
+                lastEnd = Math.Max(lastEnd, chart.GetNote(i).EndSeconds + hitWindow);
             LastHitWindowEnd = lastEnd;
         }
 
@@ -77,6 +79,8 @@ namespace VinylShores.Rhythm
             var hold = activeHolds[chart.GetNote(noteIndex).Lane];
             return hold.Rating != RhythmRating.None && hold.NoteIndex == noteIndex;
         }
+
+        public bool IsWaitingForChordPartner(int noteIndex) => pendingChords.ContainsKey(noteIndex);
 
         public void Advance(double songTime)
         {
@@ -89,26 +93,34 @@ namespace VinylShores.Rhythm
                 double missTime = nextMissCheck < TotalNotes
                     ? chart.GetNote(nextMissCheck).TimeSeconds + hitWindow + BoundaryTolerance
                     : double.PositiveInfinity;
-                int finishedLane = -1;
-                double finishTime = songTime;
+                int expiredHoldLane = -1;
+                int expiredChord = -1;
+                double deadline = songTime;
                 for (int lane = 0; lane < activeHolds.Length; lane++)
                 {
                     var hold = activeHolds[lane];
                     if (hold.Rating == RhythmRating.None) continue;
-                    double end = chart.GetNote(hold.NoteIndex).EndSeconds;
-                    if (end > finishTime) continue;
-                    finishedLane = lane;
-                    finishTime = end;
+                    double end = chart.GetNote(hold.NoteIndex).EndSeconds + hitWindow + BoundaryTolerance;
+                    if (end >= deadline) continue;
+                    expiredHoldLane = lane;
+                    deadline = end;
+                }
+                foreach (var pending in pendingChords)
+                {
+                    double end = chart.GetNote(pending.Key).TimeSeconds + pending.Value.ErrorSeconds +
+                        ChordPressWindow + BoundaryTolerance;
+                    if (end >= deadline) continue;
+                    expiredChord = pending.Key;
+                    deadline = end;
                 }
 
                 // Preserve scoring order even when one frame crosses several deadlines.
-                if (missTime < songTime && missTime < finishTime)
-                {
-                    int index = nextMissCheck++;
-                    Resolve(new RhythmHitResult(index, chart.GetNote(index).Lane, RhythmRating.Miss));
-                }
-                else if (finishedLane >= 0)
-                    FinishHold(finishedLane, completed: true);
+                if (missTime < deadline)
+                    MissNote(nextMissCheck++);
+                else if (expiredChord >= 0)
+                    MissNote(expiredChord);
+                else if (expiredHoldLane >= 0)
+                    FinishHold(expiredHoldLane, RhythmRating.Miss, hitWindow);
                 else
                     break;
             }
@@ -133,7 +145,8 @@ namespace VinylShores.Rhythm
                 if (note.TimeSeconds > songTime + hitWindow + BoundaryTolerance) break;
                 if (note.IsHold && songTime >= note.EndSeconds) continue;
                 double distance = Math.Abs(songTime - note.TimeSeconds);
-                if (note.Lane == lane && !IsResolved(i) && distance <= hitWindow + BoundaryTolerance && distance < closestDistance)
+                if (note.Lane == lane && !IsResolved(i) && !IsWaitingForChordPartner(i) &&
+                    distance <= hitWindow + BoundaryTolerance && distance < closestDistance)
                 {
                     closest = i;
                     closestDistance = distance;
@@ -147,12 +160,15 @@ namespace VinylShores.Rhythm
                 Judged?.Invoke(empty);
                 return empty;
             }
-            var rating = closestDistance <= perfectWindow + BoundaryTolerance ? RhythmRating.Perfect :
-                closestDistance <= goodWindow + BoundaryTolerance ? RhythmRating.Good : RhythmRating.Ok;
-            var result = new RhythmHitResult(closest, lane, rating, songTime - chart.GetNote(closest).TimeSeconds);
-            if (chart.GetNote(closest).IsHold)
+            var hitNote = chart.GetNote(closest);
+            int partner = chart.GetChordPartner(closest);
+            var result = new RhythmHitResult(closest, lane, RateError(closestDistance), songTime - hitNote.TimeSeconds);
+            if (hitNote.IsHold)
                 activeHolds[lane] = result;
-            else Resolve(result);
+            else if (partner >= 0)
+                PressChord(result, partner);
+            else
+                Resolve(result);
             return result;
         }
 
@@ -162,17 +178,51 @@ namespace VinylShores.Rhythm
             Advance(songTime);
             var hold = activeHolds[lane];
             if (hold.Rating == RhythmRating.None) return;
-            var note = chart.GetNote(hold.NoteIndex);
-            double grace = Math.Min(HoldReleaseGrace, note.HoldSeconds * 0.25);
-            FinishHold(lane, completed: note.EndSeconds - songTime <= grace);
+            double error = songTime - chart.GetNote(hold.NoteIndex).EndSeconds;
+            FinishHold(lane, RateError(Math.Abs(error)), error);
         }
 
-        private void FinishHold(int lane, bool completed)
+        private void FinishHold(int lane, RhythmRating releaseRating, double error)
         {
             var hold = activeHolds[lane];
             activeHolds[lane] = default;
-            Resolve(completed ? hold : new RhythmHitResult(hold.NoteIndex, lane, RhythmRating.Miss));
+            Resolve(new RhythmHitResult(hold.NoteIndex, lane, WorseRating(hold.Rating, releaseRating), error));
         }
+
+        private void PressChord(RhythmHitResult result, int partner)
+        {
+            if (!pendingChords.TryGetValue(partner, out var first))
+            {
+                pendingChords.Add(result.NoteIndex, result);
+                return;
+            }
+
+            pendingChords.Remove(partner);
+            var rating = Math.Abs(first.ErrorSeconds - result.ErrorSeconds) <= ChordPressWindow + BoundaryTolerance
+                ? WorseRating(first.Rating, result.Rating) : RhythmRating.Miss;
+            Resolve(new RhythmHitResult(partner, first.Lane, rating, first.ErrorSeconds));
+            Resolve(new RhythmHitResult(result.NoteIndex, result.Lane, rating, result.ErrorSeconds));
+        }
+
+        private void MissNote(int index)
+        {
+            int partner = chart.GetChordPartner(index);
+            pendingChords.Remove(index);
+            if (partner >= 0) pendingChords.Remove(partner);
+            Resolve(new RhythmHitResult(index, chart.GetNote(index).Lane, RhythmRating.Miss));
+            if (partner >= 0)
+                Resolve(new RhythmHitResult(partner, chart.GetNote(partner).Lane, RhythmRating.Miss));
+        }
+
+        private RhythmRating RateError(double absoluteError)
+        {
+            if (absoluteError <= perfectWindow + BoundaryTolerance) return RhythmRating.Perfect;
+            if (absoluteError <= goodWindow + BoundaryTolerance) return RhythmRating.Good;
+            return absoluteError <= hitWindow + BoundaryTolerance ? RhythmRating.Ok : RhythmRating.Miss;
+        }
+
+        private static RhythmRating WorseRating(RhythmRating a, RhythmRating b) =>
+            (RhythmRating)Math.Max((int)a, (int)b);
 
         private void Resolve(RhythmHitResult result)
         {

@@ -1,5 +1,7 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using VinylShores.Progress;
 
 /// <summary>
@@ -10,6 +12,44 @@ using VinylShores.Progress;
 public static class BeachExitDebug
 {
     private const string MenuPath = "Tools/Vinyl Shores/Debug/Grant Next Beach Record (1 star)";
+    private static InputAction grantBeachRecords;
+
+    [InitializeOnLoadMethod]
+    private static void InitializeHotkey()
+    {
+        EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+        AssemblyReloadEvents.beforeAssemblyReload += UnbindHotkey;
+        if (EditorApplication.isPlaying) BindHotkey();
+    }
+
+    private static void OnPlayModeStateChanged(PlayModeStateChange state)
+    {
+        if (state == PlayModeStateChange.EnteredPlayMode)
+            BindHotkey();
+        else if (state == PlayModeStateChange.ExitingPlayMode)
+            UnbindHotkey();
+    }
+
+    private static void BindHotkey()
+    {
+        if (grantBeachRecords != null) return;
+        grantBeachRecords = new InputAction("Grant Missing Beach Records", InputActionType.Button, "<Keyboard>/f8");
+        grantBeachRecords.performed += OnGrantBeachRecords;
+        grantBeachRecords.Enable();
+    }
+
+    private static void UnbindHotkey()
+    {
+        grantBeachRecords?.Dispose();
+        grantBeachRecords = null;
+    }
+
+    private static void OnGrantBeachRecords(InputAction.CallbackContext context)
+    {
+        if (!EditorApplication.isPlaying || SceneManager.GetActiveScene().name != "Beach") return;
+        while (RecordProgress.TryGetNextMissingRecord(IslandArea.Beach, out _))
+            GrantNextBeachRecord();
+    }
 
     [MenuItem(MenuPath)]
     public static void GrantNextBeachRecord()

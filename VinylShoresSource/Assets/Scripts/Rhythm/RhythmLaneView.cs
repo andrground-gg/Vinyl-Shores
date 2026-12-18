@@ -18,8 +18,12 @@ namespace VinylShores.Rhythm
         [SerializeField] private float spawnY = 250f;
         [SerializeField] private float exitY = -260f;
 
-        private readonly List<(RectTransform Head, RhythmPixelImage Tail)> notes =
-            new List<(RectTransform, RhythmPixelImage)>();
+        private readonly List<(RectTransform Root, RhythmPixelImage Body, RhythmPixelImage End)> notes =
+            new List<(RectTransform, RhythmPixelImage, RhythmPixelImage)>();
+        private static readonly (Color Border, Color Body, Color End) HoldReady =
+            (new Color32(255, 211, 91, 255), new Color32(202, 123, 33, 255), new Color32(255, 225, 129, 255));
+        private static readonly (Color Border, Color Body, Color End) HoldPressed =
+            (new Color32(107, 255, 196, 255), new Color32(48, 198, 144, 255), new Color32(145, 255, 212, 255));
         private UnityEngine.UI.Image targetImage;
         private Color targetColor;
         private Vector3 targetScale;
@@ -54,18 +58,29 @@ namespace VinylShores.Rhythm
 
         private void AddNoteView()
         {
-            var head = Instantiate(noteTemplate, noteContainer);
-            head.name = "PlaybackNote_" + notes.Count;
-            var tail = new GameObject("Hold Tail", typeof(RectTransform), typeof(RhythmPixelImage))
+            var root = (RectTransform)new GameObject("PlaybackNote_" + notes.Count, typeof(RectTransform)).transform;
+            root.SetParent(noteContainer, false);
+            root.sizeDelta = noteTemplate.rect.size;
+            var body = CreateHoldGraphic("Hold Body", root);
+            body.rectTransform.pivot = new Vector2(0.5f, 0);
+            var end = CreateHoldGraphic("Release Marker", root);
+            end.rectTransform.sizeDelta = noteTemplate.rect.size;
+            var head = Instantiate(noteTemplate, root);
+            head.anchoredPosition = Vector2.zero;
+            head.gameObject.SetActive(true);
+            root.gameObject.SetActive(false);
+            notes.Add((root, body, end));
+        }
+
+        private static RhythmPixelImage CreateHoldGraphic(string objectName, RectTransform parent)
+        {
+            var graphic = new GameObject(objectName, typeof(RectTransform), typeof(RhythmPixelImage))
                 .GetComponent<RhythmPixelImage>();
-            tail.rectTransform.SetParent(head, false);
-            tail.rectTransform.SetAsFirstSibling();
-            tail.rectTransform.pivot = new Vector2(0.5f, 0);
-            tail.rectTransform.anchoredPosition = new Vector2(0, head.rect.height * 0.5f - 4);
-            tail.Shape = RhythmPixelImage.PixelShape.Keycap;
-            tail.raycastTarget = false;
-            head.gameObject.SetActive(false);
-            notes.Add((head, tail));
+            graphic.rectTransform.SetParent(parent, false);
+            graphic.rectTransform.anchoredPosition = Vector2.zero;
+            graphic.Shape = RhythmPixelImage.PixelShape.Keycap;
+            graphic.raycastTarget = false;
+            return graphic;
         }
 
         public double GetNoteY(double noteTime, double songTime, double leadSeconds)
@@ -84,30 +99,34 @@ namespace VinylShores.Rhythm
                 if (chartNote.TimeSeconds - songTime > leadSeconds) break;
 
                 bool holding = session != null && session.IsHolding(i);
-                float y = holding ? HitY : (float)GetNoteY(chartNote.TimeSeconds, songTime, leadSeconds);
+                bool waitingForPartner = session != null && session.IsWaitingForChordPartner(i);
+                float y = holding || waitingForPartner ? HitY : (float)GetNoteY(chartNote.TimeSeconds, songTime, leadSeconds);
                 if (y < exitY) continue;
                 if (visible == notes.Count) AddNoteView();
 
                 var note = notes[visible++];
-                note.Head.anchoredPosition = new Vector2(0, y);
-                float tailEnd = (float)GetNoteY(chartNote.EndSeconds, songTime, leadSeconds);
-                float tailLength = tailEnd - y - note.Tail.rectTransform.anchoredPosition.y;
-                note.Tail.gameObject.SetActive(chartNote.IsHold && tailLength > 0);
-                if (chartNote.IsHold && tailLength > 0)
+                note.Root.anchoredPosition = new Vector2(0, y);
+                float endOffset = (float)GetNoteY(chartNote.EndSeconds, songTime, leadSeconds) - y;
+                note.Body.gameObject.SetActive(chartNote.IsHold && endOffset > 0);
+                note.End.gameObject.SetActive(chartNote.IsHold);
+                if (chartNote.IsHold)
                 {
-                    note.Tail.rectTransform.sizeDelta = new Vector2(24, tailLength);
-                    note.Tail.color = holding ? new Color(0.42f, 1, 0.77f) : targetColor;
-                    note.Tail.Fill = holding ? new Color(0.18f, 0.64f, 0.49f) : new Color(0.17f, 0.35f, 0.46f);
+                    var palette = holding ? HoldPressed : HoldReady;
+                    note.Body.rectTransform.sizeDelta = new Vector2(note.Root.rect.width, Mathf.Max(0, endOffset));
+                    note.Body.color = note.End.color = palette.Border;
+                    note.Body.Fill = palette.Body;
+                    note.End.rectTransform.anchoredPosition = new Vector2(0, endOffset);
+                    note.End.Fill = palette.End;
                 }
-                note.Head.gameObject.SetActive(true);
+                note.Root.gameObject.SetActive(true);
             }
-            for (int i = visible; i < notes.Count; i++) notes[i].Head.gameObject.SetActive(false);
+            for (int i = visible; i < notes.Count; i++) notes[i].Root.gameObject.SetActive(false);
             VisibleNoteCount = visible;
         }
 
         public void Clear()
         {
-            foreach (var note in notes) note.Head.gameObject.SetActive(false);
+            foreach (var note in notes) note.Root.gameObject.SetActive(false);
             VisibleNoteCount = 0;
             ResetFeedback();
         }
@@ -164,16 +183,12 @@ namespace VinylShores.Rhythm
                 if (failedJudgement)
                 {
                     float drop = 1 - Mathf.Pow(1 - p, 3);
-                    textRect.localScale = Vector3.one * Mathf.Lerp(1.08f, 0.92f, drop);
                     textRect.anchoredPosition = judgementPosition + new Vector2(
                         Mathf.Sin(age * 35) * 2 * (1 - p), -9 * drop);
                     textRect.localRotation = Quaternion.Euler(0, 0, -2 * drop);
                 }
                 else
                 {
-                    float pop = Mathf.Sin(p * Mathf.PI);
-                    float enter = Mathf.Lerp(0.88f, 1, Mathf.Clamp01(age / 0.045f));
-                    textRect.localScale = Vector3.one * (enter + 0.16f * pop);
                     textRect.anchoredPosition = judgementPosition + Vector2.up * (7 * Mathf.Sin(p * Mathf.PI));
                     textRect.localRotation = Quaternion.Euler(0, 0, -1.5f * Mathf.Sin(p * Mathf.PI));
                 }

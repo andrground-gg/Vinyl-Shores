@@ -32,6 +32,12 @@ namespace VinylShores.Rhythm
         public bool IsVisible => group != null && group.alpha > 0;
         public bool IsConfigured => group != null && content != null && number != null;
 
+        public void SetHorizontalPosition(float x)
+        {
+            var rect = (RectTransform)group.transform;
+            rect.anchoredPosition = new Vector2(x, rect.anchoredPosition.y);
+        }
+
         private void Initialize()
         {
             if (initialized || !IsConfigured) return;

@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c47efada0bd6c6f44904c794adbf7ce5, type: 3}
+  m_Name: ForestSong1
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.RhythmSong
+  track: {fileID: 8300000, guid: 2886809f16f5cd3428a27a5e26b21192, type: 3}
+  trackTitle: Forest Song 1
+  recordSprite: {fileID: 0}
+  location: 1
+  laneCount: 3
+  bpm: 150
+  firstBeatOffsetSeconds: 0
+  notes:
+  - beat: 0
+    lane: 0
+  - beat: 1.5
+    lane: 1
+  - beat: 3
+    lane: 0
+  - beat: 4
+    lane: 0
+  - beat: 5.5
+    lane: 1
+  - beat: 7
+    lane: 0
+  - beat: 8
+    lane: 1
+  - beat: 9.5
+    lane: 0
+  - beat: 11
+    lane: 1
+  - beat: 12
+    lane: 1
+  - beat: 13.5
+    lane: 0
+  - beat: 15
+    lane: 2
+  - beat: 16
+    lane: 0
+  - beat: 17.5
+    lane: 1
+  - beat: 19
+    lane: 0
+  - beat: 20
+    lane: 0
+  - beat: 21.5
+    lane: 1
+  - beat: 23
+    lane: 2
+  - beat: 24
+    lane: 1
+  - beat: 25.5
+    lane: 0
+  - beat: 27
+    lane: 1
+  - beat: 28
+    lane: 1
+  - beat: 29.5
+    lane: 0
+  - beat: 31
+    lane: 2
+  - beat: 32
+    lane: 0
+  - beat: 33.5
+    lane: 1
+  - beat: 35
+    lane: 0
+  - beat: 36
+    lane: 0
+  - beat: 37.5
+    lane: 1
+  - beat: 39
+    lane: 2
+  - beat: 40
+    lane: 1
+  - beat: 41.5
+    lane: 0
+  - beat: 43
+    lane: 1
+  - beat: 44
+    lane: 1
+  - beat: 45.5
+    lane: 0
+  - beat: 47
+    lane: 2
+  - beat: 48
+    lane: 0
+  - beat: 49.5
+    lane: 1
+  - beat: 51
+    lane: 0
+  - beat: 52
+    lane: 0
+  - beat: 53.5
+    lane: 1
+  - beat: 55
+    lane: 2
+  - beat: 56
+    lane: 1
+  - beat: 57.5
+    lane: 0
+  - beat: 59
+    lane: 1
+  - beat: 60
+    lane: 1
+  - beat: 61.5
+    lane: 0
+  - beat: 63
+    lane: 2
+  - beat: 64
+    lane: 0
+  - beat: 65.5
+    lane: 1
+  - beat: 67
+    lane: 0
+  - beat: 68.5
+    lane: 1
+  - beat: 69.5
+    lane: 1
+  - beat: 71
+    lane: 2
+  - beat: 72
+    lane: 1
+  - beat: 73.5
+    lane: 0
+  - beat: 75
+    lane: 1
+  - beat: 76
+    lane: 1
+  - beat: 77.5
+    lane: 0
+  - beat: 79
+    lane: 2
+  - beat: 80
+    lane: 1
+  - beat: 81.5
+    lane: 0
+  - beat: 83
+    lane: 1
+  - beat: 84
+    lane: 0
+  - beat: 85.5
+    lane: 1
+  - beat: 87
+    lane: 2
+  - beat: 88
+    lane: 1
+  - beat: 89.5
+    lane: 0
+  - beat: 91
+    lane: 1
+  - beat: 92
+    lane: 1
+  - beat: 93.5
+    lane: 0
+  - beat: 95
+    lane: 2
+  - beat: 96
+    lane: 0
+  - beat: 97.5
+    lane: 1
+  - beat: 99
+    lane: 0
+  - beat: 100
+    lane: 0
+  - beat: 101.5
+    lane: 1
+  - beat: 103
+    lane: 2
+  - beat: 104
+    lane: 1
+  - beat: 105.5
+    lane: 0
+  - beat: 107
+    lane: 1
+  - beat: 108
+    lane: 1
+  - beat: 109.5
+    lane: 0
+  - beat: 111
+    lane: 2
+  - beat: 112
+    lane: 0
+  - beat: 113.5
+    lane: 1
+  - beat: 115
+    lane: 0
+  - beat: 116
+    lane: 0
+  - beat: 117.5
+    lane: 1
+  - beat: 119
+    lane: 2
+  - beat: 120
+    lane: 1
+  - beat: 121.5
+    lane: 0
+  - beat: 123
+    lane: 1
+  - beat: 124
+    lane: 1
+  - beat: 125.5
+    lane: 0
+  - beat: 127
+    lane: 2
+  - beat: 128
+    lane: 0
+  - beat: 129.5
+    lane: 1
+  - beat: 131
+    lane: 0
+  - beat: 132
+    lane: 0
+  - beat: 133.5
+    lane: 1
+  - beat: 135
+    lane: 2
+  - beat: 136
+    lane: 1
+  - beat: 137.5
+    lane: 0
+  - beat: 139
+    lane: 1
+  - beat: 140
+    lane: 1
+  - beat: 141.5
+    lane: 0
+  - beat: 143
+    lane: 2
+  - beat: 144
+    lane: 0
+  - beat: 145.5
+    lane: 1
+  - beat: 147
+    lane: 0
+  - beat: 148.5
+    lane: 1
+  - beat: 149.5
+    lane: 1
+  - beat: 151
+    lane: 2
+  - beat: 152
+    lane: 1
+  - beat: 153.5
+    lane: 0
+  - beat: 155
+    lane: 1
+  - beat: 156
+    lane: 1
+  - beat: 157.5
+    lane: 0
+  - beat: 159
+    lane: 2
+  patterns: []
