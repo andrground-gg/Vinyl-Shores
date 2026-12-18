@@ -47,20 +47,24 @@ namespace VinylShores.Dialogue
 
         private void OnEnable()
         {
-            if (challenge == null) return;
-            challenge.onChallengeFailed.AddListener(ShowFailure);
+            if (challenge != null)
+                challenge.onChallengeFailed.AddListener(ShowFailure);
+            else if (beachExit != null)
+                dialogue.onDialogueFinished.AddListener(beachExit.Unlock);
         }
 
         private void OnDisable()
         {
-            if (challenge == null) return;
-            challenge.onChallengeFailed.RemoveListener(ShowFailure);
+            if (challenge != null)
+                challenge.onChallengeFailed.RemoveListener(ShowFailure);
+            else if (beachExit != null)
+                dialogue.onDialogueFinished.RemoveListener(beachExit.Unlock);
         }
 
         public DialogueLine[] GetLines(out bool notifyFinished)
         {
             notifyFinished = false;
-            if (challenge == null) return GetGuideLines();
+            if (challenge == null) return GetGuideLines(out notifyFinished);
 
             if (!string.IsNullOrEmpty(requiredRecord) && !RecordProgress.HasRecord(requiredRecord))
                 return locked;
@@ -73,13 +77,17 @@ namespace VinylShores.Dialogue
             return firstInvitation;
         }
 
-        private DialogueLine[] GetGuideLines()
+        private DialogueLine[] GetGuideLines(out bool notifyFinished)
         {
+            notifyFinished = false;
             if (!RecordProgress.TryGetNextMissingRecord(area, out var next))
+            {
+                notifyFinished = beachExit != null && !beachExit.IsOpen;
                 return beachExit != null && beachExit.IsOpen && beachCompleteGateOpen != null &&
                        beachCompleteGateOpen.Length > 0
                     ? beachCompleteGateOpen
                     : beachComplete;
+            }
 
             foreach (var hint in guideHints)
             {

@@ -48,6 +48,8 @@ namespace VinylShores.Progress
         /// <param name="logRejectedInput">Log unknown ids and out-of-range stars. Automated checks pass false.</param>
         public RecordProgressData(bool logRejectedInput = true) => this.logRejectedInput = logRejectedInput;
 
+        public bool BeachExitOpened { get; private set; }
+
         public int CollectedCount => collected.Count;
         public int MaxTotalStars => RecordCatalog.Count * MaxStarsPerRecord;
 
@@ -77,6 +79,11 @@ namespace VinylShores.Progress
 
         /// <summary>An area is complete when its three records are collected. Stars are irrelevant.</summary>
         public bool IsAreaComplete(IslandArea area) => GetCollectedCount(area) >= RecordCatalog.RecordsPerArea;
+
+        public void OpenBeachExit()
+        {
+            if (IsAreaComplete(IslandArea.Beach)) BeachExitOpened = true;
+        }
 
         /// <summary>First record of the area, in order, that is not collected yet. False when the area is complete.</summary>
         public bool TryGetNextMissingRecord(IslandArea area, out RecordDefinition record)
@@ -127,6 +134,7 @@ namespace VinylShores.Progress
         {
             collected.Clear();
             bestStars.Clear();
+            BeachExitOpened = false;
         }
     }
 }

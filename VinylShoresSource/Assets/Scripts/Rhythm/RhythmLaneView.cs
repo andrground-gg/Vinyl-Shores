@@ -39,13 +39,26 @@ namespace VinylShores.Rhythm
         public bool IsConfigured => noteTemplate != null && noteContainer != null && hitTarget != null &&
             hitPulse != null && judgementText != null;
 
-        public void Initialize()
+        public void Initialize(string alternateKey)
         {
             if (!IsConfigured) throw new InvalidOperationException("Rhythm lane references are missing.");
             targetImage = hitTarget.GetComponent<UnityEngine.UI.Image>();
             if (targetImage != null) targetColor = targetImage.color;
             targetScale = hitTarget.localScale;
             judgementPosition = judgementText.rectTransform.anchoredPosition;
+            var hint = new GameObject("Alternate Key", typeof(RectTransform), typeof(TextMeshProUGUI))
+                .GetComponent<TextMeshProUGUI>();
+            hint.rectTransform.SetParent(hitTarget, false);
+            hint.rectTransform.anchoredPosition = new Vector2(-48, 0);
+            hint.rectTransform.sizeDelta = new Vector2(32, 38);
+            hint.font = judgementText.font;
+            hint.fontSharedMaterial = judgementText.fontSharedMaterial;
+            hint.fontSize = 30;
+            hint.alignment = TextAlignmentOptions.Center;
+            hint.color = new Color(1f, 0.89f, 0.65f);
+            hint.raycastTarget = false;
+            hint.text = alternateKey;
+
             ResetFeedback();
             noteTemplate.gameObject.SetActive(false);
             if (notes.Count > 0) return;

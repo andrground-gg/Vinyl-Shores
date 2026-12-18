@@ -26,6 +26,13 @@ namespace VinylShores.Rhythm
         private int points;
         private int maximum;
         private double percentage;
+        private const int OneStarThreshold = 50;
+        private const int TwoStarThreshold = 70;
+        private const int ThreeStarThreshold = 90;
+
+        public static string StarThresholds =>
+            $"1 star {OneStarThreshold}%    2 stars {TwoStarThreshold}%    3 stars {ThreeStarThreshold}%";
+
         public int EarnedStars { get; private set; }
         public bool IsConfigured => card != null && title != null && message != null && restartButton != null &&
             details != null && score != null && starRoots != null && starRoots.Length == 3 &&
@@ -36,7 +43,7 @@ namespace VinylShores.Rhythm
             Math.Round(percent, MidpointRounding.AwayFromZero), 0, 100);
         public static int StarsForPercentage(double percent)
         {
-            return percent >= 90 ? 3 : percent >= 70 ? 2 : percent >= 50 ? 1 : 0;
+            return percent >= ThreeStarThreshold ? 3 : percent >= TwoStarThreshold ? 2 : percent >= OneStarThreshold ? 1 : 0;
         }
 
         public void ResetView()
@@ -68,7 +75,7 @@ namespace VinylShores.Rhythm
             if (resumeButton == null)
                 resumeButton = CreateButton("ResumeButton", resume);
             if (exit != null && pauseExitButton == null)
-                pauseExitButton = CreateButton("PauseReturnToBeachButton", exit);
+                pauseExitButton = CreateButton("PauseReturnToMapButton", exit);
 
             card.sizeDelta = new Vector2(460, exit != null ? 330 : 270);
             title.sizeDelta = new Vector2(420, 60);
@@ -81,7 +88,7 @@ namespace VinylShores.Rhythm
             float firstRow = exit != null ? 40 : 10;
             LayoutPauseButton(resumeButton, "Resume", firstRow);
             LayoutPauseButton(restartButton.GetComponent<UnityEngine.UI.Button>(), "Restart", firstRow - 68);
-            if (exit != null) LayoutPauseButton(pauseExitButton, "Return to beach", firstRow - 136);
+            if (exit != null) LayoutPauseButton(pauseExitButton, BeachRhythmSession.ReturnLabel, firstRow - 136);
         }
 
         public void SelectResumeButton() => resumeButton.Select();
@@ -143,13 +150,13 @@ namespace VinylShores.Rhythm
         {
             if (!BeachRhythmSession.IsActive || restartButton == null) return;
             if (returnButton == null)
-                returnButton = CreateButton("ReturnToBeachButton", BeachRhythmSession.ReturnToBeach);
+                returnButton = CreateButton("ReturnToMapButton", BeachRhythmSession.ReturnToBeach);
             var rect = (RectTransform)returnButton.transform;
             rect.sizeDelta = resultLayout ? new Vector2(470, 58) : new Vector2(240, 54);
             rect.anchoredPosition = resultLayout ? new Vector2(-255, -218) : new Vector2(-140, -105);
             if (!resultLayout) restartButton.anchoredPosition = new Vector2(140, -105);
             var label = returnButton.GetComponentInChildren<TMP_Text>(true);
-            label.text = "Return to beach";
+            label.text = BeachRhythmSession.ReturnLabel;
             label.fontSize = resultLayout ? 42 : 24;
             returnButton.interactable = true;
             returnButton.gameObject.SetActive(true);
@@ -176,7 +183,7 @@ namespace VinylShores.Rhythm
                     SetStar(i, 0);
                     continue;
                 }
-                double threshold = i == 0 ? 50 : i == 1 ? 70 : 90;
+                double threshold = i == 0 ? OneStarThreshold : i == 1 ? TwoStarThreshold : ThreeStarThreshold;
                 double start = Math.Max(previousEnd, 1.2 * threshold / percentage);
                 previousEnd = start + 0.25;
                 float fill = Mathf.Clamp01((float)((elapsed - start) / 0.25));
