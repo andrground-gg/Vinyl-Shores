@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
-using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using VinylShores.Rhythm;
 
 namespace VinylShores.UI
@@ -23,13 +23,7 @@ namespace VinylShores.UI
     [DisallowMultipleComponent]
     public sealed class ExplorationPauseMenu : MonoBehaviour
     {
-        private const string PanelObjectName = "PausePanel";
-        private const string BoxObjectName = "PauseBox";
-        private const string TitleObjectName = "PauseTitle";
-        private const string HintObjectName = "ControlsHint";
-        private const string ResumeObjectName = "ResumeButton";
-        private const string ResumeLabelObjectName = "Label";
-        private const int SortingOrder = 50;
+        public const string PrefabResourcePath = "UI/PauseCanvas";
 
         private static ExplorationPauseMenu instance;
 
@@ -37,10 +31,9 @@ namespace VinylShores.UI
         [SerializeField] private PlayerMovement movement;
         [SerializeField] private Rigidbody2D body;
 
-        [Header("Generated UI references")]
+        [Header("UI references")]
         [SerializeField] private GameObject panel;
-        [SerializeField] private Button resumeButton;
-        [SerializeField] private Text hintText;
+        [SerializeField] private UnityEngine.UI.Button resumeButton;
 
         private InputActionMap playerMap;
         private bool isPaused;
@@ -50,9 +43,57 @@ namespace VinylShores.UI
 
         public bool IsPaused => isPaused;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void RegisterForExplorationScenes()
+        {
+            SubscribeToSceneLoads();
+            InstallForScene(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        }
+
+        private static void SubscribeToSceneLoads()
+        {
+            SceneManager.sceneLoaded -= InstallForScene;
+            SceneManager.sceneLoaded += InstallForScene;
+        }
+
+        private static void InstallForScene(Scene scene, LoadSceneMode mode)
+        {
+            // The rhythm challenge is loaded additively and uses its own pause menu.
+            if (mode != LoadSceneMode.Single || !scene.isLoaded ||
+                (instance != null && instance.gameObject.scene == scene)) return;
+
+            PlayerMovement player = FindPlayer(scene);
+            if (player == null) return;
+
+            GameObject prefab = Resources.Load<GameObject>(PrefabResourcePath);
+            if (prefab == null)
+            {
+                Debug.LogError("The shared exploration pause prefab is missing from Resources.");
+                return;
+            }
+
+            GameObject menu = Instantiate(prefab);
+            menu.name = prefab.name;
+            if (menu.scene != scene) SceneManager.MoveGameObjectToScene(menu, scene);
+            var pauseMenu = menu.GetComponent<ExplorationPauseMenu>();
+            pauseMenu.movement = player;
+            pauseMenu.body = player.GetComponent<Rigidbody2D>();
+        }
+
+        private static PlayerMovement FindPlayer(Scene scene)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                var player = root.GetComponentInChildren<PlayerMovement>(true);
+                if (player != null) return player;
+            }
+
+            return null;
+        }
+
         private void Awake()
         {
-            if (instance != null && instance != this)
+            if (instance != null && instance != this && instance.gameObject.scene == gameObject.scene)
             {
                 // A second copy would create a duplicate panel and fight over the
                 // same input map. Keep the first one only.
@@ -60,12 +101,26 @@ namespace VinylShores.UI
                 return;
             }
 
+            if (panel == null || resumeButton == null)
+            {
+                Debug.LogError("The exploration pause menu is missing its panel or Resume button.", this);
+                enabled = false;
+                return;
+            }
+
             instance = this;
-            EnsureCanvas();
-            BuildUIIfNeeded();
-            EnsureEventSystem();
-            ResolveReferences();
             SetPanelVisible(false);
+        }
+
+        private void OnEnable()
+        {
+            if (instance != null && instance != this && instance.gameObject.scene == gameObject.scene) return;
+            if (resumeButton == null) return;
+
+            instance = this;
+            // Reconnect after an Editor domain reload while a level is still open.
+            SubscribeToSceneLoads();
+            resumeButton.onClick.AddListener(Resume);
         }
 
         private void OnDestroy()
@@ -78,6 +133,8 @@ namespace VinylShores.UI
 
         private void OnDisable()
         {
+            if (resumeButton != null) resumeButton.onClick.RemoveListener(Resume);
+
             // Leaving Play mode, unloading the scene or deactivating the beach
             // for a rhythm challenge must not leave the project-wide input map
             // disabled or the player frozen.
@@ -89,20 +146,7 @@ namespace VinylShores.UI
 
         private void Update()
         {
-            if (Keyboard.current == null)
-            {
-                return;
-            }
-
-            // The rhythm challenge handles its own Escape press. It also
-            // deactivates the beach roots, but this guard keeps the boundary
-            // explicit and safe if that changes.
-            if (BeachRhythmSession.IsActive)
-            {
-                return;
-            }
-
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 Toggle();
             }
@@ -149,12 +193,15 @@ namespace VinylShores.UI
         /// <summary>Freezes exploration input and shows the menu.</summary>
         public void Pause()
         {
-            if (isPaused)
+            if (isPaused || BeachRhythmSession.IsActive || SceneTransitionFade.IsRunning)
             {
                 return;
             }
 
             ResolveReferences();
+            if (movement == null || !movement.gameObject.activeInHierarchy) return;
+
+            EnsureEventSystem();
 
             movementWasEnabled = movement != null && movement.enabled;
             bodyWasSimulated = body != null && body.simulated;
@@ -213,7 +260,7 @@ namespace VinylShores.UI
         {
             if (movement == null)
             {
-                movement = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
+                movement = FindPlayer(gameObject.scene);
             }
 
             if (body == null && movement != null)
@@ -267,250 +314,6 @@ namespace VinylShores.UI
             // Uses the Input System package's default UI actions (Point/Click),
             // so the Resume button works without touching the project actions.
             module.AssignDefaultActions();
-        }
-
-        /// <summary>
-        /// Builds the panel hierarchy when it is missing. Also called by the
-        /// editor prefab builder so the saved prefab contains the real UI.
-        /// </summary>
-        public void BuildUIIfNeeded()
-        {
-            EnsureCanvas();
-
-            if (panel == null)
-            {
-                Transform existing = transform.Find(PanelObjectName);
-                if (existing != null)
-                {
-                    panel = existing.gameObject;
-                }
-            }
-
-            if (panel == null)
-            {
-                CreatePanel();
-            }
-            else
-            {
-                BindExistingPanel();
-            }
-
-            if (resumeButton != null)
-            {
-                resumeButton.onClick.RemoveAllListeners();
-                resumeButton.onClick.AddListener(Resume);
-            }
-
-            SetPanelVisible(false);
-        }
-
-        private void EnsureCanvas()
-        {
-            Canvas canvas = GetComponent<Canvas>();
-            if (canvas == null)
-            {
-                canvas = gameObject.AddComponent<Canvas>();
-            }
-
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = SortingOrder;
-
-            CanvasScaler scaler = GetComponent<CanvasScaler>();
-            if (scaler == null)
-            {
-                scaler = gameObject.AddComponent<CanvasScaler>();
-            }
-
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1600f, 900f);
-            scaler.matchWidthOrHeight = 0.5f;
-
-            if (GetComponent<GraphicRaycaster>() == null)
-            {
-                gameObject.AddComponent<GraphicRaycaster>();
-            }
-        }
-
-        private void CreatePanel()
-        {
-            int uiLayer = LayerMask.NameToLayer("UI");
-            if (uiLayer < 0)
-            {
-                uiLayer = 5;
-            }
-
-            panel = new GameObject(PanelObjectName, typeof(RectTransform), typeof(Image));
-            panel.layer = uiLayer;
-            panel.transform.SetParent(transform, false);
-
-            RectTransform panelRect = panel.GetComponent<RectTransform>();
-            panelRect.anchorMin = Vector2.zero;
-            panelRect.anchorMax = Vector2.one;
-            panelRect.offsetMin = Vector2.zero;
-            panelRect.offsetMax = Vector2.zero;
-            panelRect.localScale = Vector3.one;
-
-            Image background = panel.GetComponent<Image>();
-            background.color = new Color(0f, 0f, 0f, 0.65f);
-            background.raycastTarget = true;
-
-            GameObject box = new GameObject(BoxObjectName, typeof(RectTransform), typeof(Image));
-            box.layer = uiLayer;
-            box.transform.SetParent(panel.transform, false);
-
-            RectTransform boxRect = box.GetComponent<RectTransform>();
-            boxRect.anchorMin = new Vector2(0.5f, 0.5f);
-            boxRect.anchorMax = new Vector2(0.5f, 0.5f);
-            boxRect.pivot = new Vector2(0.5f, 0.5f);
-            boxRect.anchoredPosition = Vector2.zero;
-            boxRect.sizeDelta = new Vector2(560f, 320f);
-
-            Image boxImage = box.GetComponent<Image>();
-            boxImage.color = new Color(0.07f, 0.09f, 0.13f, 0.98f);
-            boxImage.raycastTarget = true;
-
-            Text title = CreateText(
-                box.transform,
-                TitleObjectName,
-                "Paused",
-                44,
-                TextAnchor.MiddleCenter,
-                Color.white);
-            title.fontStyle = FontStyle.Bold;
-            RectTransform titleRect = title.rectTransform;
-            titleRect.anchorMin = new Vector2(0f, 1f);
-            titleRect.anchorMax = new Vector2(1f, 1f);
-            titleRect.pivot = new Vector2(0.5f, 1f);
-            titleRect.anchoredPosition = new Vector2(0f, -28f);
-            titleRect.sizeDelta = new Vector2(0f, 60f);
-
-            hintText = CreateText(
-                box.transform,
-                HintObjectName,
-                "WASD / Arrows   Move\n" +
-                "E   Interact\n" +
-                "Esc   Pause / Resume\n" +
-                "Click Resume to continue",
-                22,
-                TextAnchor.UpperCenter,
-                new Color(0.82f, 0.87f, 0.93f, 1f));
-            RectTransform hintRect = hintText.rectTransform;
-            hintRect.anchorMin = new Vector2(0f, 1f);
-            hintRect.anchorMax = new Vector2(1f, 1f);
-            hintRect.pivot = new Vector2(0.5f, 1f);
-            hintRect.anchoredPosition = new Vector2(0f, -96f);
-            hintRect.sizeDelta = new Vector2(-80f, 120f);
-
-            CreateResumeButton(box.transform, uiLayer);
-        }
-
-        private void BindExistingPanel()
-        {
-            if (resumeButton == null)
-            {
-                Transform button = panel.transform.Find(BoxObjectName + "/" + ResumeObjectName);
-                if (button != null)
-                {
-                    resumeButton = button.GetComponent<Button>();
-                }
-            }
-
-            if (hintText == null)
-            {
-                Transform hint = panel.transform.Find(BoxObjectName + "/" + HintObjectName);
-                if (hint != null)
-                {
-                    hintText = hint.GetComponent<Text>();
-                }
-            }
-        }
-
-        private void CreateResumeButton(Transform parent, int uiLayer)
-        {
-            GameObject buttonObject = new GameObject(
-                ResumeObjectName,
-                typeof(RectTransform),
-                typeof(Image),
-                typeof(Button));
-            buttonObject.layer = uiLayer;
-            buttonObject.transform.SetParent(parent, false);
-
-            RectTransform buttonRect = buttonObject.GetComponent<RectTransform>();
-            buttonRect.anchorMin = new Vector2(0.5f, 0f);
-            buttonRect.anchorMax = new Vector2(0.5f, 0f);
-            buttonRect.pivot = new Vector2(0.5f, 0f);
-            buttonRect.anchoredPosition = new Vector2(0f, 36f);
-            buttonRect.sizeDelta = new Vector2(240f, 60f);
-
-            Image buttonImage = buttonObject.GetComponent<Image>();
-            buttonImage.color = new Color(0.18f, 0.42f, 0.75f, 1f);
-
-            resumeButton = buttonObject.GetComponent<Button>();
-            resumeButton.targetGraphic = buttonImage;
-
-            ColorBlock colors = resumeButton.colors;
-            colors.normalColor = new Color(0.18f, 0.42f, 0.75f, 1f);
-            colors.highlightedColor = new Color(0.25f, 0.52f, 0.88f, 1f);
-            colors.pressedColor = new Color(0.12f, 0.30f, 0.58f, 1f);
-            colors.selectedColor = colors.highlightedColor;
-            resumeButton.colors = colors;
-
-            Text label = CreateText(
-                buttonObject.transform,
-                ResumeLabelObjectName,
-                "Resume",
-                26,
-                TextAnchor.MiddleCenter,
-                Color.white);
-            RectTransform labelRect = label.rectTransform;
-            labelRect.anchorMin = Vector2.zero;
-            labelRect.anchorMax = Vector2.one;
-            labelRect.offsetMin = Vector2.zero;
-            labelRect.offsetMax = Vector2.zero;
-        }
-
-        private static Text CreateText(
-            Transform parent,
-            string objectName,
-            string content,
-            int fontSize,
-            TextAnchor alignment,
-            Color color)
-        {
-            GameObject textObject = new GameObject(
-                objectName,
-                typeof(RectTransform),
-                typeof(CanvasRenderer),
-                typeof(Text));
-            textObject.layer = parent.gameObject.layer;
-            textObject.transform.SetParent(parent, false);
-
-            Text text = textObject.GetComponent<Text>();
-            text.font = GetDefaultFont();
-            text.text = content;
-            text.fontSize = fontSize;
-            text.alignment = alignment;
-            text.color = color;
-            text.raycastTarget = false;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
-            return text;
-        }
-
-        private static Font GetDefaultFont()
-        {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (font == null)
-            {
-                font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            }
-
-            if (font == null)
-            {
-                font = Font.CreateDynamicFontFromOSFont("Arial", 24);
-            }
-
-            return font;
         }
     }
 }

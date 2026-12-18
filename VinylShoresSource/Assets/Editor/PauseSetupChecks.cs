@@ -1,13 +1,15 @@
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using VinylShores.UI;
+using VinylShores.Rhythm;
 
 namespace VinylShores.EditorTools
 {
     /// <summary>
     /// Lightweight validation for the pause prefab and test scene. Run it after
-    /// rebuilding the prefab or before handing the prefab to the Beach owner.
+    /// rebuilding the shared prefab.
     /// </summary>
     public static class PauseSetupChecks
     {
@@ -43,7 +45,6 @@ namespace VinylShores.EditorTools
                 SerializedObject serializedMenu = new SerializedObject(menu);
                 SerializedProperty panelProperty = serializedMenu.FindProperty("panel");
                 SerializedProperty resumeProperty = serializedMenu.FindProperty("resumeButton");
-                SerializedProperty hintProperty = serializedMenu.FindProperty("hintText");
 
                 GameObject panel = panelProperty != null
                     ? panelProperty.objectReferenceValue as GameObject
@@ -51,19 +52,19 @@ namespace VinylShores.EditorTools
                 Button resume = resumeProperty != null
                     ? resumeProperty.objectReferenceValue as Button
                     : null;
-                Text hint = hintProperty != null
-                    ? hintProperty.objectReferenceValue as Text
-                    : null;
 
                 Check(panel != null, "Panel reference is wired.", ref failures);
                 Check(resume != null, "Resume button reference is wired.", ref failures);
-                Check(hint != null && !string.IsNullOrEmpty(hint.text),
-                    "Controls hint reference is wired and has text.", ref failures);
+                Check(resume != null && resume.targetGraphic is RhythmPixelImage,
+                    "Resume uses the shared pixel frame.", ref failures);
                 Check(panel != null && !panel.activeSelf,
                     "Panel starts hidden.", ref failures);
 
                 if (panel != null)
                 {
+                    var hint = panel.transform.Find("PauseBox/ControlsHint")?.GetComponent<TMP_Text>();
+                    Check(hint != null && hint.font != null && !string.IsNullOrWhiteSpace(hint.text),
+                        "Controls hint has the pixel font and text.", ref failures);
                     RectTransform panelRect = panel.GetComponent<RectTransform>();
                     Check(panelRect != null &&
                           panelRect.anchorMin == Vector2.zero &&

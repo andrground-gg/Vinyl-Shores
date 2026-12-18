@@ -12,25 +12,22 @@ challenge keeps its own Escape/pause path (see [Rhythm boundary](#rhythm-boundar
 | Path | Purpose |
 | --- | --- |
 | `Assets/Scripts/UI/ExplorationPauseMenu.cs` | Runtime component: input, freeze/restore, panel and Resume button. |
-| `Assets/Prefabs/UI/PauseCanvas.prefab` | Drop-in prefab (Canvas + component + generated panel). |
+| `Assets/Resources/UI/PauseCanvas.prefab` | Shared panel, with the rhythm UI pixel frames and Jersey10 font. |
 | `Assets/Editor/PausePrefabBuilder.cs` | Rebuilds the prefab (`Tools > Vinyl Shores > Build Pause Prefab`). |
 | `Assets/Editor/PauseTestSceneBuilder.cs` | Rebuilds the test scene (`Tools > Vinyl Shores > Build Pause Test Scene`). |
 | `Assets/Scenes/Prototypes/PauseTest.unity` | Standalone scene for walking, idle and open-dialogue tests. |
 | `documents/Pause_Integration.md` | This document. |
 
-## Add it to Beach
+## Scene setup
 
-1. Open `Assets/Scenes/Beach_Level/Beach.unity`.
-2. Drag `Assets/Prefabs/UI/PauseCanvas.prefab` into the scene root.
-3. Save the scene. Nothing else is required.
+Scenes loaded as exploration levels get the shared prefab automatically when
+they contain a `PlayerMovement` component. Beach and the pause test scene
+already reference the same prefab, so the loader reuses their instances.
+Forest, Shack and future exploration levels can use the automatic setup.
 
-The prefab resolves the player and the project-wide `Player` action map at
-runtime. If the scene has no `EventSystem`, the component creates one with the
-Input System's default UI actions so the Resume button works with the mouse.
-If the scene already has an `EventSystem`, it is reused.
-
-Do **not** add a second `ExplorationPauseMenu` to the scene: the component keeps
-one instance and destroys duplicates.
+The menu resolves the local player and the project-wide `Player` action map.
+On the first pause it reuses the scene's `EventSystem` or creates one with the
+Input System's default UI actions for the Resume button.
 
 ## What is frozen while paused
 
@@ -69,14 +66,10 @@ scene while paused would leave the map disabled in the next scene.
 
 ## Rhythm boundary
 
-- The component ignores Escape while `BeachRhythmSession.IsActive` is true.
-- `BeachRhythmChallenge` deactivates every Beach root while a challenge is open,
-  so the pause menu is inactive during rhythm gameplay anyway.
-- `RhythmPrototypeController` keeps its own Escape handling, DSP timing and
-  `AudioListener.pause`. This PR does not modify it.
-- A future rhythm pause must suspend the audio and the chart clock **together**.
-  `Time.timeScale` alone does not pause music. Coordinate that work with Vadim;
-  do not route the exploration pause into the rhythm challenge.
+- `BeachRhythmSession` deactivates the exploration roots when it opens a duel.
+  The shared exploration pause is available again when the player returns.
+- `RhythmPrototypeController` handles Escape during duels using the DSP clock
+  and `AudioListener.pause` to freeze the chart and music together.
 
 ## Test scene
 
@@ -125,13 +118,3 @@ the pause prefab and ensures the dialogue prefabs exist.
   locked until the dialogue closes. This is harmless but worth knowing.
 - The menu does not pause music. That is intentional and belongs to the rhythm
   work.
-- The panel uses legacy uGUI `Text` with the built-in runtime font, matching the
-  dialogue UI. No new fonts or sprites are required.
-
-## Handoff
-
-- **Aitor (Beach):** only the prefab needs to be added to `Beach.unity`. No
-  tilemap, collision, sprite, NPC or dialogue changes.
-- **Vadim (rhythm):** the exploration pause is intentionally isolated from the
-  rhythm clock. The future rhythm pause must suspend audio and chart timing
-  together.
