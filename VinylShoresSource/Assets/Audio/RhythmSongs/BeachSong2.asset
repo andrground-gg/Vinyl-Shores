@@ -16,29 +16,30 @@ MonoBehaviour:
   trackTitle: Beach Song 2
   recordSprite: {fileID: 21300000, guid: 03e4bc79ef139564ebb8a71a38cfce0a, type: 3}
   location: 0
+  laneCount: 3
   bpm: 95
   firstBeatOffsetSeconds: 0
   notes:
   - beat: 11.25
     lane: 0
   - beat: 23.25
-    lane: 1
+    lane: 2
   - beat: 33.75
     lane: 0
   - beat: 47
-    lane: 1
+    lane: 2
   - beat: 63
     lane: 1
   - beat: 79.5
-    lane: 1
+    lane: 2
   - beat: 111.25
-    lane: 1
+    lane: 2
   - beat: 118
     lane: 1
   - beat: 126
-    lane: 1
+    lane: 2
   - beat: 143
-    lane: 1
+    lane: 2
   - beat: 143.5
     lane: 0
   patterns:

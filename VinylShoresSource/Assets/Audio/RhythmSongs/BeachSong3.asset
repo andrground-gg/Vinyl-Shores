@@ -16,6 +16,7 @@ MonoBehaviour:
   trackTitle: Beach Song 3
   recordSprite: {fileID: 21300000, guid: a7b6802f68173444ba011c82710ec398, type: 3}
   location: 0
+  laneCount: 4
   bpm: 136
   firstBeatOffsetSeconds: 0
   notes: []

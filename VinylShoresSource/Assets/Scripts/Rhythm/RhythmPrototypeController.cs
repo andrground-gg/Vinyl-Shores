@@ -9,7 +9,7 @@ namespace VinylShores.Rhythm
 {
     public enum RhythmPlaybackState { Ready, Loading, CountIn, Playing, Finished, Error }
 
-    /// <summary>Standalone two-lane rhythm prototype with DSP timing. Does not award records.</summary>
+    /// <summary>Plays rhythm charts against the DSP clock and reports the result to the active challenge.</summary>
     public sealed class RhythmPrototypeController : MonoBehaviour
     {
         [Header("Track")]
@@ -60,8 +60,12 @@ namespace VinylShores.Rhythm
         private const float BeachSongDefaultDelayMilliseconds = 110f;
         private float defaultVisualDelayMilliseconds;
         private string calibrationPreferenceKey;
-        private InputAction leftAction;
-        private InputAction rightAction;
+        // Indexed by RhythmLane. The available keys are DJ, DJL, or ADJL from left to right.
+        private static readonly string[] LaneKeys = { "d", "j", "l", "a" };
+        private static readonly string[] ArrowKeys = { "downArrow", "upArrow", "rightArrow", "leftArrow" };
+        private readonly InputAction[] laneActions = new InputAction[LaneKeys.Length];
+        private const float LaneSpacing = 136;
+        private int activeLaneCount;
         private RhythmChart chart;
         private AudioClip countInSample;
         private AudioClip countInClick;
@@ -89,7 +93,7 @@ namespace VinylShores.Rhythm
         private void Awake()
         {
             configured = countInSource != null && countInSource.clip != null && musicSource != null && countInSource != musicSource &&
-                leadSeconds > 0 && lanes != null && lanes.Length == 2 &&
+                leadSeconds > 0 && lanes != null && lanes.Length == LaneKeys.Length &&
                 readyPanel != null && readyTitle != null && readyMessage != null && startButton != null &&
                 startButtonText != null && countText != null && elapsedText != null && durationText != null &&
                 progressFill != null && progressTrack != null && stageView != null && stageView.IsConfigured &&
@@ -120,19 +124,22 @@ namespace VinylShores.Rhythm
                 countSources[i].volume = countInSource.volume;
             }
             foreach (var source in countSources) ConfigureSource(source);
-            lanes[0].Initialize("A");
-            lanes[1].Initialize("D");
+            for (int i = 0; i < lanes.Length; i++)
+            {
+                int lane = i;
+                lanes[i].Initialize();
+                var action = new InputAction("Rhythm" + LaneKeys[i].ToUpperInvariant(),
+                    InputActionType.Button, "<Keyboard>/" + LaneKeys[i]);
+                action.AddBinding("<Keyboard>/" + ArrowKeys[i]);
+                action.performed += context => JudgeInput(lane, context.time);
+                action.canceled += context => ReleaseInput(lane, context.time);
+                laneActions[i] = action;
+            }
             bool usesBeachCalibration = BeachRhythmSession.IsActive ||
                 (song != null && (song == beachSong || song == beachSong2 || song == beachSong3));
             calibrationPreferenceKey = usesBeachCalibration ? BeachSongCalibrationPreference : CalibrationPreference;
             defaultVisualDelayMilliseconds = usesBeachCalibration ? BeachSongDefaultDelayMilliseconds : visualDelayMilliseconds;
             SetVisualDelay(PlayerPrefs.GetFloat(calibrationPreferenceKey, defaultVisualDelayMilliseconds));
-            leftAction = new InputAction("RhythmLeft", InputActionType.Button, "<Keyboard>/leftArrow");
-            rightAction = new InputAction("RhythmRight", InputActionType.Button, "<Keyboard>/rightArrow");
-            leftAction.AddBinding("<Keyboard>/a");
-            rightAction.AddBinding("<Keyboard>/d");
-            leftAction.performed += OnLeftPressed;
-            rightAction.performed += OnRightPressed;
             startButton.onClick.AddListener(BeginPlayback);
             countText.text = "";
             UpdateProgress(0);
@@ -153,7 +160,7 @@ namespace VinylShores.Rhythm
                 (IsPlayingAttempt && !IsPaused)) return;
             // Cancel the old scheduled audio before releasing the DSP clock on restart.
             StopPlayback();
-            ResumePlayback();
+            ClearPause();
             if (!PrepareSong()) return;
             State = RhythmPlaybackState.Loading;
             readyPanel.SetActive(false);
@@ -165,16 +172,33 @@ namespace VinylShores.Rhythm
             else if (AudioLoaded()) SchedulePlayback();
         }
 
+        private RhythmSong SelectedSong => BeachRhythmSession.IsActive
+            ? BeachRhythmSession.ActiveChallengeId switch
+            {
+                "beach_2" => beachSong2,
+                "beach_3" => beachSong3,
+                _ => beachSong
+            }
+            : song;
+
+        private void LayoutLanes(int laneCount)
+        {
+            activeLaneCount = laneCount;
+            for (int i = 0; i < lanes.Length; i++)
+            {
+                bool active = i < laneCount;
+                lanes[i].gameObject.SetActive(active);
+                if (!active) continue;
+                int column = laneCount == 4 ? (i + 1) % 4 : i;
+                var rect = (RectTransform)lanes[i].transform;
+                rect.anchoredPosition = new Vector2((column - (laneCount - 1) * 0.5f) * LaneSpacing, rect.anchoredPosition.y);
+                laneActions[i].Enable();
+            }
+        }
+
         private bool PrepareSong()
         {
-            RhythmSong selectedSong = song;
-            if (BeachRhythmSession.IsActive)
-                selectedSong = BeachRhythmSession.ActiveChallengeId switch
-                {
-                    "beach_2" => beachSong2,
-                    "beach_3" => beachSong3,
-                    _ => beachSong
-                };
+            RhythmSong selectedSong = SelectedSong;
             if (selectedSong == null)
             {
                 FailLoading("Assign a Rhythm Song asset on RhythmPlayback.");
@@ -289,7 +313,7 @@ namespace VinylShores.Rhythm
             double countElapsed = timeFromFirstBeat + CountInBeats * SecondsPerBeat;
             countText.text = countElapsed < 0 ? "Get ready" : timeFromFirstBeat < 0 ?
                 (Math.Min(CountInBeats - 1, (int)(countElapsed / SecondsPerBeat)) + 1).ToString() : "";
-            foreach (var lane in lanes) lane.Render(time, chart, leadSeconds, Scoring);
+            for (int i = 0; i < activeLaneCount; i++) lanes[i].Render(time, chart, leadSeconds, Scoring);
             UpdateProgress(Math.Max(0, time));
         }
 
@@ -302,17 +326,23 @@ namespace VinylShores.Rhythm
             resultView.ResetView();
         }
 
-        private void OnLeftPressed(InputAction.CallbackContext context) => JudgeInput(0, context.time);
-        private void OnRightPressed(InputAction.CallbackContext context) => JudgeInput(1, context.time);
+        private double EventSongTime(double inputEventTime)
+        {
+            // Use the time of the input event rather than the frame in which it was delivered.
+            return VisualSongTime - (InputState.currentTime - inputEventTime);
+        }
 
         private void JudgeInput(int lane, double inputEventTime)
         {
-            if (!configured || IsPaused || !IsPlayingAttempt) return;
+            if (!isActiveAndEnabled || IsPaused || !IsPlayingAttempt) return;
             lanes[lane].Press();
-            // Input events carry timestamps; subtract their age instead of judging at this frame's arrival time.
-            double eventDspTime = AudioSettings.dspTime - (InputState.currentTime - inputEventTime);
-            double time = eventDspTime - musicStartDsp - visualDelayMilliseconds / 1000.0;
-            Scoring.Press(lane, time);
+            Scoring.Press(lane, EventSongTime(inputEventTime));
+        }
+
+        private void ReleaseInput(int lane, double inputEventTime)
+        {
+            if (!isActiveAndEnabled || IsPaused || !IsPlayingAttempt) return;
+            Scoring.Release(lane, EventSongTime(inputEventTime));
         }
 
         private void OnJudged(RhythmHitResult result)
@@ -337,6 +367,16 @@ namespace VinylShores.Rhythm
         }
 
         private void ResumePlayback()
+        {
+            if (!IsPaused) return;
+            double resumeTime = VisualSongTime;
+            ClearPause();
+            // A release during pause takes effect at the frozen chart time.
+            for (int i = 0; i < activeLaneCount; i++)
+                if (!laneActions[i].IsPressed()) Scoring.Release(i, resumeTime);
+        }
+
+        private void ClearPause()
         {
             if (!IsPaused) return;
             readyPanel.SetActive(false);
@@ -415,10 +455,9 @@ namespace VinylShores.Rhythm
 
         private void OnDisable()
         {
-            leftAction?.Disable();
-            rightAction?.Disable();
+            foreach (var action in laneActions) action?.Disable();
             StopPlayback();
-            ResumePlayback();
+            ClearPause();
             if (stageView != null) stageView.ResetView();
             if (resultView != null) resultView.ResetView();
             State = RhythmPlaybackState.Ready;
@@ -427,31 +466,40 @@ namespace VinylShores.Rhythm
         private void OnEnable()
         {
             if (!configured) return;
-            leftAction.Enable();
-            rightAction.Enable();
+            var selected = SelectedSong;
+            LayoutLanes(Mathf.Clamp(selected != null ? selected.LaneCount : 2, 2, lanes.Length));
+            if (selected != null && trackTitle != null) trackTitle.text = selected.TrackTitle;
             if (BeachRhythmSession.IsActive)
                 stageView.SetOpponentSprite(BeachRhythmSession.OpponentSprite);
             State = RhythmPlaybackState.Ready;
-            if (BeachRhythmSession.ActiveChallengeId == "beach_1" && !RecordProgress.HasRecord("beach_1"))
+            string challengeId = BeachRhythmSession.ActiveChallengeId;
+            if (!RecordProgress.HasRecord(challengeId))
             {
-                resultView.ResetView();
-                ShowReady("Your first duel",
-                    "Left: A or Left Arrow    Right: D or Right Arrow\n" +
-                    "Press as the notes reach the markers.\n" +
-                    RhythmResultView.StarThresholds, "Start", messageSize: 24);
-                resultView.ShowReturnButton(false);
+                string guide = challengeId switch
+                {
+                    "beach_1" => "D or Down Arrow     J or Up Arrow\n" +
+                        "Press as notes reach the markers.\n" + RhythmResultView.StarThresholds,
+                    "beach_2" => "Use D, J and L.\nPress when the head reaches the marker.\nHold until the tail reaches it.",
+                    "beach_3" => "Use A, D, J and L.\nHold the long notes until the tail reaches the marker.",
+                    _ => null
+                };
+                if (guide != null)
+                {
+                    resultView.ResetView();
+                    string title = challengeId == "beach_1" ? "Your first duel" :
+                        challengeId == "beach_2" ? "Hold notes" : "Four lanes";
+                    ShowReady(title, guide, "Start", messageSize: 24);
+                    resultView.ShowReturnButton(false);
+                    return;
+                }
             }
-            else
-            {
-                readyPanel.SetActive(false);
-                BeginPlayback();
-            }
+            readyPanel.SetActive(false);
+            BeginPlayback();
         }
 
         private void OnDestroy()
         {
-            leftAction?.Dispose();
-            rightAction?.Dispose();
+            foreach (var action in laneActions) action?.Dispose();
             if (countInClick != null) Destroy(countInClick);
             if (Scoring != null) Scoring.Judged -= OnJudged;
             if (startButton != null) startButton.onClick.RemoveListener(BeginPlayback);

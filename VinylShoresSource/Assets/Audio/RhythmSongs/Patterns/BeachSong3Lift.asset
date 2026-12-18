@@ -16,11 +16,12 @@ MonoBehaviour:
   notes:
   - beat: 0
     lane: 0
+    holdBeats: 1.25
   - beat: 1
     lane: 1
   - beat: 1.5
     lane: 0
   - beat: 2.5
-    lane: 1
+    lane: 2
   - beat: 3
     lane: 0

@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace VinylShores.Rhythm
 {
-    public enum RhythmLane { Left, Right }
+    // The two original serialized lane indices are now the inner D and J lanes.
+    public enum RhythmLane { Down = 0, Up = 1, Right = 2, Left = 3 }
     public enum RhythmLocation { Beach, Forest, Mountains }
 
     [Serializable]
@@ -13,14 +14,18 @@ namespace VinylShores.Rhythm
         [Tooltip("Zero-based beat position. Fractions are supported: 2.5 is halfway between beats 2 and 3.")]
         [SerializeField, Min(0)] private double beat;
         [SerializeField] private RhythmLane lane;
+        [Tooltip("Length of a hold in beats. Zero is a tap.")]
+        [SerializeField, Min(0)] private double holdBeats;
 
         public double Beat => beat;
         public RhythmLane Lane => lane;
+        public double HoldBeats => holdBeats;
 
-        public RhythmNote(double beat, RhythmLane lane)
+        public RhythmNote(double beat, RhythmLane lane, double holdBeats = 0)
         {
             this.beat = beat;
             this.lane = lane;
+            this.holdBeats = holdBeats;
         }
     }
 
@@ -28,11 +33,15 @@ namespace VinylShores.Rhythm
     {
         public double TimeSeconds { get; }
         public int Lane { get; }
+        public double HoldSeconds { get; }
+        public double EndSeconds => TimeSeconds + HoldSeconds;
+        public bool IsHold => HoldSeconds > 0;
 
-        public RhythmChartNote(double timeSeconds, int lane)
+        public RhythmChartNote(double timeSeconds, int lane, double holdSeconds = 0)
         {
             TimeSeconds = timeSeconds;
             Lane = lane;
+            HoldSeconds = holdSeconds;
         }
     }
 
@@ -47,10 +56,11 @@ namespace VinylShores.Rhythm
         public double SecondsPerBeat => 60.0 / Bpm;
         public double DurationSeconds { get; }
         public RhythmLocation Location { get; }
+        public int LaneCount { get; }
         public int NoteCount => notes.Length;
         public RhythmChartNote GetNote(int index) => notes[index];
 
-        internal RhythmChart(AudioClip track, double bpm, double firstBeatOffsetSeconds, RhythmChartNote[] notes, RhythmLocation location, string trackTitle)
+        internal RhythmChart(AudioClip track, double bpm, double firstBeatOffsetSeconds, RhythmChartNote[] notes, RhythmLocation location, string trackTitle, int laneCount)
         {
             Track = track;
             TrackTitle = trackTitle;
@@ -58,6 +68,7 @@ namespace VinylShores.Rhythm
             FirstBeatOffsetSeconds = firstBeatOffsetSeconds;
             DurationSeconds = (double)track.samples / track.frequency;
             this.notes = notes;
+            LaneCount = laneCount;
             Location = location;
         }
     }
@@ -70,6 +81,7 @@ namespace VinylShores.Rhythm
         [Tooltip("Collectible record artwork for this song. Use a Point-filtered pixel sprite.")]
         [SerializeField] private Sprite recordSprite;
         [SerializeField] private RhythmLocation location;
+        [SerializeField, Range(2, 4)] private int laneCount = 2;
         [SerializeField, Min(1)] private double bpm = 100;
         [Tooltip("Time of beat zero from the start of the audio file, in seconds. Not device calibration.")]
         [SerializeField, Min(0)] private double firstBeatOffsetSeconds;
@@ -77,6 +89,8 @@ namespace VinylShores.Rhythm
         [SerializeField] private List<RhythmNote> notes = new List<RhythmNote>();
         [SerializeField] private List<RhythmPatternPlacement> patterns = new List<RhythmPatternPlacement>();
 
+        public int LaneCount => laneCount;
+        public string TrackTitle => string.IsNullOrWhiteSpace(trackTitle) && track != null ? track.name : trackTitle?.Trim();
         public Sprite RecordSprite => recordSprite;
 
         public bool TryCreateChart(out RhythmChart chart, out string error)
@@ -91,6 +105,9 @@ namespace VinylShores.Rhythm
                 error = "First beat offset must be a finite number of seconds, at least zero.";
             else if ((int)location < 0 || (int)location > 2)
                 error = "Choose Beach, Forest, or Mountains for the song location.";
+
+            else if (laneCount < 2 || laneCount > 4)
+                error = "Choose two, three, or four lanes for the song.";
 
             if (error != null) return false;
 
@@ -112,29 +129,33 @@ namespace VinylShores.Rhythm
             {
                 var note = expanded[i];
                 double time = firstBeatOffsetSeconds + note.Beat * (60.0 / bpm);
-                if (!IsFinite(note.Beat) || note.Beat < 0 || (int)note.Lane < 0 || (int)note.Lane > 1 ||
-                    !IsFinite(time) || time < 0 || time >= duration)
+                double hold = note.HoldBeats * (60.0 / bpm);
+                if (note.Beat < 0 || !IsFinite(time) || time < 0 || !IsFinite(hold) || hold < 0 ||
+                    time + hold >= duration || (int)note.Lane < 0 || (int)note.Lane >= laneCount)
                 {
-                    error = $"Note {i}: use a non-negative beat, Left/Right lane, and a hit time before the track ends.";
+                    error = $"Note {i}: choose an active lane and a non-negative beat and length that fit the track.";
                     return false;
                 }
-                timedNotes[i] = new RhythmChartNote(time, (int)note.Lane);
+                timedNotes[i] = new RhythmChartNote(time, (int)note.Lane, hold);
             }
             Array.Sort(timedNotes, (a, b) =>
             {
                 int order = a.TimeSeconds.CompareTo(b.TimeSeconds);
                 return order != 0 ? order : a.Lane.CompareTo(b.Lane);
             });
-            for (int i = 1; i < timedNotes.Length; i++)
+            var laneEnds = new double[laneCount];
+            Array.Fill(laneEnds, double.NegativeInfinity);
+            foreach (var note in timedNotes)
             {
-                if (timedNotes[i].Lane == timedNotes[i - 1].Lane &&
-                    Math.Abs(timedNotes[i].TimeSeconds - timedNotes[i - 1].TimeSeconds) < 0.000000001)
+                if (note.TimeSeconds <= laneEnds[note.Lane] + 0.000000001)
                 {
-                    error = $"Duplicate note on {(RhythmLane)timedNotes[i].Lane} at {timedNotes[i].TimeSeconds:F3} seconds.";
+                    error = $"Overlapping notes on {(RhythmLane)note.Lane} at {note.TimeSeconds:F3} seconds.";
                     return false;
                 }
+                laneEnds[note.Lane] = note.EndSeconds;
             }
-            chart = new RhythmChart(track, bpm, firstBeatOffsetSeconds, timedNotes, location, string.IsNullOrWhiteSpace(trackTitle) ? track.name : trackTitle.Trim());
+            chart = new RhythmChart(track, bpm, firstBeatOffsetSeconds, timedNotes, location,
+                TrackTitle, laneCount);
             return true;
         }
 

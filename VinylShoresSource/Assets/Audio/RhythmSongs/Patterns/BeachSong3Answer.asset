@@ -15,7 +15,8 @@ MonoBehaviour:
   lengthBeats: 4
   notes:
   - beat: 0
-    lane: 0
+    lane: 2
+    holdBeats: 0.75
   - beat: 1
     lane: 0
   - beat: 1.5

@@ -27,4 +27,4 @@ MonoBehaviour:
   - beat: 3
     lane: 1
   - beat: 3.25
-    lane: 0
+    lane: 2

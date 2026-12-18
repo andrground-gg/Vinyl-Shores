@@ -22,15 +22,17 @@ namespace VinylShores.Rhythm
             foreach (var note in notes)
             {
                 if (double.IsNaN(note.Beat) || double.IsInfinity(note.Beat) || note.Beat < 0 ||
-                    note.Beat >= lengthBeats || (int)note.Lane < 0 || (int)note.Lane > 1)
+                    note.Beat >= lengthBeats || double.IsNaN(note.HoldBeats) ||
+                    double.IsInfinity(note.HoldBeats) || note.HoldBeats < 0 ||
+                    note.Beat + note.HoldBeats > lengthBeats || (int)note.Lane < 0 || (int)note.Lane > 3)
                 {
-                    error = $"Pattern {name}: notes must fit inside Length Beats and use Left/Right.";
+                    error = $"Pattern {name}: the note and its hold must fit inside Length Beats and use a valid lane.";
                     return false;
                 }
             }
             foreach (var note in notes)
                 destination.Add(new RhythmNote(startBeat + note.Beat,
-                    mirror ? (RhythmLane)(1 - (int)note.Lane) : note.Lane));
+                    mirror ? (RhythmLane)((int)note.Lane ^ 1) : note.Lane, note.HoldBeats));
             return true;
         }
     }

@@ -22,5 +22,4 @@ MonoBehaviour:
     lane: 1
   - beat: 2.5
     lane: 0
-  - beat: 3.25
-    lane: 1
+    holdBeats: 1

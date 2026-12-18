@@ -15,10 +15,11 @@ namespace VinylShores.Rhythm
         [SerializeField] private TMP_Text judgementText;
         [SerializeField] private CanvasGroup judgementBurst;
         [SerializeField] private int laneIndex;
-        [SerializeField] private float spawnX = 500f;
-        [SerializeField] private float exitX = -500f;
+        [SerializeField] private float spawnY = 250f;
+        [SerializeField] private float exitY = -260f;
 
-        private readonly List<RectTransform> notes = new List<RectTransform>();
+        private readonly List<(RectTransform Head, RhythmPixelImage Tail)> notes =
+            new List<(RectTransform, RhythmPixelImage)>();
         private UnityEngine.UI.Image targetImage;
         private Color targetColor;
         private Vector3 targetScale;
@@ -34,46 +35,42 @@ namespace VinylShores.Rhythm
         private const double JudgementDuration = 0.7;
         public int VisibleNoteCount { get; private set; }
         public int LaneIndex => laneIndex;
-        public double HitX => noteContainer.InverseTransformPoint(hitTarget.position).x;
+        public float HitY => noteContainer.InverseTransformPoint(hitTarget.position).y;
 
         public bool IsConfigured => noteTemplate != null && noteContainer != null && hitTarget != null &&
             hitPulse != null && judgementText != null;
 
-        public void Initialize(string alternateKey)
+        public void Initialize()
         {
             if (!IsConfigured) throw new InvalidOperationException("Rhythm lane references are missing.");
             targetImage = hitTarget.GetComponent<UnityEngine.UI.Image>();
             if (targetImage != null) targetColor = targetImage.color;
             targetScale = hitTarget.localScale;
             judgementPosition = judgementText.rectTransform.anchoredPosition;
-            var hint = new GameObject("Alternate Key", typeof(RectTransform), typeof(TextMeshProUGUI))
-                .GetComponent<TextMeshProUGUI>();
-            hint.rectTransform.SetParent(hitTarget, false);
-            hint.rectTransform.anchoredPosition = new Vector2(-48, 0);
-            hint.rectTransform.sizeDelta = new Vector2(32, 38);
-            hint.font = judgementText.font;
-            hint.fontSharedMaterial = judgementText.fontSharedMaterial;
-            hint.fontSize = 30;
-            hint.alignment = TextAlignmentOptions.Center;
-            hint.color = new Color(1f, 0.89f, 0.65f);
-            hint.raycastTarget = false;
-            hint.text = alternateKey;
-
             ResetFeedback();
             noteTemplate.gameObject.SetActive(false);
-            if (notes.Count > 0) return;
-            for (int i = 0; i < 4; i++)
-            {
-                var note = Instantiate(noteTemplate, noteContainer);
-                note.name = "PlaybackNote_" + i;
-                note.gameObject.SetActive(false);
-                notes.Add(note);
-            }
+            for (int i = 0; i < 4; i++) AddNoteView();
         }
 
-        public double GetNoteX(double noteTime, double songTime, double leadSeconds)
+        private void AddNoteView()
         {
-            return HitX + (spawnX - HitX) * (noteTime - songTime) / leadSeconds;
+            var head = Instantiate(noteTemplate, noteContainer);
+            head.name = "PlaybackNote_" + notes.Count;
+            var tail = new GameObject("Hold Tail", typeof(RectTransform), typeof(RhythmPixelImage))
+                .GetComponent<RhythmPixelImage>();
+            tail.rectTransform.SetParent(head, false);
+            tail.rectTransform.SetAsFirstSibling();
+            tail.rectTransform.pivot = new Vector2(0.5f, 0);
+            tail.rectTransform.anchoredPosition = new Vector2(0, head.rect.height * 0.5f - 4);
+            tail.Shape = RhythmPixelImage.PixelShape.Keycap;
+            tail.raycastTarget = false;
+            head.gameObject.SetActive(false);
+            notes.Add((head, tail));
+        }
+
+        public double GetNoteY(double noteTime, double songTime, double leadSeconds)
+        {
+            return HitY + (spawnY - HitY) * (noteTime - songTime) / leadSeconds;
         }
 
         public void Render(double songTime, RhythmChart chart, double leadSeconds,
@@ -84,27 +81,33 @@ namespace VinylShores.Rhythm
             {
                 var chartNote = chart.GetNote(i);
                 if (chartNote.Lane != laneIndex || (session != null && session.IsResolved(i))) continue;
-                double remaining = chartNote.TimeSeconds - songTime;
-                if (remaining > leadSeconds) continue;
-                double x = GetNoteX(chartNote.TimeSeconds, songTime, leadSeconds);
-                if (x < exitX) continue;
-                if (visible == notes.Count)
-                {
-                    var extra = Instantiate(noteTemplate, noteContainer);
-                    extra.name = "PlaybackNote_" + notes.Count;
-                    notes.Add(extra);
-                }
+                if (chartNote.TimeSeconds - songTime > leadSeconds) break;
+
+                bool holding = session != null && session.IsHolding(i);
+                float y = holding ? HitY : (float)GetNoteY(chartNote.TimeSeconds, songTime, leadSeconds);
+                if (y < exitY) continue;
+                if (visible == notes.Count) AddNoteView();
+
                 var note = notes[visible++];
-                note.anchoredPosition = new Vector2((float)x, 0);
-                note.gameObject.SetActive(true);
+                note.Head.anchoredPosition = new Vector2(0, y);
+                float tailEnd = (float)GetNoteY(chartNote.EndSeconds, songTime, leadSeconds);
+                float tailLength = tailEnd - y - note.Tail.rectTransform.anchoredPosition.y;
+                note.Tail.gameObject.SetActive(chartNote.IsHold && tailLength > 0);
+                if (chartNote.IsHold && tailLength > 0)
+                {
+                    note.Tail.rectTransform.sizeDelta = new Vector2(24, tailLength);
+                    note.Tail.color = holding ? new Color(0.42f, 1, 0.77f) : targetColor;
+                    note.Tail.Fill = holding ? new Color(0.18f, 0.64f, 0.49f) : new Color(0.17f, 0.35f, 0.46f);
+                }
+                note.Head.gameObject.SetActive(true);
             }
-            for (int i = visible; i < notes.Count; i++) notes[i].gameObject.SetActive(false);
+            for (int i = visible; i < notes.Count; i++) notes[i].Head.gameObject.SetActive(false);
             VisibleNoteCount = visible;
         }
 
         public void Clear()
         {
-            foreach (var note in notes) if (note != null) note.gameObject.SetActive(false);
+            foreach (var note in notes) note.Head.gameObject.SetActive(false);
             VisibleNoteCount = 0;
             ResetFeedback();
         }
