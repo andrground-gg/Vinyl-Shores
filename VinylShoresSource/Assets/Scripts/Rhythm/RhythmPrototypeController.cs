@@ -17,6 +17,9 @@ namespace VinylShores.Rhythm
         [SerializeField] private RhythmSong beachSong;
         [SerializeField] private RhythmSong beachSong2;
         [SerializeField] private RhythmSong beachSong3;
+        [SerializeField] private RhythmSong forestSong1;
+        [SerializeField] private RhythmSong forestSong2;
+        [SerializeField] private RhythmSong forestSong3;
         [SerializeField] private AudioSource countInSource;
         [SerializeField] private AudioSource musicSource;
         [SerializeField, Min(0.1f)] private double leadSeconds = 2.4;
@@ -64,7 +67,7 @@ namespace VinylShores.Rhythm
         private static readonly string[] LaneKeys = { "d", "j", "l", "a" };
         private static readonly string[] ArrowKeys = { "downArrow", "upArrow", "rightArrow", "leftArrow" };
         private readonly InputAction[] laneActions = new InputAction[LaneKeys.Length];
-        private const float LaneSpacing = 136;
+        private const float LaneSpacing = 116;
         private int activeLaneCount;
         private RhythmChart chart;
         private AudioClip countInSample;
@@ -177,6 +180,9 @@ namespace VinylShores.Rhythm
             {
                 "beach_2" => beachSong2,
                 "beach_3" => beachSong3,
+                "forest_1" => forestSong1,
+                "forest_2" => forestSong2,
+                "forest_3" => forestSong3,
                 _ => beachSong
             }
             : song;
@@ -194,6 +200,8 @@ namespace VinylShores.Rhythm
                 rect.anchoredPosition = new Vector2((column - (laneCount - 1) * 0.5f) * LaneSpacing, rect.anchoredPosition.y);
                 laneActions[i].Enable();
             }
+            float laneWidth = ((RectTransform)lanes[0].transform).rect.width;
+            stageView.SetLaneGroupWidth((laneCount - 1) * LaneSpacing + laneWidth);
         }
 
         private bool PrepareSong()
@@ -211,7 +219,7 @@ namespace VinylShores.Rhythm
             }
             chart = preparedChart;
             musicSource.clip = chart.Track;
-            stageView.ApplyChart(chart);
+            stageView.ApplyLocation(chart.Location);
             if (trackTitle != null) trackTitle.text = chart.TrackTitle;
             ResetScoring();
             return true;
@@ -468,26 +476,32 @@ namespace VinylShores.Rhythm
             if (!configured) return;
             var selected = SelectedSong;
             LayoutLanes(Mathf.Clamp(selected != null ? selected.LaneCount : 2, 2, lanes.Length));
-            if (selected != null && trackTitle != null) trackTitle.text = selected.TrackTitle;
+            if (selected != null)
+            {
+                stageView.ApplyLocation(selected.Location);
+                if (trackTitle != null) trackTitle.text = selected.TrackTitle;
+            }
             if (BeachRhythmSession.IsActive)
                 stageView.SetOpponentSprite(BeachRhythmSession.OpponentSprite);
             State = RhythmPlaybackState.Ready;
             string challengeId = BeachRhythmSession.ActiveChallengeId;
             if (!RecordProgress.HasRecord(challengeId))
             {
-                string guide = challengeId switch
+                (string title, string guide) = challengeId switch
                 {
-                    "beach_1" => "D or Down Arrow     J or Up Arrow\n" +
-                        "Press as notes reach the markers.\n" + RhythmResultView.StarThresholds,
-                    "beach_2" => "Use D, J and L.\nPress when the head reaches the marker.\nHold until the tail reaches it.",
-                    "beach_3" => "Use A, D, J and L.\nHold the long notes until the tail reaches the marker.",
-                    _ => null
+                    "beach_1" => ("Your first duel", "D or Down Arrow     J or Up Arrow\n" +
+                        "Press as notes reach the markers.\n" + RhythmResultView.StarThresholds),
+                    "beach_2" => ("Hold notes", "Use D and J. Press when the head hits the marker.\n" +
+                        "Release when the square hits the marker."),
+                    "forest_1" => ("Three lanes", "L or Right Arrow is your third lane.\n" +
+                        "Press D, J and L as notes reach their markers."),
+                    "forest_2" => ("Paired notes", "When two notes line up, press both keys together\n" +
+                        "as the notes reach the markers."),
+                    _ => (null, null)
                 };
                 if (guide != null)
                 {
                     resultView.ResetView();
-                    string title = challengeId == "beach_1" ? "Your first duel" :
-                        challengeId == "beach_2" ? "Hold notes" : "Four lanes";
                     ShowReady(title, guide, "Start", messageSize: 24);
                     resultView.ShowReturnButton(false);
                     return;

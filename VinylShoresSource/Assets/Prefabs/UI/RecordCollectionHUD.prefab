@@ -265,15 +265,15 @@ MonoBehaviour:
     fallbackSprite: {fileID: 21300000, guid: a7b6802f68173444ba011c82710ec398, type: 3}
     image: {fileID: 668784980447253287}
   - recordId: forest_1
-    song: {fileID: 0}
+    song: {fileID: 11400000, guid: b167ed960d24658498ff5d454a89fbf5, type: 2}
     fallbackSprite: {fileID: 21300000, guid: 20dfe3cf20d9cc747809e91daf11d761, type: 3}
     image: {fileID: 8069368353078692571}
   - recordId: forest_2
-    song: {fileID: 0}
+    song: {fileID: 11400000, guid: 7227809afe0ab254b86a5f18effea71b, type: 2}
     fallbackSprite: {fileID: 21300000, guid: 553742ff4109361429c424ce8f2d3b20, type: 3}
     image: {fileID: 1273054736896277420}
   - recordId: forest_3
-    song: {fileID: 0}
+    song: {fileID: 11400000, guid: 9eb3bf21991cefc4ea840ffc4e9bfb87, type: 2}
     fallbackSprite: {fileID: 21300000, guid: 7c7fc8ff5a73b594dbff57b10473c024, type: 3}
     image: {fileID: 4931516045907649449}
   - recordId: mountain_1

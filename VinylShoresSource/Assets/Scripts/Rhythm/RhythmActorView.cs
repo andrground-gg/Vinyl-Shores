@@ -45,6 +45,17 @@ namespace VinylShores.Rhythm
             initialized = true;
         }
 
+        public void SetHomeX(float x)
+        {
+            Initialize();
+            float shift = x - home.x;
+            home.x = x;
+            shadowHome.x += shift;
+            settlePosition.x += shift;
+            actor.rectTransform.anchoredPosition += Vector2.right * shift;
+            shadow.anchoredPosition += Vector2.right * shift;
+        }
+
         public void ResetPose()
         {
             if (!IsConfigured) return;

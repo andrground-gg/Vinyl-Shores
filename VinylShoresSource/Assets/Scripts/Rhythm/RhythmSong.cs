@@ -49,6 +49,7 @@ namespace VinylShores.Rhythm
     public sealed class RhythmChart
     {
         private readonly RhythmChartNote[] notes;
+        private readonly int[] chordPartners;
         public AudioClip Track { get; }
         public string TrackTitle { get; }
         public double Bpm { get; }
@@ -59,8 +60,10 @@ namespace VinylShores.Rhythm
         public int LaneCount { get; }
         public int NoteCount => notes.Length;
         public RhythmChartNote GetNote(int index) => notes[index];
+        public int GetChordPartner(int index) => chordPartners[index];
 
-        internal RhythmChart(AudioClip track, double bpm, double firstBeatOffsetSeconds, RhythmChartNote[] notes, RhythmLocation location, string trackTitle, int laneCount)
+        internal RhythmChart(AudioClip track, double bpm, double firstBeatOffsetSeconds, RhythmChartNote[] notes,
+            int[] chordPartners, RhythmLocation location, string trackTitle, int laneCount)
         {
             Track = track;
             TrackTitle = trackTitle;
@@ -68,6 +71,7 @@ namespace VinylShores.Rhythm
             FirstBeatOffsetSeconds = firstBeatOffsetSeconds;
             DurationSeconds = (double)track.samples / track.frequency;
             this.notes = notes;
+            this.chordPartners = chordPartners;
             LaneCount = laneCount;
             Location = location;
         }
@@ -90,6 +94,7 @@ namespace VinylShores.Rhythm
         [SerializeField] private List<RhythmPatternPlacement> patterns = new List<RhythmPatternPlacement>();
 
         public int LaneCount => laneCount;
+        public RhythmLocation Location => location;
         public string TrackTitle => string.IsNullOrWhiteSpace(trackTitle) && track != null ? track.name : trackTitle?.Trim();
         public Sprite RecordSprite => recordSprite;
 
@@ -154,7 +159,22 @@ namespace VinylShores.Rhythm
                 }
                 laneEnds[note.Lane] = note.EndSeconds;
             }
-            chart = new RhythmChart(track, bpm, firstBeatOffsetSeconds, timedNotes, location,
+            var chordPartners = new int[timedNotes.Length];
+            Array.Fill(chordPartners, -1);
+            for (int i = 1; i < timedNotes.Length; i++)
+            {
+                var previous = timedNotes[i - 1];
+                var current = timedNotes[i];
+                if (Math.Abs(current.TimeSeconds - previous.TimeSeconds) > 0.000000001) continue;
+                if (chordPartners[i - 1] >= 0 || previous.IsHold || current.IsHold)
+                {
+                    error = $"At {current.TimeSeconds:F3} seconds, use at most two simultaneous tap notes.";
+                    return false;
+                }
+                chordPartners[i - 1] = i;
+                chordPartners[i] = i - 1;
+            }
+            chart = new RhythmChart(track, bpm, firstBeatOffsetSeconds, timedNotes, chordPartners, location,
                 TrackTitle, laneCount);
             return true;
         }
