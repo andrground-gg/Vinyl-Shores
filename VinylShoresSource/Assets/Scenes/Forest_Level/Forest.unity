@@ -71942,22 +71942,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 1825197604}
-  - {fileID: 1590309723}
-  - {fileID: 2141172633}
-  - {fileID: 1411750631}
-  - {fileID: 1124914784}
-  - {fileID: 1625435602}
-  - {fileID: 117711363}
-  - {fileID: 981974784}
-  - {fileID: 248038784}
-  - {fileID: 1017022194}
-  - {fileID: 1544194088}
-  - {fileID: 62390237}
 --- !u!1 &117711360
 GameObject:
   m_ObjectHideFlags: 0
@@ -71992,6 +71976,8 @@ MonoBehaviour:
   targetSpawnID: FromForest
   isLocked: 0
   blocker: {fileID: 0}
+  beachRecordsGate: {fileID: 0}
+  fadeSeconds: 0.3
 --- !u!61 &117711362
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -72167,7 +72153,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &305004435
 Transform:
   m_ObjectHideFlags: 0
@@ -72286,7 +72272,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &336151468
 Transform:
   m_ObjectHideFlags: 0
@@ -72495,7 +72481,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &880381439
 Transform:
   m_ObjectHideFlags: 0
@@ -73140,3 +73126,909 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &62390238 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2671674363680214557, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+  m_PrefabInstance: {fileID: 62390237}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7a0159d034a4b61a02b919b23638c40, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueUI
+--- !u!1001 &124828057
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: -1091330980, guid: c8e3c381469d34e67a6c5949c62cca9a, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value:
+      objectReference: {fileID: 62390238}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 2141172633}
+    - target: {fileID: 5001186309638997428, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -33
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Forest_Guardian_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 124828060}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 124828059}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &124828058 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 124828057}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &124828059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124828058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 1
+  guideHints: []
+  beachComplete: []
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord: forest_1
+  locked:
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Hmph. Not yet, dear. The hunter's song comes first.
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Old Spin always did things in order.
+  firstInvitation:
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Well, well. Old Spin's little helper, is it?
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: He hummed this song in my hut, then forgot it here.
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Show me you've got the rhythm, and I'll give it back.
+  repeatInvitation:
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Back so soon? Good. My patience is short.
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Play it right and it's yours.
+  replayInvitation:
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: You already took it, dear.
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Want to play an old woman's song again?
+  failure:
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Ha! Not even close, dear.
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Again. I've got all day.
+  success:
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Not bad at all. Here, take it.
+  - speaker: Old Woman
+    portrait: {fileID: -7527145504033472756, guid: 0318c89247884964d938a5c8dc3fee50, type: 3}
+    text: Tell that old fool he still owes me a visit.
+--- !u!114 &124828060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124828058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: forest_2
+  onChallengeFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  onRecordGranted:
+    m_PersistentCalls:
+      m_Calls: []
+  onReplayPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1001 &563425960
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: -2146498884, guid: 61868b7ef7d15473b83155a58ee0665a, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value:
+      objectReference: {fileID: 62390238}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 2141172633}
+    - target: {fileID: 5001186309638997428, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Forest_Guardian_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 563425963}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 563425962}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &563425961 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 563425960}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &563425962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563425961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 1
+  guideHints: []
+  beachComplete: []
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord:
+  locked:
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Easy, stranger. Talk to Old Spin first.
+  firstInvitation:
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Easy, stranger. Old Spin sent you? He used to drum on my bow.
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: His record has hung by my camp for years.
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Match my beat and it's yours.
+  repeatInvitation:
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Back again? Ready to keep my pace?
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Hit the beat and the record is yours.
+  replayInvitation:
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: You already have it, stranger.
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: One more round, for the sport?
+  failure:
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Too slow. The deer would have bolted.
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Catch your breath and try again.
+  success:
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Clean shots, every one. Take the record.
+  - speaker: Hunter
+    portrait: {fileID: 21300000, guid: 4b93a482c320f8546a0b387c518aa1af, type: 3}
+    text: Tell the old man the forest still remembers him.
+--- !u!114 &563425963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563425961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: forest_1
+  onChallengeFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  onRecordGranted:
+    m_PersistentCalls:
+      m_Calls: []
+  onReplayPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1001 &959312554
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: -5967147954517819450, guid: 973a995c91c148f429ce5d72d8a13768, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value:
+      objectReference: {fileID: 62390238}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 2141172633}
+    - target: {fileID: 5001186309638997428, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5001186309638997428, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Forest_Guide
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 959312556}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &959312555 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 959312554}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &959312556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959312555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 1
+  guideHints:
+  - RecordId: forest_1
+    First:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The forest. I haven't walked here in years.
+    - speaker: Boy
+      portrait: {fileID: 21300000, guid: 3d31f8b6ef4ee7c48a618d5d9b91fe6c, type: 3}
+      text: Did you write songs here too?
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: More than I'd like to admit. The trees were good listeners.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: One of them I wrote with the hunter. He tapped the beat on his bow.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Follow the path north into the meadow. He camps by the big lone tree,
+        where the path loops around.
+    Repeat:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The first forest song was with the hunter.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: North into the meadow, by the big tree inside the loop of the path.
+  - RecordId: forest_2
+    First:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Four. The album is coming back to me, piece by piece.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: There's another... an old woman hummed it to me in her hut.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Cross the wooden bridge over the river, then follow the winding path
+        west to the mossy stone hut.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: She's stubborn. Be patient with her.
+    Repeat:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The next one was with the old woman.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Over the wooden bridge, then the winding path to the mossy stone hut.
+  - RecordId: forest_3
+    First:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Five. Five of them, home again.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: One more... I wrote it with a quiet monk. He sat with me for days.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Keep following the path north, past the hut, to the stone arch at the
+        end of the forest.
+    Repeat:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The last one I remember was with the monk.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: North past the hut, to the stone arch at the end of the path.
+  beachComplete:
+  - speaker: Old Spin
+    portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+    text: Six. Six songs back from the shore and the trees.
+  - speaker: Boy
+    portrait: {fileID: 21300000, guid: 3d31f8b6ef4ee7c48a618d5d9b91fe6c, type: 3}
+    text: Do you remember any more?
+  - speaker: Old Spin
+    portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+    text: Up the mountain, maybe. I think I left the hardest songs up there.
+  - speaker: Old Spin
+    portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+    text: Rest, child. We climb when you're ready.
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord:
+  locked: []
+  firstInvitation: []
+  repeatInvitation: []
+  replayInvitation: []
+  failure: []
+  success: []
+--- !u!1001 &1082685423
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: -2133470701, guid: 1b8f79f0abdfb4a17ad0a08f9529434a, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value:
+      objectReference: {fileID: 62390238}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 2141172633}
+    - target: {fileID: 5001186309638997428, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -36.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 32.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Forest_Guardian_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1082685426}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1082685425}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &1082685424 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 1082685423}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1082685425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082685424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 1
+  guideHints: []
+  beachComplete: []
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord: forest_2
+  locked:
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: The old woman's song comes before mine.
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Return when you have heard it.
+  firstInvitation:
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Sit. Breathe. Old Spin wrote here once, under this arch.
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: His record rests with me. It has waited patiently.
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Play with a calm heart and it is yours.
+  repeatInvitation:
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: You return. Breathe first.
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Then play.
+  replayInvitation:
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: The record is already yours.
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: We can play again, if your heart wishes.
+  failure:
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Your heart is racing. The rhythm can hear it.
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Sit a while, then try again.
+  success:
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Calm and steady. The last forest record is yours.
+  - speaker: Monk
+    portrait: {fileID: -7527145504033472756, guid: 10d92f9600a4d6f4ebff945d8c11c1ca, type: 3}
+    text: Tell Old Spin the woods are singing again.
+--- !u!114 &1082685426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082685424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: forest_3
+  onChallengeFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  onRecordGranted:
+    m_PersistentCalls:
+      m_Calls: []
+  onReplayPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1825197604}
+  - {fileID: 1590309723}
+  - {fileID: 2141172633}
+  - {fileID: 1411750631}
+  - {fileID: 1124914784}
+  - {fileID: 1625435602}
+  - {fileID: 117711363}
+  - {fileID: 981974784}
+  - {fileID: 248038784}
+  - {fileID: 1017022194}
+  - {fileID: 1544194088}
+  - {fileID: 62390237}
+  - {fileID: 959312554}
+  - {fileID: 563425960}
+  - {fileID: 124828057}
+  - {fileID: 1082685423}

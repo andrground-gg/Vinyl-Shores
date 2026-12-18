@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using VinylShores.Progress;
 
 namespace VinylShores.Rhythm
 {
@@ -119,7 +120,8 @@ namespace VinylShores.Rhythm
                 countSources[i].volume = countInSource.volume;
             }
             foreach (var source in countSources) ConfigureSource(source);
-            foreach (var lane in lanes) lane.Initialize();
+            lanes[0].Initialize("A");
+            lanes[1].Initialize("D");
             bool usesBeachCalibration = BeachRhythmSession.IsActive ||
                 (song != null && (song == beachSong || song == beachSong2 || song == beachSong3));
             calibrationPreferenceKey = usesBeachCalibration ? BeachSongCalibrationPreference : CalibrationPreference;
@@ -127,6 +129,8 @@ namespace VinylShores.Rhythm
             SetVisualDelay(PlayerPrefs.GetFloat(calibrationPreferenceKey, defaultVisualDelayMilliseconds));
             leftAction = new InputAction("RhythmLeft", InputActionType.Button, "<Keyboard>/leftArrow");
             rightAction = new InputAction("RhythmRight", InputActionType.Button, "<Keyboard>/rightArrow");
+            leftAction.AddBinding("<Keyboard>/a");
+            rightAction.AddBinding("<Keyboard>/d");
             leftAction.performed += OnLeftPressed;
             rightAction.performed += OnRightPressed;
             startButton.onClick.AddListener(BeginPlayback);
@@ -295,7 +299,6 @@ namespace VinylShores.Rhythm
             Scoring = new RhythmScoreSession(chart, perfectWindowMilliseconds / 1000,
                 goodWindowMilliseconds / 1000, hitWindowMilliseconds / 1000);
             Scoring.Judged += OnJudged;
-            comboView.ResetView();
             resultView.ResetView();
         }
 
@@ -381,10 +384,11 @@ namespace VinylShores.Rhythm
             return (whole / 60) + ":" + (whole % 60).ToString("00");
         }
 
-        private void ShowReady(string title, string message, string buttonLabel)
+        private void ShowReady(string title, string message, string buttonLabel, float messageSize = 30)
         {
             readyTitle.text = title;
             readyMessage.text = message;
+            readyMessage.fontSize = messageSize;
             startButtonText.text = buttonLabel;
             startButton.interactable = true;
             readyPanel.SetActive(true);
@@ -394,7 +398,6 @@ namespace VinylShores.Rhythm
         {
             StopPlayback();
             if (resultView != null) resultView.ResetView();
-            if (comboView != null) comboView.ResetView();
             State = RhythmPlaybackState.Error;
             ShowReady("Song unavailable", message, "Try again");
             resultView.ShowReturnButton(false);
@@ -407,6 +410,7 @@ namespace VinylShores.Rhythm
             if (lanes != null) foreach (var lane in lanes) if (lane != null) lane.Clear();
             if (countText != null) countText.text = "";
             if (stageView != null) stageView.Finish();
+            if (comboView != null) comboView.ResetView();
         }
 
         private void OnDisable()
@@ -416,7 +420,6 @@ namespace VinylShores.Rhythm
             StopPlayback();
             ResumePlayback();
             if (stageView != null) stageView.ResetView();
-            if (comboView != null) comboView.ResetView();
             if (resultView != null) resultView.ResetView();
             State = RhythmPlaybackState.Ready;
         }
@@ -429,8 +432,20 @@ namespace VinylShores.Rhythm
             if (BeachRhythmSession.IsActive)
                 stageView.SetOpponentSprite(BeachRhythmSession.OpponentSprite);
             State = RhythmPlaybackState.Ready;
-            readyPanel.SetActive(false);
-            BeginPlayback();
+            if (BeachRhythmSession.ActiveChallengeId == "beach_1" && !RecordProgress.HasRecord("beach_1"))
+            {
+                resultView.ResetView();
+                ShowReady("Your first duel",
+                    "Left: A or Left Arrow    Right: D or Right Arrow\n" +
+                    "Press as the notes reach the markers.\n" +
+                    RhythmResultView.StarThresholds, "Start", messageSize: 24);
+                resultView.ShowReturnButton(false);
+            }
+            else
+            {
+                readyPanel.SetActive(false);
+                BeginPlayback();
+            }
         }
 
         private void OnDestroy()
