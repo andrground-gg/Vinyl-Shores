@@ -4,13 +4,16 @@ Standalone Mountain exploration blockout on branch `feature/mountain-route`.
 The scene is a walkable uphill route with three guardian clearings and a
 summit arena, built from the existing Ninja Adventure tiles and sprites.
 
-This task is **route blockout only**:
+This document covers the **route blockout**. The content pass has since added
+the guide, three guardians, Summit DJ, temporary Mountain songs/charts, dialogue
+UI, the Forest → Mountain transition and Build Settings entry; see
+`documents/Mountain_Dialogue_Script.md` and `documents/Mountain_Transition.md`.
 
-- No Forest → Mountain transition yet; the scene is not in Build Settings.
-- No guardians, DJ or other NPCs are placed. The `Landmarks` markers are empty
-  transforms for later tasks.
-- No dialogue, Mountain songs/charts, boss logic, credits or progress records.
-- `SpawnPoint` already uses the future convention `FromForest`.
+- `SpawnPoint` uses the convention `FromForest` and is now targeted by
+  `ForestToMountain` in `Forest.unity`; `Mountain.unity` is enabled in Build
+  Settings.
+- The `Landmarks` markers remain empty transforms for placement; the NPCs are
+  separate root objects at those cells.
 
 ## Files
 

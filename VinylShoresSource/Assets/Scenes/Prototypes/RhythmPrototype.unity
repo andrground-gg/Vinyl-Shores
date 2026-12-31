@@ -14736,6 +14736,10 @@ MonoBehaviour:
   forestSong1: {fileID: 11400000, guid: b167ed960d24658498ff5d454a89fbf5, type: 2}
   forestSong2: {fileID: 11400000, guid: 7227809afe0ab254b86a5f18effea71b, type: 2}
   forestSong3: {fileID: 11400000, guid: 9eb3bf21991cefc4ea840ffc4e9bfb87, type: 2}
+  mountainSong1: {fileID: 11400000, guid: 4cd1d57a99bf448439738664728b943d, type: 2}
+  mountainSong2: {fileID: 11400000, guid: a59618d634c3a014b9641e9ec81065b5, type: 2}
+  mountainSong3: {fileID: 11400000, guid: 09590ce0a6641e548b487ef413dc6e50, type: 2}
+  mountainBossSong: {fileID: 11400000, guid: d75531c93ca7eba40b60a0ae8be34554, type: 2}
   countInSource: {fileID: 24030879}
   musicSource: {fileID: 1150491095}
   leadSeconds: 2.4

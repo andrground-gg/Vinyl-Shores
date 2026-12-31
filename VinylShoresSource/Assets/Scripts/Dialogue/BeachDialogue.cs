@@ -27,6 +27,8 @@ namespace VinylShores.Dialogue
 
         [Header("Guardian")]
         [SerializeField] private string requiredRecord;
+        [Tooltip("Final challenge gate: the dialogue stays locked until all nine records are collected.")]
+        [SerializeField] private bool requiresAllRecords;
         [SerializeField] private DialogueLine[] locked;
         [SerializeField] private DialogueLine[] firstInvitation;
         [SerializeField] private DialogueLine[] repeatInvitation;
@@ -68,13 +70,21 @@ namespace VinylShores.Dialogue
 
             if (!string.IsNullOrEmpty(requiredRecord) && !RecordProgress.HasRecord(requiredRecord))
                 return locked;
+            if (requiresAllRecords && !RecordProgress.AllRecordsCollected)
+                return locked;
 
             notifyFinished = true;
-            if (RecordProgress.HasRecord(challenge.RecordId)) return replayInvitation;
+            if (ChallengeAlreadyCleared()) return replayInvitation;
             if (invited) return repeatInvitation;
 
             invited = true;
             return firstInvitation;
+        }
+
+        private bool ChallengeAlreadyCleared()
+        {
+            if (challenge.IsFinalBossChallenge) return RecordProgress.FinalBossDefeated;
+            return !string.IsNullOrEmpty(challenge.RecordId) && RecordProgress.HasRecord(challenge.RecordId);
         }
 
         private DialogueLine[] GetGuideLines(out bool notifyFinished)

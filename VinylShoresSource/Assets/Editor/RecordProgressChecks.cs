@@ -30,6 +30,7 @@ public static class RecordProgressChecks
         CheckRejectedIds();
         CheckStarClamping();
         CheckTotals();
+        CheckFinalBoss();
 
         if (failures.Count == 0)
         {
@@ -157,6 +158,22 @@ public static class RecordProgressChecks
         Expect(data.CollectedCount == 3, "three records collected across areas");
         data.Reset();
         Expect(data.CollectedCount == 0 && data.TotalBestStars == 0, "reset clears progress");
+    }
+
+    private static void CheckFinalBoss()
+    {
+        var data = new RecordProgressData();
+        Expect(!data.AllRecordsCollected && !data.MarkFinalBossDefeated(), "final boss cannot be cleared before all nine records");
+        foreach (var record in RecordCatalog.All) data.ReportChallengeResult(record.Id, 2);
+        Expect(data.AllRecordsCollected && data.IsAreaComplete(IslandArea.Mountain), "nine records complete the album and Mountain");
+        int recordsBefore = data.CollectedCount;
+        int starsBefore = data.TotalBestStars;
+        Expect(data.MarkFinalBossDefeated() && data.FinalBossDefeated, "final boss marks cleared once all nine records are back");
+        Expect(data.CollectedCount == recordsBefore && data.TotalBestStars == starsBefore,
+            "final boss clear does not change record or star totals");
+        Expect(!data.MarkFinalBossDefeated(), "final boss clear only reports the first clear");
+        data.Reset();
+        Expect(!data.FinalBossDefeated && !data.AllRecordsCollected, "reset clears the final boss flag too");
     }
 
     private static void Expect(bool condition, string description)

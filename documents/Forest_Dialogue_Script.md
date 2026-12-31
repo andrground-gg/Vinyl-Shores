@@ -10,10 +10,14 @@ truth for the text; it does not describe code.
 checked in Play Mode. `BeachDialogue` selects Old Spin's hints from Forest
 record progress (`Area = Forest`) and the guardian invitations from
 `requiredRecord` and the guardian's record. A first win or a failed attempt
-before collection shows the guardian response on return to the map. The
-arch-open variant is reserved for the transition to the next area.
-`Forest.unity` itself still has the placeholders and is wired with the parent
-card.
+before collection shows the guardian response on return to the map.
+
+`Forest.unity` now wires the same four NPCs and the arch-open variant. The
+stone arch at the end of the path contains `ForestToMountain`, which stays
+closed until all three Forest records are collected and then loads `Mountain`
+at the `FromForest` spawn. `Forest_Guide` has `beachExit` assigned to it, so
+Old Spin uses the arch-open line once the exit is open. See
+`documents/Mountain_Transition.md`.
 
 ## Scope
 
@@ -73,7 +77,7 @@ Checked against the Forest tilemaps and walked in Play Mode in
 | --- | --- | --- |
 | 1 | Big lone tree inside the square loop of the path, right meadow | `Forest_Guardian_1` at `(1.5, 6.5)` |
 | 2 | Mossy stone hut on the winding path west of the river (`ForestToShack`), beside the door | `Forest_Guardian_2` at `(-33, 11)` |
-| 3 | Stone arch with fences at the north end of the winding path, top left | `Forest_Guardian_3` at `(-36.5, 32.5)` |
+| 3 | Stone arch with fences at the north end of the winding path, top left | `Forest_Guardian_3` at `(-35.5, 32.5)`, beside the arch opening |
 
 Old Spin stands at the entrance, beside the right stone pillar next to
 `Spawn_From_Beach`, at `(x, y)`.

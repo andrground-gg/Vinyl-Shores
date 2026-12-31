@@ -119,6 +119,115 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &22967245
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 214599839139022472, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: slots.Array.data[6].song
+      value: 
+      objectReference: {fileID: 11400000, guid: 4cd1d57a99bf448439738664728b943d, type: 2}
+    - target: {fileID: 214599839139022472, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: slots.Array.data[7].song
+      value: 
+      objectReference: {fileID: 11400000, guid: a59618d634c3a014b9641e9ec81065b5, type: 2}
+    - target: {fileID: 214599839139022472, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: slots.Array.data[8].song
+      value: 
+      objectReference: {fileID: 11400000, guid: 09590ce0a6641e548b487ef413dc6e50, type: 2}
+    - target: {fileID: 977600617896312885, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_Name
+      value: RecordCollectionHUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937412688606087416, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6f86643df0ab45c4bba719211f9daa53, type: 3}
 --- !u!1 &112654009
 GameObject:
   m_ObjectHideFlags: 0
@@ -15789,6 +15898,223 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &619404790
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2146498884, guid: 8f2d05b6ab2947098da7550a06da557b, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value: 
+      objectReference: {fileID: 1985677617}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1480340261}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: lines.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 47.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Mountain_Guardian_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 619404794}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 619404793}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 619404792}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &619404791 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 619404790}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &619404792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619404791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 2
+  guideHints: []
+  beachComplete: []
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord: mountain_2
+  requiresAllRecords: 0
+  locked:
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: The caveman's song must be returned first.
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: Climb back down. The order matters.
+  firstInvitation:
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: You carry two mountain songs. The air is thin here.
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: Old Spin and I wrote this one with nothing but wind and a slow drum.
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: Use every lane you have learned. The record will follow.
+  repeatInvitation:
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: You return to the high clearing. Good.
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: Steady breath, steady hands.
+  replayInvitation:
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: The mountain record is already yours.
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: Climb it again, if you wish. The summit is waiting.
+  failure:
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: The wind took your rhythm. Listen for it again.
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: Rest. Then climb the pattern once more.
+  success:
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: All three mountain songs are awake.
+  - speaker: Mountain Monk
+    portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+    text: Take the last record to Old Spin. Then go to the summit.
+--- !u!114 &619404793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619404791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: mountain_3
+  challengeIdOverride: 
+  onChallengeFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  onRecordGranted:
+    m_PersistentCalls:
+      m_Calls: []
+  onReplayPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &619404794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619404791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: f0e668feef6a4bb58657976be9cea88c, type: 3}
+  song: {fileID: 11400000, guid: 09590ce0a6641e548b487ef413dc6e50, type: 2}
+  recordArtwork: {fileID: 21300000, guid: 641b9453207ddf943900ed25f454cc8f, type: 3}
 --- !u!1 &806185588
 GameObject:
   m_ObjectHideFlags: 0
@@ -24792,6 +25118,217 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2058694085}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1169307073
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2146498884, guid: 78ec47ac5b55475791a5e96973043642, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value: 
+      objectReference: {fileID: 1985677617}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1480340261}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: lines.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 15.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 17.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Mountain_Guardian_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1169307077}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1169307076}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1169307075}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &1169307074 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 1169307073}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1169307075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169307074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 2
+  guideHints: []
+  beachComplete: []
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord: 
+  requiresAllRecords: 0
+  locked: []
+  firstInvitation:
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: You climbed all this way for an old song? Good.
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Old Spin and I beat this one out on the cave walls.
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Keep four lanes moving and the record is yours.
+  repeatInvitation:
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Back for another round? Good. The mountain likes a steady pulse.
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Four lanes, no slipping. Ready?
+  replayInvitation:
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: You already carry that song.
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Play it again if you want a cleaner run.
+  failure:
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Not yet. The beat rolled away down the slope.
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Shake out your hands and try again.
+  success:
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: There it is. Strong and steady.
+  - speaker: Cavegirl
+    portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+    text: Take the first mountain record. Tell Old Spin the peaks still sing.
+--- !u!114 &1169307076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169307074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: mountain_1
+  challengeIdOverride: 
+  onChallengeFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  onRecordGranted:
+    m_PersistentCalls:
+      m_Calls: []
+  onReplayPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1169307077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169307074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 2afe205ce13641c2aec41cb51f42dd70, type: 3}
+  song: {fileID: 11400000, guid: 4cd1d57a99bf448439738664728b943d, type: 2}
+  recordArtwork: {fileID: 21300000, guid: 82d54055b93fa3e4a85a6844eba69050, type: 3}
 --- !u!1 &1298420104
 GameObject:
   m_ObjectHideFlags: 0
@@ -46278,6 +46815,444 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1783237841
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2146498884, guid: 313e9981d9f943a7963ef9760e2365f2, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value: 
+      objectReference: {fileID: 1985677617}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1480340261}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: lines.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 21.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 66.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Summit_DJ
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783237845}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783237844}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783237843}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &1783237842 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 1783237841}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1783237843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783237842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 2
+  guideHints: []
+  beachComplete: []
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord: 
+  requiresAllRecords: 1
+  locked:
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: Not yet. Nine songs have to come home before the final set.
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: Bring the whole album to the summit, then we'll talk.
+  firstInvitation:
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: You brought all nine records to the top of the mountain.
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: Old Spin's album, whole again. I've been waiting to hear it finished.
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: One last set, no record on the line. Just the summit, the speakers, and
+      you.
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: Think you can keep up with the final mix?
+  repeatInvitation:
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: The summit is still warm. Ready for another set?
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: 'Same rules: all four lanes, no record on the line.'
+  replayInvitation:
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: The summit already knows your name.
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: One more set? The crowd up here never gets tired.
+  failure:
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: The mix slipped away. Shake it off and climb back to the decks.
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: One more try. The summit isn't going anywhere.
+  success:
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: That's it! Every record, every beat, all the way to the top.
+  - speaker: Summit DJ
+    portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+    text: Old Spin's album is whole again. Listen to the mountain sing.
+--- !u!114 &1783237844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783237842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: 
+  challengeIdOverride: mountain_boss
+  onChallengeFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  onRecordGranted:
+    m_PersistentCalls:
+      m_Calls: []
+  onReplayPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1783237845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783237842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 4fd3904f931443efb40e0c55fb7a375f, type: 3}
+  song: {fileID: 11400000, guid: d75531c93ca7eba40b60a0ae8be34554, type: 2}
+  recordArtwork: {fileID: 0}
+--- !u!1001 &1796121369
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2146498884, guid: 4642f08b819a4523a56d4b8671556f51, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value: 
+      objectReference: {fileID: 1985677617}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1480340261}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: lines.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 29.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 31.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Mountain_Guardian_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1796121373}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1796121372}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1796121371}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &1796121370 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 1796121369}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1796121371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796121370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 2
+  guideHints: []
+  beachComplete: []
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord: mountain_1
+  requiresAllRecords: 0
+  locked:
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: The cavegirl's song comes first. Her clearing is below.
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: The mountain only opens one door at a time.
+  firstInvitation:
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: You have the first song. I can feel its echo.
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: Old Spin and I pounded this one out beneath the cliff.
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: Keep your pace through the holds and it is yours.
+  repeatInvitation:
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: The rhythm is still warm. Ready to carry it higher?
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: Hold the long notes. Do not let go too soon.
+  replayInvitation:
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: You already earned this one.
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: Another round? Let us see a cleaner climb.
+  failure:
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: You let go too early, or not early enough.
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: Breathe. The cliff is not going anywhere.
+  success:
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: Heavy and sure. Like stone.
+  - speaker: Caveman
+    portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+    text: Take the second mountain record. One more waits above.
+--- !u!114 &1796121372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796121370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bf315f303f341b0a8947f020354479c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.BeachRhythmChallenge
+  recordId: mountain_2
+  challengeIdOverride: 
+  onChallengeFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  onRecordGranted:
+    m_PersistentCalls:
+      m_Calls: []
+  onReplayPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1796121373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796121370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: 485f656ceda04c71a2b11ea3d9784950, type: 3}
+  song: {fileID: 11400000, guid: a59618d634c3a014b9641e9ec81065b5, type: 2}
+  recordArtwork: {fileID: 21300000, guid: 125998e1b4864f84c84fae71ce957aa6, type: 3}
 --- !u!1 &1797760765
 GameObject:
   m_ObjectHideFlags: 0
@@ -46431,6 +47406,134 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2058694085}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1985677616
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2123728534865852097, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: location
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2711070878277586849, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: location
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247634417529096737, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: location
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369803988356579995, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_Name
+      value: DialogueCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370545652687807099, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5681728154162548848, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: location
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5747057601280929240, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+      propertyPath: location
+      value: 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+--- !u!114 &1985677617 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2671674363680214557, guid: 2a91359c9bded644a85e045c82ddf101, type: 3}
+  m_PrefabInstance: {fileID: 1985677616}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7a0159d034a4b61a02b919b23638c40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueUI
 --- !u!1 &2058694084
 GameObject:
   m_ObjectHideFlags: 0
@@ -46468,6 +47571,233 @@ Transform:
   - {fileID: 1797760766}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2141488418
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5967147954517819450, guid: 973a995c91c148f429ce5d72d8a13768, type: 3}
+    - target: {fileID: 636310626231053423, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: ui
+      value: 
+      objectReference: {fileID: 1985677617}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1480340261}
+    - target: {fileID: 3060457645998674051, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: lines.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 23.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490788120854286208, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850244137823230822, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Name
+      value: Old-Spin
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549114202493905481, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2141488421}
+    - targetCorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2141488420}
+  m_SourcePrefab: {fileID: 100100000, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+--- !u!1 &2141488419 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083745012208720445, guid: 8321779e2a6171040b5d02194c46ea79, type: 3}
+  m_PrefabInstance: {fileID: 2141488418}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2141488420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141488419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2561bd33164481b41fb1119e2bb3e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.BeachDialogue
+  area: 2
+  guideHints:
+  - RecordId: mountain_1
+    First:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: We made it, child. Look how far the path climbs.
+    - speaker: Boy
+      portrait: {fileID: 21300000, guid: 3d31f8b6ef4ee7c48a618d5d9b91fe6c, type: 3}
+      text: It's colder up here. But the air is clear.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: One of the last songs came back to me on the climb. A cavegirl drummed
+        it on the stone.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Take the path up from here and look for the first clearing on the left.
+    Repeat:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The first mountain song was with the cavegirl.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Up the path, first clearing on the left.
+  - RecordId: mountain_2
+    First:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Seven. Seven songs back, and the mountain is answering.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The next one I wrote with a caveman. He beat it out on the cliff face.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Follow the path east from the first clearing, then climb to the wide
+        clearing on the right.
+    Repeat:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The next song was with the caveman.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: East from the first clearing, then climb to the wide clearing on the
+        right.
+  - RecordId: mountain_3
+    First:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Eight. Eight songs, home again.
+    - speaker: Boy
+      portrait: {fileID: 21300000, guid: 3d31f8b6ef4ee7c48a618d5d9b91fe6c, type: 3}
+      text: One more?
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: One more. I wrote it with a quiet monk, high on the mountain.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Follow the path west, then climb to the high clearing on the left.
+    Repeat:
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: The last mountain record is with the monk.
+    - speaker: Old Spin
+      portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+      text: Follow the path west, then climb to the high clearing on the left.
+  beachComplete:
+  - speaker: Old Spin
+    portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+    text: Nine. Nine songs, back in the album.
+  - speaker: Boy
+    portrait: {fileID: 21300000, guid: 3d31f8b6ef4ee7c48a618d5d9b91fe6c, type: 3}
+    text: Then the record is complete.
+  - speaker: Old Spin
+    portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+    text: Not quite. Listen... someone is still playing at the summit.
+  - speaker: Old Spin
+    portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+    text: Rest first, child. Then climb to the top.
+  beachCompleteGateOpen: []
+  beachExit: {fileID: 0}
+  requiredRecord: 
+  requiresAllRecords: 0
+  locked: []
+  firstInvitation: []
+  repeatInvitation: []
+  replayInvitation: []
+  failure: []
+  success: []
+--- !u!114 &2141488421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141488419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ac284e5745a94bb5c62e8f08e5c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Dialogue.DialogueAppearance
+  portrait: {fileID: 21300000, guid: bcb2e2d346e986248b9409ed7742e81c, type: 3}
+  song: {fileID: 0}
+  recordArtwork: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -46480,3 +47810,10 @@ SceneRoots:
   - {fileID: 1688254862}
   - {fileID: 893375516}
   - {fileID: 2058694085}
+  - {fileID: 1985677616}
+  - {fileID: 22967245}
+  - {fileID: 2141488418}
+  - {fileID: 1169307073}
+  - {fileID: 1796121369}
+  - {fileID: 619404790}
+  - {fileID: 1783237841}

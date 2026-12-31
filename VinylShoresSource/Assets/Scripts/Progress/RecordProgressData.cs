@@ -49,6 +49,10 @@ namespace VinylShores.Progress
         public RecordProgressData(bool logRejectedInput = true) => this.logRejectedInput = logRejectedInput;
 
         public bool BeachExitOpened { get; private set; }
+        /// <summary>True once all nine records have been collected. The final boss still needs its own clear flag.</summary>
+        public bool AllRecordsCollected => collected.Count >= RecordCatalog.Count;
+        /// <summary>Session flag for the Summit DJ challenge; it is never a record or a star total.</summary>
+        public bool FinalBossDefeated { get; private set; }
 
         public int CollectedCount => collected.Count;
         public int MaxTotalStars => RecordCatalog.Count * MaxStarsPerRecord;
@@ -83,6 +87,17 @@ namespace VinylShores.Progress
         public void OpenBeachExit()
         {
             if (IsAreaComplete(IslandArea.Beach)) BeachExitOpened = true;
+        }
+
+        /// <summary>
+        /// Marks the final boss as cleared once the whole album is back.
+        /// Returns true only on the first clear; records and stars are untouched.
+        /// </summary>
+        public bool MarkFinalBossDefeated()
+        {
+            if (!AllRecordsCollected || FinalBossDefeated) return false;
+            FinalBossDefeated = true;
+            return true;
         }
 
         /// <summary>First record of the area, in order, that is not collected yet. False when the area is complete.</summary>
@@ -135,6 +150,7 @@ namespace VinylShores.Progress
             collected.Clear();
             bestStars.Clear();
             BeachExitOpened = false;
+            FinalBossDefeated = false;
         }
     }
 }

@@ -48,12 +48,26 @@ namespace VinylShores.UI
             float air = left + right;
             Sprite pose = air > .08f ? jump : lift;
             dancer.sprite = pose;
+
+            // The exploration sprite can be scaled by its parent (Mountain uses a
+            // 5.88x Visual for the 100 PPU Boy sheet). Keep the celebration sprite
+            // at normal world size and compute its offset in world units.
+            Vector3 parentScale = playerArt.transform.lossyScale;
+            dancer.transform.localScale = new Vector3(
+                Mathf.Approximately(parentScale.x, 0f) ? 1f : 1f / parentScale.x,
+                Mathf.Approximately(parentScale.y, 0f) ? 1f : 1f / parentScale.y,
+                Mathf.Approximately(parentScale.z, 0f) ? 1f : 1f / parentScale.z);
+
             // The rhythm Jump sprite has a foot pivot. Match the exploration sprite's origin.
-            Vector2 pivotOffset = pose.pivot / pose.pixelsPerUnit -
-                playerArt.sprite.pivot / playerArt.sprite.pixelsPerUnit;
+            Vector2 playerPivot = playerArt.sprite.pivot / playerArt.sprite.pixelsPerUnit;
+            Vector2 posePivot = pose.pivot / pose.pixelsPerUnit;
+            Vector2 playerPivotWorld = Vector2.Scale(playerPivot,
+                new Vector2(playerArt.transform.lossyScale.x, playerArt.transform.lossyScale.y));
+            Vector2 pivotOffset = posePivot - playerPivotWorld;
             var offset = new Vector2((right - left) * .10f, left * .32f + right * .26f);
-            dancer.transform.SetLocalPositionAndRotation(pivotOffset + offset,
-                Quaternion.Euler(0, 0, (left - right) * 9f));
+            dancer.transform.position = playerArt.transform.position +
+                (Vector3)(pivotOffset + offset);
+            dancer.transform.rotation = Quaternion.Euler(0, 0, (left - right) * 9f);
             return true;
         }
 

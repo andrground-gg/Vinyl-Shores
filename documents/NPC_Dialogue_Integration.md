@@ -16,8 +16,8 @@ The beach now connects this contract to rhythm challenges. See
 ## Location presentation (variant 08)
 
 - `DialogueCanvas` has a `DialoguePresentation`: choose Beach, Forest or Mountains
-  in its Location field. Beach and the forest scenes are configured; Mountains
-  is available for the future mountain scene.
+  in its Location field. Beach, the forest scenes and the Mountain scene are
+  configured (Mountain uses the Mountains theme).
 - The bottom window uses sand, wood or stone by location. A small optional
   record overlaps the square portrait frame at its lower-right corner.
 - Add `DialogueAppearance` to an NPC and assign its original Ninja Adventure

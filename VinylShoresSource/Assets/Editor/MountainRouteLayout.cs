@@ -51,6 +51,7 @@ namespace VinylShores.EditorTools
         // cell so later tasks can place NPCs or triggers without touching the
         // route geometry.
         public static readonly Vector2Int SpawnCell = new Vector2Int(21, 4);
+        public static readonly Vector2Int GuideCell = new Vector2Int(23, 4);
         public static readonly Vector2Int Guardian1Cell = new Vector2Int(15, 17);
         public static readonly Vector2Int Guardian2Cell = new Vector2Int(29, 31);
         public static readonly Vector2Int Guardian3Cell = new Vector2Int(12, 47);
