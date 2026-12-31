@@ -23,10 +23,11 @@ challenge on top of the Mountain content delivery.
 - **Summit DJ:** `Summit_DJ` at `(21.5, 66.5)` uses `BeachRhythmChallenge` with
   `recordId = ""`, `challengeIdOverride = mountain_boss`, and `BeachDialogue`
   with `requiresAllRecords = true`. It stays locked until all nine records are
-  collected. A pass clears `FinalBossDefeated` once, shows the positive success
-  dialogue, awards no tenth record and leaves record/star totals unchanged;
-  later interactions use the replay invitation. The player remains at the
-  summit (no credits or return-to-start ending yet).
+  collected. A pass clears `FinalBossDefeated` once, shows the success dialogue
+  for the current total-star tier (9-14 low, 15-21 medium, 22-27 high), awards
+  no tenth record and leaves record/star totals unchanged; later interactions
+  use the replay invitation. The player remains at the summit (no credits or
+  return-to-start ending yet).
 - **Build tools:** `Tools > Vinyl Shores > Build Mountain Content` (re)builds
   the Mountain scene content; `Tools > Vinyl Shores > Build Forest Mountain
   Transition` (re)wires the Forest arch/guide/build settings. Batch validation
@@ -62,6 +63,6 @@ challenge on top of the Mountain content delivery.
 | 7 | Talk to the Summit DJ before all nine records (test on a fresh Play session). | Locked lines; the `mountain_boss` challenge does not start. |
 | 8 | Talk to the Summit DJ with all nine records. | First invitation plays, then the four-lane `Summit_Boss` challenge opens. |
 | 9 | Fail the boss challenge. | Failure lines; no record or star changes. |
-| 10 | Pass the boss challenge. | Success lines play; records and stars stay 9/9 and unchanged; DJ now uses replay lines on interaction. |
+| 10 | Pass the boss challenge. | Success lines for the matching 9-14 / 15-21 / 22-27 star tier play; records and stars stay unchanged; DJ now uses replay lines on interaction. |
 | 11 | Replay the boss challenge. | Replay works with no additional record/star rewards. |
 | 12 | Confirm Console has no errors. | Clean run. |

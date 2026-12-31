@@ -69,9 +69,11 @@ record and offers an immediate retry.
 Stars affect only the final character's dialogue after defeat; they do
 not unlock areas, records, mechanics, or another ending. Keep the best
 stars for each of the nine record challenges, sum them out of 27, and
-choose one of three final dialogue lines using thresholds agreed by the
-team. The boss is excluded from this total, but must be passed. Replay
-can improve a best result and is never required for progression.
+choose one of three final dialogue lines using the agreed thresholds:
+9-14 total best stars for the low line, 15-21 for the medium line and
+22-27 for the high line. The boss is excluded from this total, but must be
+passed. Replay can improve a best result and is never required for
+progression.
 
 Define timing windows, partial credit, hold scoring, missed notes, and
 maximum points during prototyping. Score percentage is earned points

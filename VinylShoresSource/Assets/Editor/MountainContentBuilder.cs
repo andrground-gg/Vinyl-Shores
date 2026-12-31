@@ -358,6 +358,8 @@ namespace VinylShores.EditorTools
             SetLineArray(serialized.FindProperty("replayInvitation"), texts.ReplayInvitation, portrait, boyPortrait);
             SetLineArray(serialized.FindProperty("failure"), texts.Failure, portrait, boyPortrait);
             SetLineArray(serialized.FindProperty("success"), texts.Success, portrait, boyPortrait);
+            SetLineArray(serialized.FindProperty("successMedium"), texts.SuccessMedium, portrait, boyPortrait);
+            SetLineArray(serialized.FindProperty("successHigh"), texts.SuccessHigh, portrait, boyPortrait);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.RecordPrefabInstancePropertyModifications(boss);
         }
@@ -835,11 +837,15 @@ namespace VinylShores.EditorTools
             public readonly LineText[] ReplayInvitation;
             public readonly LineText[] Failure;
             public readonly LineText[] Success;
+            public readonly LineText[] SuccessMedium;
+            public readonly LineText[] SuccessHigh;
             public GuardianTexts(LineText[] locked, LineText[] first, LineText[] repeat, LineText[] replay,
-                LineText[] failure, LineText[] success)
+                LineText[] failure, LineText[] success,
+                LineText[] successMedium = null, LineText[] successHigh = null)
             {
                 Locked = locked; FirstInvitation = first; RepeatInvitation = repeat;
                 ReplayInvitation = replay; Failure = failure; Success = success;
+                SuccessMedium = successMedium; SuccessHigh = successHigh;
             }
         }
 
@@ -933,7 +939,11 @@ namespace VinylShores.EditorTools
             L("Summit DJ", "The mix slipped away. Shake it off and climb back to the decks.",
               "Summit DJ", "One more try. The summit isn't going anywhere."),
             L("Summit DJ", "That's it! Every record, every beat, all the way to the top.",
-              "Summit DJ", "Old Spin's album is whole again. Listen to the mountain sing."));
+              "Summit DJ", "Old Spin's album is whole again. Listen to the mountain sing."),
+            L("Summit DJ", "That's it! Every record is home, and the summit is glowing.",
+              "Summit DJ", "Old Spin's album is whole again, and its songs carry across the peaks."),
+            L("Summit DJ", "You didn't just finish the album. You made it shine.",
+              "Summit DJ", "Every record, every star, all the way to the top. The summit will remember this set."));
 
         private static GuardianTexts Guardian3Dialogue() => new GuardianTexts(
             L("Mountain Monk", "The caveman's song must be returned first.",

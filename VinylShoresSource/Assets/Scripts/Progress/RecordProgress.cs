@@ -24,6 +24,7 @@ namespace VinylShores.Progress
         public static int TotalBestStars => Session.TotalBestStars;
         public static int MaxTotalStars => Session.MaxTotalStars;
         public static bool AllRecordsCollected => Session.AllRecordsCollected;
+        public static FinalBossStarTier FinalBossEndingTier => Session.FinalBossEndingTier;
         public static bool FinalBossDefeated => Session.FinalBossDefeated;
         public static bool MarkFinalBossDefeated() => Session.MarkFinalBossDefeated();
 

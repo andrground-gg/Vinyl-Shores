@@ -357,13 +357,29 @@ namespace VinylShores.EditorTools
                     objectName + " has no single-record prerequisite.", ref failures);
                 Check(requiresAll != null && requiresAll.boolValue,
                     objectName + " requires all nine records.", ref failures);
-                string[] branches = { "locked", "firstInvitation", "repeatInvitation", "replayInvitation", "failure", "success" };
+                string[] branches =
+                {
+                    "locked", "firstInvitation", "repeatInvitation", "replayInvitation",
+                    "failure", "success", "successMedium", "successHigh"
+                };
                 for (int i = 0; i < branches.Length; i++)
                 {
                     SerializedProperty branch = serialized.FindProperty(branches[i]);
                     Check(branch != null && branch.arraySize > 0,
                         objectName + " has dialogue for " + branches[i] + ".", ref failures);
                 }
+                var tierFirstLines = new HashSet<string>();
+                string[] tierBranches = { "success", "successMedium", "successHigh" };
+                for (int i = 0; i < tierBranches.Length; i++)
+                {
+                    SerializedProperty branch = serialized.FindProperty(tierBranches[i]);
+                    if (branch == null || branch.arraySize == 0) continue;
+                    SerializedProperty firstLine = branch.GetArrayElementAtIndex(0);
+                    string text = firstLine.FindPropertyRelative("text").stringValue;
+                    tierFirstLines.Add(text);
+                }
+                Check(tierFirstLines.Count == 3,
+                    objectName + " has distinct success text for all three star tiers.", ref failures);
             }
         }
 

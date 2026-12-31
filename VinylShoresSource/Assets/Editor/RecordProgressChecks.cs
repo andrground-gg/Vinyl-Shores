@@ -31,6 +31,7 @@ public static class RecordProgressChecks
         CheckStarClamping();
         CheckTotals();
         CheckFinalBoss();
+        CheckFinalBossStarTiers();
 
         if (failures.Count == 0)
         {
@@ -174,6 +175,40 @@ public static class RecordProgressChecks
         Expect(!data.MarkFinalBossDefeated(), "final boss clear only reports the first clear");
         data.Reset();
         Expect(!data.FinalBossDefeated && !data.AllRecordsCollected, "reset clears the final boss flag too");
+    }
+
+    private static void CheckFinalBossStarTiers()
+    {
+        Expect(AllRecordsWithStars(9).FinalBossEndingTier == FinalBossStarTier.Low,
+            "9 total stars selects the low final dialogue");
+        Expect(AllRecordsWithStars(14).FinalBossEndingTier == FinalBossStarTier.Low,
+            "14 total stars selects the low final dialogue");
+        Expect(AllRecordsWithStars(15).FinalBossEndingTier == FinalBossStarTier.Medium,
+            "15 total stars selects the medium final dialogue");
+        Expect(AllRecordsWithStars(21).FinalBossEndingTier == FinalBossStarTier.Medium,
+            "21 total stars selects the medium final dialogue");
+        Expect(AllRecordsWithStars(22).FinalBossEndingTier == FinalBossStarTier.High,
+            "22 total stars selects the high final dialogue");
+        var high = AllRecordsWithStars(27);
+        Expect(high.FinalBossEndingTier == FinalBossStarTier.High,
+            "27 total stars selects the high final dialogue");
+        FinalBossStarTier beforeBoss = high.FinalBossEndingTier;
+        high.MarkFinalBossDefeated();
+        Expect(high.FinalBossEndingTier == beforeBoss,
+            "clearing the final boss does not change the final dialogue tier");
+    }
+
+    private static RecordProgressData AllRecordsWithStars(int totalStars)
+    {
+        var data = new RecordProgressData(logRejectedInput: false);
+        int remaining = totalStars;
+        foreach (var record in RecordCatalog.All)
+        {
+            int stars = Math.Min(RecordProgressData.MaxStarsPerRecord, remaining);
+            if (stars > 0) data.ReportChallengeResult(record.Id, stars);
+            remaining -= stars;
+        }
+        return data;
     }
 
     private static void Expect(bool condition, string description)

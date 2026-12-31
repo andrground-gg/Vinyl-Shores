@@ -17,10 +17,11 @@ guide/guardian and DJ loops are still pending.
 The Forest → Mountain transition is wired under the Forest stone arch
 (`ForestToMountain`): it unlocks with all three Forest records, targets the
 `FromForest` spawn and `Mountain` is now in Build Settings. See
-`documents/Mountain_Transition.md`. Higher-star final dialogue variants,
-credits and a return-to-start ending remain follow-up decisions; the current
-post-boss state is the positive success dialogue followed by the replay
-invitation on the summit.
+`documents/Mountain_Transition.md`. The Summit DJ's post-victory dialogue now
+uses three total-star tiers (9-14 low, 15-21 medium, 22-27 high). Credits and a
+return-to-start ending remain follow-up decisions; the post-boss state is the
+tier-specific success dialogue followed by the replay invitation on the
+summit.
 
 ## Scope
 
@@ -80,12 +81,14 @@ invitation on the summit.
   requires `mountain_1`, Mountain Monk requires `mountain_2`.
 - Ordinary dialogue never grants a record and never fakes a success. Success
   lines play only after a real rhythm success.
-- Stars never change hints or gate access. Stars only vary the final DJ
-  dialogue later.
+- Stars never change hints or gate access. Stars only vary the final Summit DJ
+  dialogue after the boss is beaten.
 - The Summit DJ only opens the final challenge with all nine records. The
-  `9/27` total-star threshold is always met once nine records exist, so the
-  current implementation uses the positive final dialogue for now; the code
-  keeps room for later higher-star variants.
+  post-victory line is selected from `TotalBestStars` out of 27:
+  - Low: 9-14 stars.
+  - Medium: 15-21 stars.
+  - High: 22-27 stars.
+  The boss itself never adds stars or changes the tier.
 - The final boss awards no tenth record. Beating it does not change
   `RecordProgress` record or star totals.
 
@@ -299,10 +302,9 @@ None. Cavegirl is open from the start.
 
 Wired in `Mountain.unity` as `Summit_DJ` with `BeachRhythmChallenge` set to
 `challengeIdOverride = mountain_boss` and an empty `recordId`, plus
-`BeachDialogue` with `requiresAllRecords = true`. The positive success lines
-below are the only post-boss variant required while the `9/27` threshold is
-always satisfied; higher-star variants can be added without changing the script
-structure.
+`BeachDialogue` with `requiresAllRecords = true`. After the first victory, the
+success dialogue is selected from `TotalBestStars` out of 27: 9-14 (low),
+15-21 (medium) or 22-27 (high). Replays after clearing use the replay lines.
 
 ### Locked by progress (fewer than 9 records)
 
@@ -334,12 +336,26 @@ structure.
 | 1 | The mix slipped away. Shake it off and climb back to the decks. |
 | 2 | One more try. The summit isn't going anywhere. |
 
-### Success (current single positive final dialogue)
+### Success: low tier (9-14 total best stars)
 
 | # | Line |
 | --- | --- |
 | 1 | That's it! Every record, every beat, all the way to the top. |
 | 2 | Old Spin's album is whole again. Listen to the mountain sing. |
+
+### Success: medium tier (15-21 total best stars)
+
+| # | Line |
+| --- | --- |
+| 1 | That's it! Every record is home, and the summit is glowing. |
+| 2 | Old Spin's album is whole again, and its songs carry across the peaks. |
+
+### Success: high tier (22-27 total best stars)
+
+| # | Line |
+| --- | --- |
+| 1 | You didn't just finish the album. You made it shine. |
+| 2 | Every record, every star, all the way to the top. The summit will remember this set. |
 
 ### Replay (final challenge already beaten)
 
@@ -347,16 +363,6 @@ structure.
 | --- | --- |
 | 1 | The summit already knows your name. |
 | 2 | One more set? The crowd up here never gets tired. |
-
-### Planned higher-star success variant (reserved for later)
-
-Used when the later star-tier rule selects a stronger variant (for example
-`TotalBestStars >= 18`). Not wired yet.
-
-| # | Line |
-| --- | --- |
-| 1 | You didn't just finish the album. You made it shine. |
-| 2 | Every record, every star, all the way to the top. The summit will remember this set. |
 
 ## Notes for reviewers
 
@@ -379,14 +385,15 @@ Intentional decisions and open follow-up items:
 - **No count of records left.** Old Spin says "Seven", "Eight" and "Nine" only
   when those records are actually back; the completion lines confirm the album
   is whole only after the third Mountain record.
-- **DJ threshold.** Nine collected records always imply at least nine total
-  stars, so `9/27` currently cannot fail. Keep the single positive final
-  dialogue until a real star-tier rule is introduced.
+- **DJ star tiers.** Nine collected records always imply at least nine total
+  stars, so the low tier starts at 9/27. The tiers are 9-14 (low), 15-21
+  (medium) and 22-27 (high); higher best-star totals are never required to
+  unlock the boss.
 - **Final boss outcome.** Beating `mountain_boss` marks `FinalBossDefeated`
-  once, shows the positive success dialogue and awards no record or stars. The
-  player stays at the summit and the DJ switches to the replay invitation.
-  Credits or a return-to-start ending are not implemented yet; this is the
-  follow-up ending decision.
+  once, shows the success dialogue for the current total-star tier and awards
+  no record or stars. The player stays at the summit and the DJ switches to the
+  replay invitation. Credits or a return-to-start ending are not implemented
+  yet; this is the follow-up ending decision.
 
 ## Checklist
 
@@ -398,10 +405,10 @@ Intentional decisions and open follow-up items:
 - Check four-lane onboarding, holds and paired notes in the temporary songs.
 - Follow the three hints with the map only and reach each guardian in order.
 - Check the Summit DJ stays locked before all nine records, opens the
-  `Summit_Boss` challenge at nine, shows the success lines on a first pass,
-  switches to the replay lines afterwards and never changes record or star
-  totals.
+  `Summit_Boss` challenge at nine, shows the matching 9-14 / 15-21 / 22-27
+  success lines on a first pass, switches to the replay lines afterwards and
+  never changes record or star totals.
 - Check the Forest stone arch stays closed before all three Forest records,
   opens on the third one, shows Old Spin's arch-open line and loads Mountain at
   `FromForest`.
-- Follow-up: star-tier final dialogue variants and the ending/credits decision.
+- Follow-up: credits and the return-to-start ending decision.
