@@ -20,6 +20,10 @@ namespace VinylShores.Rhythm
         [SerializeField] private RhythmSong forestSong1;
         [SerializeField] private RhythmSong forestSong2;
         [SerializeField] private RhythmSong forestSong3;
+        [SerializeField] private RhythmSong mountainSong1;
+        [SerializeField] private RhythmSong mountainSong2;
+        [SerializeField] private RhythmSong mountainSong3;
+        [SerializeField] private RhythmSong mountainBossSong;
         [SerializeField] private AudioSource countInSource;
         [SerializeField] private AudioSource musicSource;
         [SerializeField, Min(0.1f)] private double leadSeconds = 2.4;
@@ -183,6 +187,10 @@ namespace VinylShores.Rhythm
                 "forest_1" => forestSong1,
                 "forest_2" => forestSong2,
                 "forest_3" => forestSong3,
+                "mountain_1" => mountainSong1,
+                "mountain_2" => mountainSong2,
+                "mountain_3" => mountainSong3,
+                "mountain_boss" => mountainBossSong,
                 _ => beachSong
             }
             : song;
@@ -497,6 +505,14 @@ namespace VinylShores.Rhythm
                         "Press D, J and L as notes reach their markers."),
                     "forest_2" => ("Paired notes", "When two notes line up, press both keys together\n" +
                         "as the notes reach the markers."),
+                    "mountain_1" => ("Four lanes", "A or Left Arrow is your fourth lane.\n" +
+                        "Press D, J, L and A as notes reach their markers."),
+                    "mountain_2" => ("Long holds", "Hold the long notes, then release when the\n" +
+                        "square reaches the marker."),
+                    "mountain_3" => ("Mountain wind", "Keep all four lanes moving. Paired notes need\n" +
+                        "both keys together."),
+                    "mountain_boss" => ("Summit duel", "Everything you have learned, all four lanes.\n" +
+                        "Press D, J, L and A as notes reach their markers."),
                     _ => (null, null)
                 };
                 if (guide != null)

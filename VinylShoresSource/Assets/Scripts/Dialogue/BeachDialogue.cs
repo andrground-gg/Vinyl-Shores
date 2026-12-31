@@ -27,12 +27,19 @@ namespace VinylShores.Dialogue
 
         [Header("Guardian")]
         [SerializeField] private string requiredRecord;
+        [Tooltip("Final challenge gate: the dialogue stays locked until all nine records are collected.")]
+        [SerializeField] private bool requiresAllRecords;
         [SerializeField] private DialogueLine[] locked;
         [SerializeField] private DialogueLine[] firstInvitation;
         [SerializeField] private DialogueLine[] repeatInvitation;
         [SerializeField] private DialogueLine[] replayInvitation;
         [SerializeField] private DialogueLine[] failure;
         [SerializeField] private DialogueLine[] success;
+        [Header("Final Boss star tiers")]
+        [Tooltip("Final boss success lines with 15-21 total best stars.")]
+        [SerializeField] private DialogueLine[] successMedium;
+        [Tooltip("Final boss success lines with 22-27 total best stars.")]
+        [SerializeField] private DialogueLine[] successHigh;
 
         private DialogueInteractable dialogue;
         private BeachRhythmChallenge challenge;
@@ -68,13 +75,21 @@ namespace VinylShores.Dialogue
 
             if (!string.IsNullOrEmpty(requiredRecord) && !RecordProgress.HasRecord(requiredRecord))
                 return locked;
+            if (requiresAllRecords && !RecordProgress.AllRecordsCollected)
+                return locked;
 
             notifyFinished = true;
-            if (RecordProgress.HasRecord(challenge.RecordId)) return replayInvitation;
+            if (ChallengeAlreadyCleared()) return replayInvitation;
             if (invited) return repeatInvitation;
 
             invited = true;
             return firstInvitation;
+        }
+
+        private bool ChallengeAlreadyCleared()
+        {
+            if (challenge.IsFinalBossChallenge) return RecordProgress.FinalBossDefeated;
+            return !string.IsNullOrEmpty(challenge.RecordId) && RecordProgress.HasRecord(challenge.RecordId);
         }
 
         private DialogueLine[] GetGuideLines(out bool notifyFinished)
@@ -107,7 +122,18 @@ namespace VinylShores.Dialogue
                 dialogue.TryOpen(failure, notifyFinished: false);
         }
 
-        internal bool TryShowSuccess() =>
-            success != null && success.Length > 0 && dialogue.TryOpen(success, notifyFinished: false);
+        internal bool TryShowSuccess()
+        {
+            DialogueLine[] lines = success;
+            if (challenge != null && challenge.IsFinalBossChallenge)
+            {
+                FinalBossStarTier tier = RecordProgress.FinalBossEndingTier;
+                if (tier == FinalBossStarTier.High && successHigh != null && successHigh.Length > 0)
+                    lines = successHigh;
+                else if (tier == FinalBossStarTier.Medium && successMedium != null && successMedium.Length > 0)
+                    lines = successMedium;
+            }
+            return lines != null && lines.Length > 0 && dialogue.TryOpen(lines, notifyFinished: false);
+        }
     }
 }

@@ -1,0 +1,395 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c47efada0bd6c6f44904c794adbf7ce5, type: 3}
+  m_Name: MountainSong1
+  m_EditorClassIdentifier: Assembly-CSharp::VinylShores.Rhythm.RhythmSong
+  track: {fileID: 8300000, guid: 4f61a4405440a7c4ab394bd467dcff2f, type: 3}
+  trackTitle: Mountain Song 1
+  recordSprite: {fileID: 21300000, guid: 82d54055b93fa3e4a85a6844eba69050, type: 3}
+  location: 2
+  laneCount: 4
+  bpm: 130
+  firstBeatOffsetSeconds: 0
+  notes:
+  - beat: 0
+    lane: 0
+    holdBeats: 0
+  - beat: 2
+    lane: 1
+    holdBeats: 0
+  - beat: 4
+    lane: 2
+    holdBeats: 0
+  - beat: 6
+    lane: 3
+    holdBeats: 0
+  - beat: 8
+    lane: 0
+    holdBeats: 0
+  - beat: 9
+    lane: 2
+    holdBeats: 0
+  - beat: 9.5
+    lane: 1
+    holdBeats: 0
+  - beat: 10.5
+    lane: 3
+    holdBeats: 0
+  - beat: 11
+    lane: 2
+    holdBeats: 0
+  - beat: 12
+    lane: 0
+    holdBeats: 0
+  - beat: 13
+    lane: 3
+    holdBeats: 0
+  - beat: 13.5
+    lane: 1
+    holdBeats: 0
+  - beat: 14.5
+    lane: 2
+    holdBeats: 0
+  - beat: 15
+    lane: 0
+    holdBeats: 0
+  - beat: 16
+    lane: 1
+    holdBeats: 0
+  - beat: 17
+    lane: 3
+    holdBeats: 0
+  - beat: 17.5
+    lane: 2
+    holdBeats: 0
+  - beat: 18.5
+    lane: 0
+    holdBeats: 0
+  - beat: 19
+    lane: 3
+    holdBeats: 0
+  - beat: 20
+    lane: 1
+    holdBeats: 0
+  - beat: 21
+    lane: 0
+    holdBeats: 0
+  - beat: 21.5
+    lane: 2
+    holdBeats: 0
+  - beat: 22.5
+    lane: 3
+    holdBeats: 0
+  - beat: 23
+    lane: 1
+    holdBeats: 0
+  - beat: 24
+    lane: 2
+    holdBeats: 0
+  - beat: 25
+    lane: 0
+    holdBeats: 0
+  - beat: 25.5
+    lane: 3
+    holdBeats: 0
+  - beat: 26.5
+    lane: 1
+    holdBeats: 0
+  - beat: 27
+    lane: 0
+    holdBeats: 0
+  - beat: 28
+    lane: 2
+    holdBeats: 0
+  - beat: 29
+    lane: 1
+    holdBeats: 0
+  - beat: 29.5
+    lane: 3
+    holdBeats: 0
+  - beat: 30.5
+    lane: 0
+    holdBeats: 0
+  - beat: 31
+    lane: 2
+    holdBeats: 0
+  - beat: 32
+    lane: 3
+    holdBeats: 0
+  - beat: 33
+    lane: 1
+    holdBeats: 0
+  - beat: 33.5
+    lane: 0
+    holdBeats: 0
+  - beat: 34.5
+    lane: 2
+    holdBeats: 0
+  - beat: 35
+    lane: 1
+    holdBeats: 0
+  - beat: 36
+    lane: 3
+    holdBeats: 0
+  - beat: 37
+    lane: 2
+    holdBeats: 0
+  - beat: 37.5
+    lane: 0
+    holdBeats: 0
+  - beat: 38.5
+    lane: 1
+    holdBeats: 0
+  - beat: 39
+    lane: 3
+    holdBeats: 0
+  - beat: 40
+    lane: 0
+    holdBeats: 1.5
+  - beat: 41.5
+    lane: 1
+    holdBeats: 0
+  - beat: 42.5
+    lane: 2
+    holdBeats: 0
+  - beat: 43.5
+    lane: 3
+    holdBeats: 2
+  - beat: 45.5
+    lane: 0
+    holdBeats: 0
+  - beat: 46.5
+    lane: 1
+    holdBeats: 0
+  - beat: 47
+    lane: 2
+    holdBeats: 0
+  - beat: 47.5
+    lane: 3
+    holdBeats: 0
+  - beat: 48
+    lane: 0
+    holdBeats: 1.5
+  - beat: 49.5
+    lane: 1
+    holdBeats: 0
+  - beat: 50.5
+    lane: 2
+    holdBeats: 0
+  - beat: 51.5
+    lane: 3
+    holdBeats: 2
+  - beat: 53.5
+    lane: 0
+    holdBeats: 0
+  - beat: 54.5
+    lane: 1
+    holdBeats: 0
+  - beat: 55
+    lane: 2
+    holdBeats: 0
+  - beat: 55.5
+    lane: 3
+    holdBeats: 0
+  - beat: 56
+    lane: 0
+    holdBeats: 1.5
+  - beat: 57.5
+    lane: 1
+    holdBeats: 0
+  - beat: 58.5
+    lane: 2
+    holdBeats: 0
+  - beat: 59.5
+    lane: 3
+    holdBeats: 2
+  - beat: 61.5
+    lane: 0
+    holdBeats: 0
+  - beat: 62.5
+    lane: 1
+    holdBeats: 0
+  - beat: 63
+    lane: 2
+    holdBeats: 0
+  - beat: 63.5
+    lane: 3
+    holdBeats: 0
+  - beat: 64
+    lane: 0
+    holdBeats: 0
+  - beat: 64.5
+    lane: 1
+    holdBeats: 0
+  - beat: 65
+    lane: 2
+    holdBeats: 0
+  - beat: 65.5
+    lane: 3
+    holdBeats: 0
+  - beat: 66
+    lane: 0
+    holdBeats: 0
+  - beat: 66.5
+    lane: 1
+    holdBeats: 0
+  - beat: 67
+    lane: 2
+    holdBeats: 0
+  - beat: 68
+    lane: 0
+    holdBeats: 0
+  - beat: 68
+    lane: 2
+    holdBeats: 0
+  - beat: 68.5
+    lane: 1
+    holdBeats: 0
+  - beat: 69
+    lane: 3
+    holdBeats: 0
+  - beat: 69.5
+    lane: 2
+    holdBeats: 0
+  - beat: 70
+    lane: 0
+    holdBeats: 0
+  - beat: 70.5
+    lane: 1
+    holdBeats: 0
+  - beat: 71
+    lane: 3
+    holdBeats: 0
+  - beat: 72
+    lane: 0
+    holdBeats: 0
+  - beat: 72.5
+    lane: 1
+    holdBeats: 0
+  - beat: 73
+    lane: 2
+    holdBeats: 0
+  - beat: 73.5
+    lane: 3
+    holdBeats: 0
+  - beat: 74
+    lane: 0
+    holdBeats: 0
+  - beat: 74.5
+    lane: 1
+    holdBeats: 0
+  - beat: 75
+    lane: 2
+    holdBeats: 0
+  - beat: 76
+    lane: 0
+    holdBeats: 0
+  - beat: 76
+    lane: 2
+    holdBeats: 0
+  - beat: 76.5
+    lane: 1
+    holdBeats: 0
+  - beat: 77
+    lane: 3
+    holdBeats: 0
+  - beat: 77.5
+    lane: 2
+    holdBeats: 0
+  - beat: 78
+    lane: 0
+    holdBeats: 0
+  - beat: 78.5
+    lane: 1
+    holdBeats: 0
+  - beat: 79
+    lane: 3
+    holdBeats: 0
+  - beat: 80
+    lane: 0
+    holdBeats: 0
+  - beat: 80.5
+    lane: 1
+    holdBeats: 0
+  - beat: 81
+    lane: 2
+    holdBeats: 0
+  - beat: 81.5
+    lane: 3
+    holdBeats: 0
+  - beat: 82
+    lane: 0
+    holdBeats: 0
+  - beat: 82.5
+    lane: 1
+    holdBeats: 0
+  - beat: 83
+    lane: 2
+    holdBeats: 0
+  - beat: 84
+    lane: 0
+    holdBeats: 0
+  - beat: 84
+    lane: 2
+    holdBeats: 0
+  - beat: 84.5
+    lane: 1
+    holdBeats: 0
+  - beat: 85
+    lane: 3
+    holdBeats: 0
+  - beat: 85.5
+    lane: 2
+    holdBeats: 0
+  - beat: 86
+    lane: 0
+    holdBeats: 0
+  - beat: 86.5
+    lane: 1
+    holdBeats: 0
+  - beat: 87
+    lane: 3
+    holdBeats: 0
+  - beat: 88
+    lane: 0
+    holdBeats: 0
+  - beat: 88.5
+    lane: 1
+    holdBeats: 0
+  - beat: 89
+    lane: 2
+    holdBeats: 0
+  - beat: 89.5
+    lane: 3
+    holdBeats: 0
+  - beat: 90
+    lane: 0
+    holdBeats: 0
+  - beat: 90.5
+    lane: 1
+    holdBeats: 0
+  - beat: 91
+    lane: 2
+    holdBeats: 0
+  - beat: 92
+    lane: 0
+    holdBeats: 0
+  - beat: 92
+    lane: 3
+    holdBeats: 0
+  - beat: 92.5
+    lane: 1
+    holdBeats: 0
+  - beat: 93
+    lane: 2
+    holdBeats: 0
+  patterns: []

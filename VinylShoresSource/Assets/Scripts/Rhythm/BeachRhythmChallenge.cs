@@ -21,6 +21,8 @@ namespace VinylShores.Rhythm
     {
         [Tooltip("Record awarded by this guardian (e.g. beach_1). Leave empty for a practice challenge that grants nothing.")]
         [SerializeField] private string recordId = "";
+        [Tooltip("Optional rhythm challenge id when it differs from the awarded record id. Leave empty to use Record Id.")]
+        [SerializeField] private string challengeIdOverride = "";
 
         [Header("Result hooks (for guardian dialogue variants)")]
         [Tooltip("Returned from a challenge whose best attempt was below 50%.")]
@@ -35,6 +37,8 @@ namespace VinylShores.Rhythm
         private RecordRewardView rewardView;
 
         public string RecordId => recordId;
+        public string ChallengeId => string.IsNullOrEmpty(challengeIdOverride) ? recordId : challengeIdOverride;
+        public bool IsFinalBossChallenge => string.Equals(ChallengeId, RecordCatalog.FinalBossChallengeId, StringComparison.Ordinal);
         public BeachChallengeState State { get; private set; } = BeachChallengeState.Pending;
 
         private void Awake() => dialogue = GetComponent<DialogueInteractable>();
@@ -55,14 +59,16 @@ namespace VinylShores.Rhythm
                 Debug.LogError("Guardian has no visible sprite for the rhythm challenge.", this);
                 return;
             }
-            if (BeachRhythmSession.StartChallenge(gameObject.scene, guardian.sprite, recordId, OnChallengeReturned))
+            if (BeachRhythmSession.StartChallenge(gameObject.scene, guardian.sprite, ChallengeId, OnChallengeReturned))
                 State = BeachChallengeState.Running;
         }
 
         private void OnChallengeReturned(BeachRhythmOutcome outcome)
         {
             if (pendingReward.HasValue) return;
-            bool hadRecord = RecordProgress.HasRecord(recordId);
+            bool hadRecord = IsFinalBossChallenge
+                ? RecordProgress.FinalBossDefeated
+                : RecordProgress.HasRecord(recordId);
             if (!outcome.Attempted)
             {
                 // The song never finished (e.g. audio failed to load): nothing changes.
@@ -76,6 +82,30 @@ namespace VinylShores.Rhythm
                 State = hadRecord ? BeachChallengeState.Completed : BeachChallengeState.Failed;
                 Log($"failed with best {outcome.BestPercentage:0.#}% (below 50%). Nothing granted. State: {State}.");
                 onChallengeFailed.Invoke();
+                return;
+            }
+
+            if (IsFinalBossChallenge)
+            {
+                State = BeachChallengeState.Completed;
+                bool firstClear = RecordProgress.MarkFinalBossDefeated();
+                if (firstClear)
+                {
+                    if (!TryGetComponent(out BeachDialogue response) || !response.TryShowSuccess())
+                        dialogue.TryOpen(new[]
+                        {
+                            new DialogueLine { speaker = "Summit DJ", text = "That's it! Every record, every beat, all the way to the top." }
+                        }, notifyFinished: false);
+                }
+                else
+                {
+                    onReplayPassed.Invoke();
+                }
+                Log($"passed with {outcome.BestPercentage:0.#}% ({outcome.Stars} stars). " +
+                    (firstClear ? "Final boss cleared. " : "Final boss replay. ") +
+                    "No record or stars awarded. " +
+                    $"Records: {RecordProgress.CollectedCount}/{RecordCatalog.Count}, " +
+                    $"total best stars: {RecordProgress.TotalBestStars}/{RecordProgress.MaxTotalStars}.");
                 return;
             }
 
@@ -144,15 +174,26 @@ namespace VinylShores.Rhythm
                 return;
             }
             State = BeachChallengeState.Completed;
+            string areaProgress = RecordCatalog.TryGet(recordId, out var definition)
+                ? $"{definition.Area}: {RecordProgress.GetCollectedCount(definition.Area)}/{RecordCatalog.RecordsPerArea}. "
+                : $"Beach: {RecordProgress.GetCollectedCount(IslandArea.Beach)}/{RecordCatalog.RecordsPerArea}. ";
+            // Final boss returns before this method; all records still use the catalog area.
             Log($"passed with {outcome.BestPercentage:0.#}% ({result.Stars} stars). " +
                 (result.GrantedNow ? $"Record '{recordId}' GRANTED. " : $"Record '{recordId}' already owned, not granted again. ") +
-                $"Best stars: {result.BestStars}. Beach: {RecordProgress.GetCollectedCount(IslandArea.Beach)}/{RecordCatalog.RecordsPerArea}. " +
+                $"Best stars: {result.BestStars}. {areaProgress}" +
                 $"Records: {RecordProgress.CollectedCount}/{RecordCatalog.Count}, total best stars: {RecordProgress.TotalBestStars}/{RecordProgress.MaxTotalStars}.");
             if (result.GrantedNow) onRecordGranted.Invoke();
             else onReplayPassed.Invoke();
         }
 
-        private void Log(string message) => Debug.Log($"[Beach record loop] {name}: {message}", this);
+        private string AreaLabel =>
+            IsFinalBossChallenge ? "Mountain boss" :
+            RecordCatalog.TryGet(recordId, out var definition) ? definition.Area.ToString() : "Beach";
+
+        private void Log(string message)
+        {
+            Debug.Log($"[{AreaLabel} record loop] {name}: {message}", this);
+        }
     }
 
     /// <summary>Best result of one visit to the rhythm scene (restarts included).</summary>
@@ -189,9 +230,16 @@ namespace VinylShores.Rhythm
         private double bestPercentage;
         public static Sprite OpponentSprite => current != null ? current.opponentSprite : null;
         public static bool IsActive => current != null;
-        public static string ReturnLabel =>
-            current != null && current.beach.name.StartsWith("Forest", StringComparison.Ordinal)
-                ? "Return to forest" : "Return to beach";
+        public static string ReturnLabel
+        {
+            get
+            {
+                if (current == null) return "Return to beach";
+                if (current.beach.name.StartsWith("Mountain", StringComparison.Ordinal)) return "Return to mountain";
+                if (current.beach.name.StartsWith("Forest", StringComparison.Ordinal)) return "Return to forest";
+                return "Return to beach";
+            }
+        }
         public static string ActiveChallengeId => current != null ? current.challengeId : null;
 
         /// <summary>Opens the rhythm scene. Returns false if a challenge is already open or the scene is missing.</summary>

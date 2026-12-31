@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace VinylShores.Progress
 {
+    /// <summary>Final Summit DJ dialogue tier based on total best stars out of 27.</summary>
+    public enum FinalBossStarTier { Low, Medium, High }
+
     /// <summary>What happened when a challenge result was reported.</summary>
     public readonly struct RecordSubmission
     {
@@ -37,6 +40,8 @@ namespace VinylShores.Progress
     public sealed class RecordProgressData
     {
         public const int MaxStarsPerRecord = 3;
+        public const int FinalBossMediumMinStars = 15;
+        public const int FinalBossHighMinStars = 22;
 
         private readonly bool logRejectedInput;
         private readonly HashSet<string> collected = new HashSet<string>(StringComparer.Ordinal);
@@ -49,6 +54,10 @@ namespace VinylShores.Progress
         public RecordProgressData(bool logRejectedInput = true) => this.logRejectedInput = logRejectedInput;
 
         public bool BeachExitOpened { get; private set; }
+        /// <summary>True once all nine records have been collected. The final boss still needs its own clear flag.</summary>
+        public bool AllRecordsCollected => collected.Count >= RecordCatalog.Count;
+        /// <summary>Session flag for the Summit DJ challenge; it is never a record or a star total.</summary>
+        public bool FinalBossDefeated { get; private set; }
 
         public int CollectedCount => collected.Count;
         public int MaxTotalStars => RecordCatalog.Count * MaxStarsPerRecord;
@@ -61,6 +70,20 @@ namespace VinylShores.Progress
                 int total = 0;
                 foreach (int stars in bestStars.Values) total += stars;
                 return total;
+            }
+        }
+
+        /// <summary>
+        /// Final boss dialogue tier: 9-14 low, 15-21 medium, 22-27 high.
+        /// Stars come only from the nine records; the boss never adds stars.
+        /// </summary>
+        public FinalBossStarTier FinalBossEndingTier
+        {
+            get
+            {
+                if (TotalBestStars >= FinalBossHighMinStars) return FinalBossStarTier.High;
+                if (TotalBestStars >= FinalBossMediumMinStars) return FinalBossStarTier.Medium;
+                return FinalBossStarTier.Low;
             }
         }
 
@@ -83,6 +106,17 @@ namespace VinylShores.Progress
         public void OpenBeachExit()
         {
             if (IsAreaComplete(IslandArea.Beach)) BeachExitOpened = true;
+        }
+
+        /// <summary>
+        /// Marks the final boss as cleared once the whole album is back.
+        /// Returns true only on the first clear; records and stars are untouched.
+        /// </summary>
+        public bool MarkFinalBossDefeated()
+        {
+            if (!AllRecordsCollected || FinalBossDefeated) return false;
+            FinalBossDefeated = true;
+            return true;
         }
 
         /// <summary>First record of the area, in order, that is not collected yet. False when the area is complete.</summary>
@@ -135,6 +169,7 @@ namespace VinylShores.Progress
             collected.Clear();
             bestStars.Clear();
             BeachExitOpened = false;
+            FinalBossDefeated = false;
         }
     }
 }

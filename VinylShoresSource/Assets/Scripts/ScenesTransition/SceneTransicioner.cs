@@ -11,17 +11,41 @@ public class SceneTransicioner : MonoBehaviour
     [SerializeField] private GameObject blocker;
     [Tooltip("When assigned, this passage opens after the player brings all three Beach records to Old Spin.")]
     [SerializeField] private Collider2D beachRecordsGate;
+    [Tooltip("When assigned, this passage opens once every record of Required Area is collected.")]
+    [SerializeField] private Collider2D areaRecordsGate;
+    [SerializeField] private IslandArea requiredArea = IslandArea.Forest;
 
     [SerializeField, Min(0f)] private float fadeSeconds;
 
-    private bool IsLocked => beachRecordsGate != null ? !RecordProgress.Session.BeachExitOpened : isLocked;
+    private bool IsLocked
+    {
+        get
+        {
+            if (beachRecordsGate != null) return !RecordProgress.Session.BeachExitOpened;
+            if (areaRecordsGate != null) return !RecordProgress.IsAreaComplete(requiredArea);
+            return isLocked;
+        }
+    }
+
+    private Collider2D ActiveGate => beachRecordsGate != null ? beachRecordsGate : areaRecordsGate;
 
     private bool transitioning;
 
     /// <summary>True when the passage is open and crossing it loads the target scene.</summary>
     public bool IsOpen => !IsLocked;
 
-    private void OnEnable() => ApplyLockState();
+    private void OnEnable()
+    {
+        if (areaRecordsGate != null) RecordProgress.Changed += HandleProgressChanged;
+        ApplyLockState();
+    }
+
+    private void OnDisable()
+    {
+        if (areaRecordsGate != null) RecordProgress.Changed -= HandleProgressChanged;
+    }
+
+    private void HandleProgressChanged(RecordSubmission submission) => ApplyLockState();
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -53,7 +77,7 @@ public class SceneTransicioner : MonoBehaviour
     {
         if (beachRecordsGate != null)
             RecordProgress.Session.OpenBeachExit();
-        else
+        else if (areaRecordsGate == null)
             isLocked = false;
         ApplyLockState();
     }
@@ -63,7 +87,8 @@ public class SceneTransicioner : MonoBehaviour
         bool locked = IsLocked;
         if (blocker != null)
             blocker.SetActive(locked);
-        if (beachRecordsGate != null)
-            beachRecordsGate.isTrigger = !locked;
+        Collider2D gate = ActiveGate;
+        if (gate != null)
+            gate.isTrigger = !locked;
     }
 }
